@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>라이즈위드모어 · Rise With More — 별이 된 아이들의 정원, 펫스타웨이</title>
+<meta name="description" content="라이즈위드모어(Rise With More)는 반려동물 3D 추모 정원 ‘펫스타웨이(PetStarWay)’와 사진 한 장으로 만드는 맞춤 3D 장난감·굿즈를 운영하는 펫 메모리얼 테크 기업입니다.">
+<meta property="og:title" content="라이즈위드모어 · Rise With More">
+<meta property="og:description" content="떠난 아이의 자리를, 별빛으로 지켜드립니다. 반려동물 3D 추모 정원 펫스타웨이.">
+<meta property="og:image" content="img/night-bird.jpg">
+<meta name="theme-color" content="#0a0e1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#0a0e1c; --night:#10172d; --deep:#151d38; --violet:#2a2452;
+  --blossom:#f0c3d6; --lilac:#b9a8ec; --gold:#ead6a6; --gold2:#c9ad6e;
+  --cream:#f6f0e6; --mist:rgba(246,240,230,.68); --faint:rgba(246,240,230,.42);
+  --line:rgba(234,214,166,.18); --glass:rgba(20,27,52,.55);
+  --serif:'Gowun Batang',serif; --en:'Cormorant Garamond',serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;word-break:keep-all}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--blossom);color:var(--ink)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-30px;width:12px;height:10px;border-radius:12px 0 12px 0;background:linear-gradient(135deg,#ffdbe8,#e9a9c4);opacity:.0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.75}90%{opacity:.6}100%{transform:translate3d(var(--dx),108vh,0) rotate(540deg);opacity:0}}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(185,168,236,.13),transparent 62%);transform:translate(-50%,-50%);transition:opacity .4s;mix-blend-mode:screen}
+main,header,footer{position:relative;z-index:2}
+.wrap{width:min(1200px,90vw);margin:0 auto}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .5s,border-color .5s,backdrop-filter .5s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(10,14,28,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:34px;height:34px}
+.logo b{display:block;font-family:var(--en);font-weight:500;letter-spacing:.24em;font-size:15px;line-height:1.1}
+.logo small{display:block;font-size:11px;letter-spacing:.32em;color:var(--faint);margin-top:3px}
+.menu{display:flex;gap:34px;font-size:14px;color:var(--mist)}
+.menu a{position:relative;padding:6px 0;transition:color .3s}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .4s var(--ease)}
+.menu a:hover{color:var(--cream)}.menu a:hover::after{right:0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.02em;transition:transform .35s var(--ease),box-shadow .35s,background .35s,color .35s;will-change:transform;cursor:pointer;border:0}
+.btn-gold{background:linear-gradient(135deg,#f3e3bb,#d9bb7c);color:#1a1530;box-shadow:0 10px 40px -12px rgba(234,214,166,.55)}
+.btn-gold:hover{box-shadow:0 16px 50px -10px rgba(234,214,166,.75)}
+.btn-ghost{border:1px solid rgba(246,240,230,.28);color:var(--cream);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn svg{width:16px;height:16px}
+.nav .btn{padding:10px 20px;font-size:13px}
+.burger{display:none;background:none;border:0;color:var(--cream);width:40px;height:40px}
+.burger span{display:block;width:22px;height:1.5px;background:currentColor;margin:5px auto;transition:.3s}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:6vw;padding:120px 5vw 80px;max-width:1360px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--en);font-style:italic;font-size:18px;color:var(--gold);letter-spacing:.06em}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,4.2vw,62px);line-height:1.22;letter-spacing:-.02em;margin:26px 0 28px}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);animation:rise 1.2s var(--ease) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.15s}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold) 10%,var(--blossom) 60%,var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes rise{to{transform:none}}
+.hero p.lead{font-size:clamp(15px,1.25vw,18px);color:var(--mist);max-width:540px;opacity:0;animation:fade 1.2s .55s forwards}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;opacity:0;animation:fade 1.2s .75s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.stats{display:flex;gap:44px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line);opacity:0;animation:fade 1.2s .95s forwards}
+.stat b,.formula .cell b,.ring-info b{font-variant-numeric:lining-nums}
+.stat b{display:block;font-family:var(--en);font-size:40px;font-weight:500;line-height:1;color:var(--cream)}
+.stat b sup{font-size:.45em;color:var(--gold);margin-left:2px}
+.stat span{font-size:12.5px;color:var(--faint);letter-spacing:.06em}
+.arch{position:relative;justify-self:center;width:min(440px,80vw);aspect-ratio:.78;opacity:0;animation:fade 1.6s .4s forwards}
+.arch .frame{position:absolute;inset:0;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 40px 120px -30px rgba(120,90,200,.55),inset 0 0 0 1px rgba(234,214,166,.35)}
+.arch .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s var(--ease)}
+.arch .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,14,28,.65))}
+.arch .ring{position:absolute;inset:-18px;border-radius:999px 999px 34px 34px;border:1px solid var(--line)}
+.arch .ring.r2{inset:-36px;opacity:.5}
+.arch .tag{position:absolute;left:-30px;bottom:52px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:16px 20px;display:flex;gap:14px;align-items:center;animation:float 6s ease-in-out infinite}
+.arch .tag i{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7dc,#e6c77f 60%,#8a6a2c);box-shadow:0 0 30px rgba(234,214,166,.7);flex:none}
+.arch .tag b{display:block;font-size:14px}.arch .tag small{font-size:12px;color:var(--faint)}
+.arch .moon{position:absolute;right:-14px;top:40px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffaf0,#eadfc8 55%,#b9ab8c);box-shadow:0 0 60px rgba(255,244,214,.55);animation:float 8s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translateY(-12px)}}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-family:var(--en);font-style:italic;font-size:13px;color:var(--faint);letter-spacing:.2em;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-cue::after{content:"";width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* SECTIONS */
+section{padding:150px 0;position:relative}
+.kicker{font-family:var(--en);font-style:italic;color:var(--gold);font-size:19px;letter-spacing:.05em;display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.kicker span{font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.3em;color:var(--faint);border:1px solid var(--line);padding:4px 10px;border-radius:99px}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.6vw,52px);line-height:1.3;letter-spacing:-.015em}
+h2 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--mist);font-size:clamp(15px,1.15vw,17px);max-width:620px;margin-top:22px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* MANIFESTO */
+.manifesto{text-align:center;padding:170px 0 150px}
+.manifesto .quote{font-family:var(--serif);font-size:clamp(26px,3.3vw,48px);line-height:1.55;max-width:960px;margin:0 auto}
+.manifesto .quote .w{opacity:.14;transition:opacity .6s}
+.manifesto .quote .w.lit{opacity:1}
+.meaning{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:center;max-width:880px;margin:90px auto 0;text-align:left}
+.meaning .m h3{font-family:var(--en);font-weight:500;font-size:44px;letter-spacing:.04em;line-height:1}
+.meaning .m h3 small{font-family:var(--sans);font-size:13px;color:var(--gold);letter-spacing:.2em;display:block;margin-top:10px}
+.meaning .m p{color:var(--mist);font-size:15px;margin-top:14px}
+.meaning .plus{width:64px;height:64px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--en);font-size:28px;color:var(--gold)}
+.meaning .m:last-child{text-align:right}
+
+/* SERVICE */
+.service-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.browser{margin-top:70px;border-radius:22px;overflow:hidden;border:1px solid rgba(234,214,166,.22);box-shadow:0 60px 140px -40px rgba(70,50,160,.6);background:#0d1326;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.browser .bar{display:flex;align-items:center;gap:8px;padding:14px 18px;background:rgba(255,255,255,.035);border-bottom:1px solid rgba(255,255,255,.06)}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:#3a3f57}
+.browser .bar i:nth-child(1){background:#e2806f}.browser .bar i:nth-child(2){background:#e7c46b}.browser .bar i:nth-child(3){background:#7cc58a}
+.browser .bar span{margin-left:14px;font-size:12.5px;color:var(--faint);background:rgba(255,255,255,.05);padding:5px 16px;border-radius:99px;letter-spacing:.02em}
+.browser .shot{position:relative;aspect-ratio:16/9;overflow:hidden}
+.browser .shot img{width:100%;height:116%;object-fit:cover;object-position:center 10%;will-change:transform}
+.hotspot{position:absolute;display:flex;align-items:center;gap:10px}
+.hotspot i{width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(234,214,166,.7);animation:pulse 2.4s infinite;flex:none}
+.hotspot b{font-size:13px;font-weight:600;background:rgba(10,14,28,.78);backdrop-filter:blur(8px);padding:7px 14px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;opacity:0;transform:translateX(-6px);transition:.4s}
+.browser:hover .hotspot b,.hotspot.on b{opacity:1;transform:none}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(234,214,166,0)}100%{box-shadow:0 0 0 0 rgba(234,214,166,0)}}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:70px}
+.pillar{padding:36px 30px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));transition:transform .5s var(--ease),border-color .5s}
+.pillar:hover{transform:translateY(-6px);border-color:rgba(234,214,166,.45)}
+.pillar .no{font-family:var(--en);font-style:italic;color:var(--gold);font-size:17px}
+.pillar h3{font-family:var(--serif);font-size:24px;margin:12px 0 10px}
+.pillar p{color:var(--mist);font-size:15px}
+
+/* GARDEN RING */
+.garden{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.ringbox{position:relative;aspect-ratio:1;width:min(520px,86vw);justify-self:center}
+.ringbox svg{width:100%;height:100%;overflow:visible}
+.ringbox .spin{animation:spin 90s linear infinite;transform-origin:250px 250px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gnode{cursor:pointer}
+.gnode circle{transition:r .35s,fill .35s}
+.gnode:hover circle.core,.gnode.active circle.core{fill:#f3e3bb}
+.ring-info{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:46%}
+.ring-info b{display:block;font-family:var(--en);font-size:58px;font-weight:500;line-height:1;color:var(--cream)}
+.ring-info small{display:block;color:var(--gold);letter-spacing:.2em;font-size:12px;margin-top:8px}
+.ring-info p{color:var(--faint);font-size:12.5px;margin-top:8px}
+.formula{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:44px}
+.formula .cell{min-width:94px;padding:18px 16px;border-radius:18px;border:1px solid var(--line);text-align:center;background:rgba(255,255,255,.025)}
+.formula .cell b{display:block;font-family:var(--en);font-size:34px;font-weight:500;line-height:1}
+.formula .cell span{font-size:12px;color:var(--faint)}
+.formula .op{font-family:var(--en);color:var(--gold);font-size:26px}
+.formula .cell.total{background:linear-gradient(135deg,rgba(234,214,166,.16),rgba(185,168,236,.12));border-color:rgba(234,214,166,.4)}
+.legend{margin-top:34px;display:grid;gap:12px}
+.legend li{list-style:none;display:flex;gap:14px;color:var(--mist);font-size:15px}
+.legend li::before{content:"✦";color:var(--gold);flex:none}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px}
+.feat{position:relative;padding:34px 30px 32px;border-radius:24px;background:rgba(19,26,50,.55);border:1px solid rgba(255,255,255,.06);overflow:hidden;transition:transform .5s var(--ease),border-color .5s;isolation:isolate}
+.feat::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(234,214,166,.14),transparent 45%);opacity:0;transition:opacity .4s;z-index:-1}
+.feat:hover{transform:translateY(-6px);border-color:rgba(234,214,166,.3)}
+.feat:hover::before{opacity:1}
+.feat .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(234,214,166,.2),rgba(185,168,236,.14));border:1px solid var(--line);margin-bottom:24px}
+.feat .ic svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-family:var(--serif);font-size:21px;margin-bottom:10px}
+.feat p{color:var(--mist);font-size:14.5px}
+.feat .chip{position:absolute;top:24px;right:24px;font-size:11px;letter-spacing:.08em;color:var(--lilac);border:1px solid rgba(185,168,236,.35);padding:3px 10px;border-radius:99px}
+
+/* TECH PIPELINE */
+.tech{background:linear-gradient(180deg,transparent,rgba(42,36,82,.35) 30%,rgba(42,36,82,.35) 70%,transparent)}
+.pipe{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:90px}
+.pipe .track{position:absolute;top:38px;left:6%;right:6%;height:1px;background:rgba(234,214,166,.15)}
+.pipe .track i{position:absolute;inset:0;right:auto;width:0;background:linear-gradient(90deg,var(--gold),var(--blossom));box-shadow:0 0 18px rgba(234,214,166,.8);transition:width 2.4s var(--ease)}
+.pipe.in .track i{width:100%}
+.step{position:relative;text-align:center;padding:0 8px}
+.step .orb{width:76px;height:76px;margin:0 auto 26px;border-radius:50%;display:grid;place-items:center;background:var(--night);border:1px solid rgba(234,214,166,.35);position:relative;z-index:1;transition:box-shadow .6s,background .6s}
+.pipe.in .step .orb{box-shadow:0 0 40px -6px rgba(234,214,166,.55);background:#18203f}
+.step .orb svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.step small{font-family:var(--en);font-style:italic;color:var(--gold);font-size:15px}
+.step h3{font-family:var(--serif);font-size:20px;margin:6px 0 10px}
+.step p{color:var(--mist);font-size:14px}
+.tech-note{margin-top:70px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:stretch}
+.toybox{border-radius:26px;border:1px solid var(--line);padding:36px;background:rgba(12,17,34,.6);display:flex;gap:30px;align-items:center}
+.toy3d{width:150px;height:150px;flex:none;perspective:600px}
+.toy3d .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:turn 12s linear infinite}
+.toy3d .cube div{position:absolute;inset:25px;border:1px solid rgba(234,214,166,.55);background:rgba(234,214,166,.05);border-radius:14px}
+.toy3d .cube div:nth-child(1){transform:translateZ(50px)}.toy3d .cube div:nth-child(2){transform:rotateY(90deg) translateZ(50px)}
+.toy3d .cube div:nth-child(3){transform:rotateY(180deg) translateZ(50px)}.toy3d .cube div:nth-child(4){transform:rotateY(-90deg) translateZ(50px)}
+.toy3d .cube div:nth-child(5){transform:rotateX(90deg) translateZ(50px);background:rgba(240,195,214,.08)}.toy3d .cube div:nth-child(6){transform:rotateX(-90deg) translateZ(50px)}
+@keyframes turn{to{transform:rotateX(-18deg) rotateY(360deg)}}
+.toybox h3{font-family:var(--serif);font-size:22px;margin-bottom:8px}
+.toybox p{color:var(--mist);font-size:14.5px}
+.priv{border-radius:26px;border:1px solid var(--line);padding:36px;background:linear-gradient(135deg,rgba(185,168,236,.12),rgba(240,195,214,.06))}
+.priv h3{font-family:var(--serif);font-size:22px;margin-bottom:16px}
+.scope{display:flex;flex-direction:column;gap:10px}
+.scope div{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-radius:14px;background:rgba(10,14,28,.45);font-size:14px;border:1px solid rgba(255,255,255,.05)}
+.scope div span{font-size:12px;color:var(--faint)}
+.scope div.on{border-color:rgba(234,214,166,.4)}
+
+/* GALLERY */
+.gallery-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.drag-hint{font-family:var(--en);font-style:italic;color:var(--faint);font-size:15px}
+.rail{display:flex;gap:26px;overflow-x:auto;padding:70px 5vw 30px;margin:0 calc(50% - 50vw);scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.card{flex:none;width:min(560px,78vw);scroll-snap-align:center;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:1376/880;border:1px solid rgba(234,214,166,.18);user-select:none}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease);pointer-events:none}
+.card:hover img{transform:scale(1.06)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(8,10,22,.82))}
+.card .cap{position:absolute;left:28px;bottom:24px;right:28px;z-index:1}
+.card .cap small{font-family:var(--en);font-style:italic;color:var(--gold);font-size:16px}
+.card .cap b{display:block;font-family:var(--serif);font-size:24px;margin-top:2px}
+
+/* SOMANG */
+.somang{display:grid;grid-template-columns:.95fr 1.05fr;gap:6vw;align-items:center;margin-top:130px}
+.niche{position:relative;width:min(420px,80vw);justify-self:center;aspect-ratio:.94;padding:26px;border-radius:30px;background:linear-gradient(160deg,#cfc6b8,#9e9586);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 50px 100px -30px rgba(0,0,0,.7)}
+.niche .inner{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;background:#1b1f33;box-shadow:inset 0 0 40px rgba(0,0,0,.7)}
+.niche .inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;animation:kb 14s ease-in-out infinite alternate}
+.niche .inner img.show{opacity:1}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-2%,-2%)}}
+.niche .plate{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:linear-gradient(135deg,#f1e2b8,#c9a865);color:#2a2116;font-family:var(--serif);font-weight:700;padding:9px 26px;border-radius:10px;font-size:15px;box-shadow:0 10px 24px -8px rgba(0,0,0,.6);white-space:nowrap}
+.niche .flower{position:absolute;right:-30px;bottom:30px;width:70px;height:120px}
+.letter{font-family:var(--serif);font-size:clamp(20px,2vw,28px);line-height:1.7;color:var(--cream);margin:26px 0;padding-left:24px;border-left:1px solid var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.meta span{font-size:13px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);color:var(--mist)}
+.thumbs{display:flex;gap:10px;margin-top:30px}
+.thumbs button{width:64px;height:64px;border-radius:14px;overflow:hidden;border:1px solid transparent;opacity:.5;cursor:pointer;transition:.35s;padding:0;background:none}
+.thumbs button.on{opacity:1;border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+
+/* ROADMAP */
+.road{position:relative;margin-top:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.road::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(185,168,236,.5),rgba(185,168,236,.1))}
+.stage{position:relative;padding-top:40px}
+.stage::before{content:"";position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;background:var(--ink);border:1px solid var(--gold)}
+.stage.now::before{background:var(--gold);box-shadow:0 0 24px var(--gold)}
+.stage small{font-family:var(--en);font-style:italic;font-size:17px;color:var(--gold)}
+.stage h3{font-family:var(--serif);font-size:21px;margin:6px 0 14px}
+.stage ul{list-style:none;display:grid;gap:8px}
+.stage li{font-size:14px;color:var(--mist);padding-left:16px;position:relative}
+.stage li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:1px;background:var(--gold2)}
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:60px;align-items:center}
+.langs span{font-family:var(--en);font-size:20px;padding:8px 20px;border-radius:99px;border:1px solid var(--line);color:var(--cream)}
+.langs em{font-style:normal;font-size:13px;color:var(--faint);margin-left:6px}
+
+/* STORY */
+.story{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:center}
+.story .big{font-family:var(--serif);font-size:clamp(28px,3.2vw,46px);line-height:1.45;margin:10px 0 30px}
+.story .big span{display:block;color:var(--faint)}
+.story .big span:first-child{color:var(--cream)}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.socials a{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:99px;border:1px solid var(--line);font-size:14px;transition:.35s}
+.socials a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+.phone{justify-self:center;width:min(320px,74vw);aspect-ratio:9/18.5;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2a2f47,#11152a);box-shadow:0 50px 120px -30px rgba(120,90,200,.55),inset 0 0 0 1px rgba(255,255,255,.08);position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:20px;background:#05060c;z-index:2}
+.phone .scr{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#000;position:relative}
+.phone iframe,.phone .poster{position:absolute;inset:0;width:100%;height:100%;border:0}
+.phone .poster{display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px;color:var(--cream);font-family:var(--sans);background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(5,6,14,.9)),url(img/somang-starlight.jpg) center/cover;cursor:pointer;text-align:left}
+.phone .poster .play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);display:grid;place-items:center;position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.4);transition:transform .4s}
+.phone .poster:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.phone .poster .play svg{width:24px;height:24px;fill:#fff;margin-left:4px}
+.phone .poster small{font-size:12px;color:var(--gold);letter-spacing:.1em}
+.phone .poster b{font-family:var(--serif);font-size:19px;line-height:1.4;margin-top:6px;display:block}
+
+/* CONTACT */
+.contact{padding:170px 0 120px}
+.cbox{position:relative;border-radius:36px;padding:80px 6vw;overflow:hidden;border:1px solid rgba(234,214,166,.25);background:linear-gradient(135deg,rgba(42,36,82,.75),rgba(16,23,45,.85))}
+.cbox::before{content:"";position:absolute;inset:0;background:url(img/night-turtle.jpg) center/cover;opacity:.22;mix-blend-mode:screen}
+.cbox>*{position:relative}
+.cgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:end}
+.cinfo{display:grid;gap:4px}
+.cinfo a,.cinfo div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px;transition:color .3s}
+.cinfo a:hover{color:var(--gold)}
+.cinfo span{color:var(--faint);font-size:13px;letter-spacing:.08em;flex:none}
+.cinfo b{font-weight:500;text-align:right}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:56px 0 64px;color:var(--faint);font-size:13px}
+.fgrid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.biz{display:grid;grid-template-columns:auto auto;gap:6px 22px;margin-top:20px}
+.biz dt{color:rgba(246,240,230,.32)}.biz dd{color:var(--mist)}
+.fnote{margin-top:34px;font-size:12px;color:rgba(246,240,230,.3)}
+
+/* RESPONSIVE */
+@media (max-width:1000px){
+  .menu{display:none}.burger{display:block}
+  .menu.open{display:flex;position:fixed;top:76px;left:0;right:0;flex-direction:column;gap:0;background:rgba(10,14,28,.96);backdrop-filter:blur(16px);padding:10px 5vw 26px;border-bottom:1px solid var(--line)}
+  .menu.open a{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:16px}
+  .nav .btn{display:none}
+  .hero{grid-template-columns:1fr;padding-top:130px;gap:70px;text-align:left}
+  .arch{width:min(360px,76vw)}
+  .garden,.somang,.story,.cgrid,.tech-note{grid-template-columns:1fr}
+  .pillars,.features{grid-template-columns:1fr 1fr}
+  .pipe{grid-template-columns:1fr 1fr;row-gap:60px}.pipe .track{display:none}
+  .road{grid-template-columns:1fr 1fr;row-gap:50px}.road::before{display:none}
+  .meaning{grid-template-columns:1fr;text-align:center;gap:26px}.meaning .m:last-child{text-align:center}.meaning .plus{margin:0 auto}
+  section{padding:110px 0}
+}
+@media (max-width:640px){
+  .pillars,.features,.pipe,.road{grid-template-columns:1fr}
+  .stats{gap:26px}.stat b{font-size:32px}
+  .arch .tag{left:-8px}
+  .toybox{flex-direction:column;text-align:center}
+  .cbox{padding:56px 7vw}
+  .formula .cell{min-width:72px;padding:14px 10px}.formula .cell b{font-size:26px}
+  .glow{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 .line span{transform:none}.hero p.lead,.hero .ctas,.stats,.arch{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="petals" id="petals" aria-hidden="true"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="라이즈위드모어 홈">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.5" stroke="#ead6a6" stroke-opacity=".5"/><path d="M20 7l2.6 8.4L31 18l-8.4 2.6L20 29l-2.6-8.4L9 18l8.4-2.6z" fill="url(#lg)"/><circle cx="30" cy="10" r="1.4" fill="#f0c3d6"/><defs><linearGradient id="lg" x1="9" y1="7" x2="31" y2="29"><stop stop-color="#f6e7c1"/><stop offset="1" stop-color="#d4b26f"/></linearGradient></defs></svg>
+      <div><b>RISE WITH MORE</b><small>라이즈위드모어</small></div>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#about">회사</a>
+      <a href="#petstarway">펫스타웨이</a>
+      <a href="#technology">기술</a>
+      <a href="#vision">비전</a>
+      <a href="#story">이야기</a>
+      <a href="#contact">문의</a>
+    </nav>
+    <a class="btn btn-gold magnet" href="https://petstarway.com" target="_blank" rel="noopener">별빛 숲 입장
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    <button class="burger" id="burger" aria-label="메뉴 열기"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding-top:120px">
+    <div>
+      <div class="eyebrow">Pet Memorial Technology</div>
+      <h1><span class="line"><span>떠난 아이의 자리를,</span></span><span class="line"><span><em>별빛</em>으로 지켜드립니다</span></span></h1>
+      <p class="lead">라이즈위드모어는 반려동물 3D 추모 정원 <b style="color:var(--cream)">펫스타웨이(PetStarWay)</b>와 사진 한 장으로 만드는 맞춤 3D 장난감·굿즈를 짓는 펫 메모리얼 테크 기업입니다. 언제든 걸어 들어가 아이를 만날 수 있는, 밤하늘 아래의 정원을 만듭니다.</p>
+      <div class="ctas">
+        <a class="btn btn-gold magnet" href="https://petstarway.com" target="_blank" rel="noopener">펫스타웨이 둘러보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost magnet" href="#about">회사 소개</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="10">0</b><span>추모 정원</span></div>
+        <div class="stat"><b data-count="1000" data-comma>0</b><span>별빛 자리</span></div>
+        <div class="stat"><b>24<sup>h</sup></b><span>언제든 방문</span></div>
+      </div>
+    </div>
+    <div class="arch" id="arch">
+      <div class="ring r2"></div><div class="ring"></div>
+      <div class="frame"><img src="img/night-bird.jpg" alt="벚꽃 가지 위 별빛 아래의 반려새"></div>
+      <div class="moon"></div>
+      <div class="tag"><i></i><div><b>오늘도 별빛 숲에서</b><small>너를 기억해</small></div></div>
+    </div>
+    <div class="scroll-cue">Scroll</div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="about">
+    <div class="wrap">
+      <div class="kicker reveal" style="justify-content:center">Our Belief <span>ABOUT US</span></div>
+      <p class="quote" id="quote">이별은 끝이 아니라, 다른 모습으로 함께하는 시작이라고 믿습니다. 우리는 그 시작이 외롭지 않도록, 아이와 보호자가 다시 만나는 자리를 짓습니다.</p>
+      <div class="meaning">
+        <div class="m reveal d1"><h3>Rise<small>다시, 일어서다</small></h3><p>슬픔에 머무르지 않고 아이와의 기억을 품은 채 다시 일어설 수 있도록.</p></div>
+        <div class="plus reveal d2">+</div>
+        <div class="m reveal d3"><h3>With More<small>더 많은 것과 함께</small></h3><p>더 많은 기억, 더 많은 사람, 더 많은 위로와 함께. 혼자 견디지 않도록.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE -->
+  <section id="petstarway">
+    <div class="wrap">
+      <div class="service-head">
+        <div>
+          <div class="kicker reveal">PetStarWay · 별빛 숲 <span>SERVICE</span></div>
+          <h2 class="reveal d1">사진첩이 아니라,<br><em>걸어 들어가는</em> 추모 정원</h2>
+        </div>
+        <p class="sub reveal d2">펫스타웨이는 웹에서 바로 열리는 실제 3D 공간입니다. 석등이 밝혀진 원형 산책로를 따라 걷다 보면 중앙의 커다란 벚꽃나무와 수국 정원, 석재 봉안 벽에 놓인 아이의 자리가 기다립니다.</p>
+      </div>
+      <div class="browser reveal" id="browser">
+        <div class="bar"><i></i><i></i><i></i><span>petstarway.com</span></div>
+        <div class="shot">
+          <img src="img/garden-entrance.jpg" alt="펫스타웨이 별빛 숲 입구 실제 화면: 추억 공방, 석등 산책로, 중앙 벚꽃나무와 안내데스크" id="shotImg">
+          <div class="hotspot" style="left:58%;top:16%"><i></i><b>중앙 벚꽃나무</b></div>
+          <div class="hotspot" style="left:76%;top:31%"><i></i><b>안내데스크 · 안내 직원</b></div>
+          <div class="hotspot" style="left:14%;top:36%"><i></i><b>추억 공방 (3D 장난감)</b></div>
+          <div class="hotspot" style="left:44%;top:70%"><i></i><b>원형 산책로</b></div>
+        </div>
+      </div>
+      <div class="pillars">
+        <div class="pillar reveal d1"><div class="no">01</div><h3>걷는 추모</h3><p>조이스틱과 방향키로 정원을 직접 산책하고, 안내 직원에게 물어 원하는 정원으로 바로 이동합니다.</p></div>
+        <div class="pillar reveal d2"><div class="no">02</div><h3>머무는 기억</h3><p>아이의 사진과 이름, 나이, 전하고 싶은 말을 자리에 남기고 헌화와 편지로 계속 마음을 이어갑니다.</p></div>
+        <div class="pillar reveal d3"><div class="no">03</div><h3>지켜지는 마음</h3><p>‘나만 보기’와 ‘방문자 공개’ 중 공개 범위를 고를 수 있어, 조용한 추모도 함께하는 추모도 가능합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARDEN RING -->
+  <section>
+    <div class="wrap garden">
+      <div>
+        <div class="kicker reveal">The Garden <span>LAYOUT</span></div>
+        <h2 class="reveal d1">10개의 정원,<br><em>1,000개의</em> 별빛 자리</h2>
+        <p class="sub reveal d2">한 바퀴로 이어지는 원형 길 위에 10개의 석재 추모 정원이 놓여 있습니다. 정원마다 벽·단·열로 정돈된 100개의 자리가 있고, 모든 자리에는 고유 번호가 붙습니다.</p>
+        <div class="formula reveal d3">
+          <div class="cell"><b>5</b><span>벽</span></div><div class="op">×</div>
+          <div class="cell"><b>4</b><span>단</span></div><div class="op">×</div>
+          <div class="cell"><b>5</b><span>열</span></div><div class="op">=</div>
+          <div class="cell total"><b>100</b><span>정원당 자리</span></div>
+        </div>
+        <ul class="legend reveal d4">
+          <li>원형 길 한 바퀴 자동 안내와 정원별 바로 이동</li>
+          <li>빠른 자리 찾기로 정원·벽을 고르면 빈자리를 바로 확인</li>
+          <li>‘아이 보러 가기’로 내 아이의 자리까지 곧장 안내</li>
+        </ul>
+      </div>
+      <div class="ringbox reveal d2">
+        <svg viewBox="0 0 500 500" id="ringSvg" aria-label="10개 정원이 원형 산책로를 따라 배치된 도식">
+          <defs>
+            <radialGradient id="treeG" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#f6d3e2"/><stop offset=".6" stop-color="#b9a8ec" stop-opacity=".55"/><stop offset="1" stop-color="#b9a8ec" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="250" cy="250" r="236" fill="none" stroke="rgba(234,214,166,.12)"/>
+          <circle class="spin" cx="250" cy="250" r="196" fill="none" stroke="rgba(234,214,166,.35)" stroke-dasharray="2 7"/>
+          <circle cx="250" cy="250" r="150" fill="none" stroke="rgba(234,214,166,.08)"/>
+          <circle cx="250" cy="250" r="118" fill="url(#treeG)" opacity=".55"/>
+          <g class="orbit" id="orbit"></g>
+        </svg>
+        <div class="ring-info"><b id="ringNum">1,000</b><small id="ringLabel">TOTAL SEATS</small><p id="ringDesc">정원을 눌러 보세요</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="wrap">
+      <div class="kicker reveal">Inside the Garden <span>FEATURES</span></div>
+      <h2 class="reveal d1">아이를 기억하는 <em>여섯 가지</em> 방법</h2>
+      <div class="features">
+        <div class="feat reveal d1"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg></div><h3>자리 등록</h3><p>사진을 올리고 액자 비율에 맞춰 위치와 크기를 조정한 뒤, 이름·나이·하고 싶은 말을 담아 아이의 자리를 만듭니다.</p></div>
+        <div class="feat reveal d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c-3 0-5-2-5-5 2 0 3.5.8 5 2.5C13.5 8.8 15 8 17 8c0 3-2 5-5 5z"/><path d="M12 10.5V4M9 6l3-2 3 2"/></svg></div><h3>헌화</h3><p>흰 꽃과 연보라 꽃 중에 골라 아이의 자리에 놓고, 언제든 바꾸거나 비울 수 있습니다.</p></div>
+        <div class="feat reveal d3"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>편지</h3><p>보호자는 아이에게 편지를 쓰고, 공개를 허용하면 방문자도 ‘함께 남긴 마음’으로 위로를 전합니다.</p></div>
+        <div class="feat reveal d1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1M21 12h-3"/><path d="M9 21h6M10 17h4l1-5H9z"/></svg></div><h3>꾸미기</h3><p>꽃병과 꽃, 작은 촛불, 천 장난감, 공 같은 소품을 자리 안에 놓고 위치·회전·크기까지 다듬습니다.</p></div>
+        <div class="feat reveal d2"><span class="chip">핵심 기술</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div><h3>추억 공방</h3><p>아이가 아끼던 장난감 사진으로 3D 모델을 만들어, 추모 공간 속 아이 곁에 다시 놓아 줍니다.</p></div>
+        <div class="feat reveal d3"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M17 4.5l1.5-1.5"/></svg></div><h3>안내데스크</h3><p>입구의 안내 직원이 자리 등록과 이용 방법을 알려 주고, 원하는 정원과 기억상점까지 길을 안내합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY -->
+  <section class="tech" id="technology">
+    <div class="wrap">
+      <div class="kicker reveal">Technology <span>3D PIPELINE</span></div>
+      <h2 class="reveal d1">사진 한 장이 <em>곁에 놓이는</em> 3D가 되기까지</h2>
+      <p class="sub reveal d2">라이즈위드모어의 차별점은 ‘우리 아이가 물고 놀던 바로 그 장난감’을 다시 만드는 일입니다. 업로드부터 정원 배치까지 사람 손을 거치지 않는 자동화 파이프라인으로 연결했습니다.</p>
+      <div class="pipe" id="pipe">
+        <div class="track"><i></i></div>
+        <div class="step reveal d1"><div class="orb"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div><small>Step 01</small><h3>사진 업로드</h3><p>장난감 사진 한 장을 비공개 저장소에 안전하게 올립니다.</p></div>
+        <div class="step reveal d2"><div class="orb"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><small>Step 02</small><h3>AI 적합성 검사</h3><p>AI가 3D로 만들기 알맞은 사진인지 먼저 확인합니다.</p></div>
+        <div class="step reveal d3"><div class="orb"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div><small>Step 03</small><h3>3D 모델 자동 생성</h3><p>사진을 바탕으로 3D 모델이 만들어지고, 서버가 완성 상태를 스스로 확인합니다.</p></div>
+        <div class="step reveal d4"><div class="orb"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><small>Step 04</small><h3>정원에 배치</h3><p>완성된 장난감이 아이의 자리에 놓이고, 위치·크기·회전이 그대로 보존됩니다.</p></div>
+      </div>
+      <div class="tech-note">
+        <div class="toybox reveal d1">
+          <div class="toy3d" aria-hidden="true"><div class="cube"><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+          <div><h3>세상에 하나뿐인 장난감</h3><p>기성 아이콘 소품이 아닌, 아이의 진짜 장난감을 3D로. 이 데이터는 앞으로 실물 3D 프린팅 굿즈로도 이어질 수 있도록 설계하고 있습니다.</p></div>
+        </div>
+        <div class="priv reveal d2">
+          <h3>공개 범위는 보호자가 정합니다</h3>
+          <div class="scope">
+            <div class="on">나만 보기 <span>소유자만 조회</span></div>
+            <div>방문자 공개 <span>함께 추모</span></div>
+            <div>가족 공개 <span>준비 중</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section>
+    <div class="wrap">
+      <div class="gallery-head">
+        <div>
+          <div class="kicker reveal">Every Companion <span>FOR ALL PETS</span></div>
+          <h2 class="reveal d1">강아지도, 고양이도, 거북이도.<br><em>모든 아이</em>에게 별빛 한 자리</h2>
+        </div>
+        <div class="drag-hint reveal d2">drag to explore →</div>
+      </div>
+    </div>
+    <div class="rail" id="rail">
+      <div class="card"><img src="img/somang-starlight.jpg" alt="벚꽃 별빛 아래의 강아지" loading="lazy" style="object-position:center 35%"><div class="cap"><small>Dog</small><b>강아지</b></div></div>
+      <div class="card"><img src="img/night-cat.jpg" alt="벚꽃 정원의 석등 옆에 앉은 고양이" loading="lazy"><div class="cap"><small>Cat</small><b>고양이</b></div></div>
+      <div class="card"><img src="img/night-rabbit.jpg" alt="라벤더 꽃밭에서 잠든 토끼" loading="lazy"><div class="cap"><small>Rabbit</small><b>토끼</b></div></div>
+      <div class="card"><img src="img/night-bird.jpg" alt="벚꽃 가지에 앉은 앵무새" loading="lazy"><div class="cap"><small>Bird</small><b>반려새</b></div></div>
+      <div class="card"><img src="img/night-turtle.jpg" alt="달빛 호수 바위 위 거북이" loading="lazy"><div class="cap"><small>Turtle</small><b>거북이</b></div></div>
+      <div class="card"><img src="img/night-gecko.jpg" alt="별빛 아래 돌 위의 도마뱀" loading="lazy"><div class="cap"><small>Reptile</small><b>도마뱀</b></div></div>
+    </div>
+
+    <div class="wrap somang">
+      <div class="niche reveal">
+        <div class="inner" id="niche">
+          <img class="show" src="img/somang-spring.jpg" alt="봄날 꽃밭의 소망이">
+          <img src="img/somang-window.jpg" alt="햇살 창가의 소망이">
+          <img src="img/somang-autumn.jpg" alt="가을 산책길의 소망이">
+          <img src="img/somang-starlight.jpg" alt="벚꽃 별빛 아래의 소망이">
+        </div>
+        <div class="plate">소망이 · 정원 01</div>
+      </div>
+      <div>
+        <div class="kicker reveal">A Seat, Remembered <span>예시 자리</span></div>
+        <h2 class="reveal d1">소망이의 자리</h2>
+        <p class="letter reveal d2">봄날 꽃밭에서 환하게 웃어주던<br>우리 작은 천사 소망이.<br>소망아 고마웠어, 영원히 사랑해.</p>
+        <div class="meta reveal d3"><span>말티즈 · 11살</span><span>정원 01 · 벽 1 · 2단 2열</span><span>사진 앨범 슬라이드</span></div>
+        <div class="thumbs reveal d4" id="thumbs">
+          <button class="on" aria-label="봄날 꽃밭"><img src="img/somang-spring.jpg" alt=""></button>
+          <button aria-label="햇살 창가"><img src="img/somang-window.jpg" alt=""></button>
+          <button aria-label="가을 산책길"><img src="img/somang-autumn.jpg" alt=""></button>
+          <button aria-label="별빛 아래"><img src="img/somang-starlight.jpg" alt=""></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION / ROADMAP -->
+  <section id="vision">
+    <div class="wrap">
+      <div class="kicker reveal">Next Starlight <span>ROADMAP</span></div>
+      <h2 class="reveal d1">한국에서 시작해,<br><em>세계의 밤하늘</em>로</h2>
+      <p class="sub reveal d2">반려동물을 떠나보낸 마음에는 국경이 없습니다. 벚꽃나무와 석등, 수국으로 이루어진 동양적인 정원의 정서를 지키면서 해외 보호자들에게도 열리는 서비스를 준비하고 있습니다.</p>
+      <div class="road">
+        <div class="stage now reveal d1"><small>Now</small><h3>별빛 숲 정원</h3><ul><li>10정원 · 1,000자리 3D 추모 정원</li><li>자리 등록 · 헌화 · 편지 · 꾸미기</li><li>사진 → 3D 장난감 자동화</li></ul></div>
+        <div class="stage reveal d2"><small>Next</small><h3>살아있는 정원</h3><ul><li>촛불 켜기와 소원등 날리기</li><li>촛불을 기다리는 아이 · 답방 알림</li><li>잔잔한 BGM과 밤바람 소리</li><li>생일·기일 기억 알림</li></ul></div>
+        <div class="stage reveal d3"><small>Global</small><h3>세계로 열리는 문</h3><ul><li>다국어 지원과 해외 결제</li><li>SNS 공유 카드</li><li>가족 공동 관리</li></ul></div>
+        <div class="stage reveal d4"><small>Beyond</small><h3>손에 잡히는 기억</h3><ul><li>테마 정원 확장</li><li>3D 장난감 실물 굿즈 제작</li></ul></div>
+      </div>
+      <div class="langs reveal d3"><span>English</span><span>日本語</span><span>繁體中文</span><span>한국어</span><em>1차 다국어 지원 계획</em></div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="wrap story">
+      <div>
+        <div class="kicker reveal">Our Story <span>FOUNDER</span></div>
+        <h2 class="reveal d1">2n살 대표의<br><em>창업 기록</em></h2>
+        <p class="big reveal d2"><span>성공하면 다큐멘터리,</span><span>실패하면 인간극장.</span></p>
+        <p class="sub reveal d3" style="margin-top:0">라이즈위드모어는 김민찬 대표가 이끄는 젊은 팀입니다. 서비스를 만들어 가는 하루하루를 유튜브 ‘라윗모’와 인스타그램, 스레드에 솔직하게 기록하고 있습니다.</p>
+        <div class="socials reveal d4">
+          <a href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.6 12 31 31 0 001 16.8a3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8zM9.7 15.1V8.9l5.6 3.1z"/></svg>YouTube 라윗모</a>
+          <a href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-9.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg>@risewithmore</a>
+          <a href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.7 11.1l-.4-.2c-.2-3.5-2.1-5.5-5.3-5.5h-.1c-1.9 0-3.5.8-4.5 2.3l1.8 1.2c.7-1.1 1.9-1.4 2.7-1.4 1.1 0 1.9.3 2.4.9.4.4.6 1 .7 1.8-.9-.2-1.9-.2-3-.2-3 .2-4.9 1.9-4.8 4.3.1 1.2.7 2.3 1.7 2.9.9.6 2 .9 3.1.8 1.5-.1 2.7-.6 3.5-1.7.6-.8 1-1.8 1.2-3.1.7.4 1.2 1 1.5 1.6.5 1.2.5 3.1-1 4.6-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5-1.2-1.5-1.8-3.7-1.9-6.5.1-2.8.7-5 1.9-6.5 1.3-1.6 3.3-2.5 5.9-2.5 2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 2.9l2.1-.6c-.4-1.4-1-2.6-1.8-3.6C17.8 1.9 15.3.8 12 .8h-.1C8.7.8 6.2 1.9 4.6 4 3.1 5.8 2.4 8.4 2.3 11.6v.1c.1 3.2.8 5.8 2.3 7.6 1.6 2.1 4.1 3.2 7.4 3.2 2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.1-1.4-2-2.6-2.6zm-5.3 4.9c-1.3.1-2.6-.5-2.6-1.6-.1-.8.6-1.8 2.8-1.9h.7c.8 0 1.5.1 2.2.2-.3 3-1.7 3.2-3.1 3.3z"/></svg>Threads</a>
+        </div>
+      </div>
+      <div class="phone reveal d2">
+        <div class="scr" id="scr">
+          <button class="poster" id="poster" aria-label="유튜브 쇼츠 재생: 어쩌다 26살 대표 밑에서 일하게 됐습니다">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <small>YOUTUBE SHORTS · 라윗모</small>
+            <b>어쩌다 26살 대표 밑에서<br>일하게 됐습니다....</b>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="cbox reveal">
+        <div class="cgrid">
+          <div>
+            <div class="kicker">Contact <span>문의</span></div>
+            <h2>함께 별빛을<br><em>밝혀 주세요</em></h2>
+            <p class="sub">서비스 이용, 제휴(장례식장·동물병원·보호소), 투자와 협업 문의 모두 환영합니다.</p>
+            <div class="ctas" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px">
+              <a class="btn btn-gold magnet" href="mailto:kimmc@risewithmore.com">이메일 보내기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-ghost magnet" href="tel:01058401229">전화 문의</a>
+            </div>
+          </div>
+          <div class="cinfo">
+            <a href="mailto:kimmc@risewithmore.com"><span>EMAIL</span><b>kimmc@risewithmore.com</b></a>
+            <a href="tel:01058401229"><span>고객지원</span><b>010-5840-1229</b></a>
+            <a href="https://petstarway.com" target="_blank" rel="noopener"><span>SERVICE</span><b>petstarway.com</b></a>
+            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%84%A0%EC%9C%A0%EB%8F%992%EB%A1%9C%2074" target="_blank" rel="noopener"><span>OFFICE</span><b>서울 영등포구 선유동2로 74, 11층 L29호<br>(당산동5가, 디모어타워)</b></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#top" class="logo"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.5" stroke="#ead6a6" stroke-opacity=".5"/><path d="M20 7l2.6 8.4L31 18l-8.4 2.6L20 29l-2.6-8.4L9 18l8.4-2.6z" fill="#e3c88d"/></svg><div><b>RISE WITH MORE</b><small>라이즈위드모어</small></div></a>
+        <dl class="biz">
+          <dt>상호</dt><dd>라이즈위드모어</dd>
+          <dt>대표자</dt><dd>김민찬</dd>
+          <dt>사업자등록번호</dt><dd>722-06-03434</dd>
+          <dt>주소</dt><dd>서울특별시 영등포구 선유동2로 74, 11층 L29호 (당산동5가, 디모어타워)</dd>
+          <dt>연락처</dt><dd>010-5840-1229 · kimmc@risewithmore.com</dd>
+        </dl>
+      </div>
+      <div style="display:grid;gap:10px;align-content:start">
+        <a href="https://petstarway.com" target="_blank" rel="noopener">PetStarWay 별빛 숲</a>
+        <a href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener">Threads</a>
+      </div>
+    </div>
+    <p class="fnote">© 2026 Rise With More. All rights reserved. 로드맵의 ‘Next · Global · Beyond’ 항목은 준비 중이거나 계획 단계인 기능입니다. 소망이의 자리는 서비스 예시입니다.</p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* starfield */
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');let W,H,stars=[],shoot=null,dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;const n=Math.round(innerWidth*innerHeight/3800);stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.25+.25)*dpr,p:Math.random()*6.28,s:.4+Math.random()*1.4,c:Math.random()<.12?'240,195,214':Math.random()<.2?'234,214,166':'255,250,240',z:Math.random()}));}
+size();addEventListener('resize',size);
+let sy=0;addEventListener('scroll',()=>{sy=scrollY},{passive:true});
+function frame(t){cx.clearRect(0,0,W,H);const g=cx.createRadialGradient(W*.75,-H*.1,0,W*.75,-H*.1,H*1.1);g.addColorStop(0,'rgba(62,48,120,.55)');g.addColorStop(1,'rgba(10,14,28,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ for(const s of stars){const a=.35+.65*Math.abs(Math.sin(s.p+t*.001*s.s));let y=(s.y-sy*dpr*(.04+s.z*.1))%H;if(y<0)y+=H;cx.beginPath();cx.arc(s.x,y,s.r,0,6.283);cx.fillStyle=`rgba(${s.c},${a})`;cx.fill();if(s.r>1.25*dpr){cx.fillStyle=`rgba(${s.c},${a*.12})`;cx.beginPath();cx.arc(s.x,y,s.r*4,0,6.283);cx.fill();}}
+ if(!shoot&&Math.random()<.004){shoot={x:Math.random()*W*.8+W*.1,y:Math.random()*H*.35,l:0,v:(9+Math.random()*6)*dpr};}
+ if(shoot){shoot.l+=1;const x2=shoot.x+shoot.l*shoot.v,y2=shoot.y+shoot.l*shoot.v*.42;const gr=cx.createLinearGradient(shoot.x+ (shoot.l-12)*shoot.v,shoot.y+(shoot.l-12)*shoot.v*.42,x2,y2);gr.addColorStop(0,'rgba(255,245,220,0)');gr.addColorStop(1,'rgba(255,245,220,.9)');cx.strokeStyle=gr;cx.lineWidth=1.4*dpr;cx.beginPath();cx.moveTo(shoot.x+(shoot.l-12)*shoot.v,shoot.y+(shoot.l-12)*shoot.v*.42);cx.lineTo(x2,y2);cx.stroke();if(shoot.l>40)shoot=null;}
+ if(!reduce)requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+/* petals */
+if(!reduce){const pe=document.getElementById('petals');const n=innerWidth<640?9:16;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.setProperty('--dx',(Math.random()*30-10)+'vw');p.style.animationDuration=(14+Math.random()*14)+'s';p.style.animationDelay=(-Math.random()*25)+'s';const s=.6+Math.random()*.8;p.style.width=12*s+'px';p.style.height=10*s+'px';pe.appendChild(p);}}
+/* cursor glow + magnet */
+const gl=document.getElementById('glow');addEventListener('pointermove',e=>{gl.style.left=e.clientX+'px';gl.style.top=e.clientY+'px';});
+document.querySelectorAll('.magnet').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`;});b.addEventListener('pointerleave',()=>b.style.transform='');});
+/* feature spotlight */
+document.querySelectorAll('.feat').forEach(f=>f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--x',e.clientX-r.left+'px');f.style.setProperty('--y',e.clientY-r.top+'px');}));
+/* nav */
+const nav=document.getElementById('nav');const onS=()=>nav.classList.toggle('scrolled',scrollY>30);onS();addEventListener('scroll',onS,{passive:true});
+const menu=document.getElementById('menu');document.getElementById('burger').onclick=()=>menu.classList.toggle('open');menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.16,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal,#pipe').forEach(el=>io.observe(el));
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count,comma='comma' in el.dataset;const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1800),v=Math.round(to*(1-Math.pow(1-k,4)));el.textContent=comma?v.toLocaleString('ko-KR'):v;if(k<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);cio.unobserve(el);}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+/* manifesto word light */
+const q=document.getElementById('quote');q.innerHTML=q.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');const ws=[...q.querySelectorAll('.w')];
+const light=()=>{const r=q.getBoundingClientRect();const k=Math.min(1,Math.max(0,(innerHeight*.82-r.top)/(r.height+innerHeight*.35)));const n=Math.round(k*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n));};
+addEventListener('scroll',light,{passive:true});light();
+/* hero arch parallax */
+const arch=document.getElementById('arch'),aimg=arch.querySelector('img');addEventListener('pointermove',e=>{if(innerWidth<1000)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;arch.style.transform=`perspective(1000px) rotateY(${x*6}deg) rotateX(${-y*5}deg)`;aimg.style.transform=`scale(1.12) translate(${-x*14}px,${-y*14}px)`;});
+/* browser tilt + shot parallax */
+const br=document.getElementById('browser'),shot=document.getElementById('shotImg');
+addEventListener('scroll',()=>{const r=br.getBoundingClientRect();const k=(r.top+r.height/2-innerHeight/2)/innerHeight;shot.style.transform=`translateY(${-8+k*-8}%)`;},{passive:true});
+br.addEventListener('pointermove',e=>{const r=br.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;br.style.transform=`perspective(1600px) rotateY(${x*4}deg) rotateX(${-y*3}deg)`;});
+br.addEventListener('pointerleave',()=>br.style.transform='');
+if(matchMedia('(hover:none)').matches){document.querySelectorAll('.hotspot').forEach(h=>h.classList.add('on'));}
+/* garden ring */
+const orbit=document.getElementById('orbit'),NS='http://www.w3.org/2000/svg';const num=document.getElementById('ringNum'),lab=document.getElementById('ringLabel'),desc=document.getElementById('ringDesc');
+for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,x=250+196*Math.cos(a),y=250+196*Math.sin(a);const g=document.createElementNS(NS,'g');g.setAttribute('class','gnode');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',`정원 ${String(i+1).padStart(2,'0')}`);
+ g.innerHTML=`<circle cx="${x}" cy="${y}" r="22" fill="rgba(234,214,166,.08)" stroke="rgba(234,214,166,.4)"/><circle class="core" cx="${x}" cy="${y}" r="6" fill="#c9ad6e"/><text x="${x}" y="${y+42}" text-anchor="middle" fill="rgba(246,240,230,.55)" font-size="12" font-family="Cormorant Garamond" letter-spacing="2" style="font-variant-numeric:lining-nums">G${String(i+1).padStart(2,'0')}</text>`;
+ const pick=()=>{orbit.querySelectorAll('.gnode').forEach(n=>n.classList.remove('active'));g.classList.add('active');num.textContent='100';lab.textContent=`GARDEN ${String(i+1).padStart(2,'0')}`;desc.textContent=`정원 ${String(i+1).padStart(2,'0')} · 자리 ${i*100+1}–${i*100+100}`;};
+ g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});orbit.appendChild(g);}
+
+/* rail drag */
+const rail=document.getElementById('rail');let down=false,sx=0,sl=0,moved=false;
+rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=rail.scrollLeft;rail.classList.add('drag');});
+addEventListener('pointerup',()=>{down=false;rail.classList.remove('drag');});
+addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx;if(Math.abs(d)>4)moved=true;rail.scrollLeft=sl-d;});
+/* somang slideshow */
+const nimgs=[...document.querySelectorAll('#niche img')],tbs=[...document.querySelectorAll('#thumbs button')];let cur=0,timer;
+const show=i=>{cur=i;nimgs.forEach((im,k)=>im.classList.toggle('show',k===i));tbs.forEach((b,k)=>b.classList.toggle('on',k===i));};
+const auto=()=>{clearInterval(timer);timer=setInterval(()=>show((cur+1)%nimgs.length),4200);};tbs.forEach((b,i)=>b.onclick=()=>{show(i);auto();});auto();
+/* shorts */
+document.getElementById('poster').onclick=()=>{const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/Uysg0FbEVZw?autoplay=1&rel=0&playsinline=1';f.title='라윗모 유튜브 쇼츠';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;const s=document.getElementById('scr');s.innerHTML='';s.appendChild(f);};
+})();
+</script>
+</body>
+</html>
