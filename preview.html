@@ -574,7 +574,7 @@ const CFG={
 function upgradeMaterial(mt,cfg){
   const p=cfg.sheen?new THREE.MeshPhysicalMaterial({map:mt.map,color:mt.color,roughness:1,metalness:0,sheen:1,sheenRoughness:.55,sheenColor:new THREE.Color(cfg.sheen)}):new THREE.MeshPhysicalMaterial({map:mt.map,color:mt.color,roughness:cfg.base??.6,metalness:0,clearcoat:cfg.mask?.0:0});
   if(p.map){p.map.colorSpace=THREE.SRGBColorSpace;p.map.anisotropy=8}
-  p.envMapIntensity=1;
+  p.envMapIntensity=1;const ck='rwm|'+(cfg.mask||'')+'|'+(cfg.tint||'')+'|'+cfg.met+'|'+cfg.rough+'|'+(cfg.sheen?1:0);p.customProgramCacheKey=()=>ck;
   if(cfg.mask){p.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
 {vec3 a=pow(max(diffuseColor.rgb,vec3(0.)),vec3(1./2.2));float l=dot(a,vec3(.2126,.7152,.0722));float mx=max(a.r,max(a.g,a.b)),mn=min(a.r,min(a.g,a.b));float sat=mx>0.001?(mx-mn)/mx:0.;
 float m=clamp(${cfg.mask},0.,1.);${cfg.tint?'diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*'+cfg.tint+',m);':''}metalnessFactor=mix(metalnessFactor,${cfg.met.toFixed(2)},m);roughnessFactor=mix(roughnessFactor,${cfg.rough.toFixed(2)},m);
