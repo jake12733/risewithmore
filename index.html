@@ -267,7 +267,23 @@ footer{background:var(--ink);color:rgba(252,246,234,.6);padding:0 0 34px}
   .hero .facts{gap:22px}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.mq-t{animation:none}}
-@media(max-width:640px){.facts{display:grid!important;grid-template-columns:1fr 1fr;gap:18px 12px}}</style>
+@media(max-width:640px){.facts{display:grid!important;grid-template-columns:1fr 1fr;gap:18px 12px}}.proc .pphoto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;transform:scale(.94);transition:opacity .7s,transform .9s var(--ease);pointer-events:none;z-index:2}
+.proc .pphoto.on{opacity:1;transform:none}
+.pcard{position:relative;width:52%;aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);border:7px solid #f4efe6;background:#ddd}
+.pcard img{width:100%;height:100%;object-fit:cover;display:block}
+.pscan{position:absolute;left:0;right:0;height:35%;top:-35%;background:linear-gradient(180deg,transparent,rgba(79,134,255,.35) 85%,#9cc0ff);opacity:0}
+.pphoto.scan .pscan{opacity:1;animation:pscan 1.5s linear infinite}
+@keyframes pscan{to{top:100%}}
+.pcap{font:600 .68rem 'JetBrains Mono',monospace;letter-spacing:.14em;color:#c9c4bb}
+.plabel{position:absolute;left:22px;bottom:68px;z-index:3;max-width:74%;pointer-events:none}
+.plabel b{display:block;color:#fff;font-size:1.05rem;margin-bottom:4px}
+.plabel span{color:#b9b4ab;font-size:.82rem;line-height:1.5;word-break:keep-all}
+.psteps{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;z-index:3}
+.psteps button{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#9d978d;font:600 .66rem 'JetBrains Mono',monospace;letter-spacing:.02em;padding:9px 2px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .3s,border-color .3s}
+.psteps button em{position:absolute;inset:0;z-index:-1;transform-origin:left;transform:scaleX(var(--p,0));background:rgba(79,134,255,.38);opacity:0}
+.psteps button.on{color:#fff;border-color:#4f86ff}.psteps button.on em{opacity:1}
+.psteps button.done{color:#dfe8ff;border-color:rgba(79,134,255,.45)}.psteps button.done em{opacity:1;transform:scaleX(1);background:rgba(79,134,255,.16)}
+@media(max-width:640px){.psteps{left:10px;right:10px;bottom:10px;gap:4px}.psteps button{font-size:.56rem;padding:8px 0}.plabel{left:14px;bottom:52px;max-width:88%}.plabel b{font-size:.92rem}.stage.proc{aspect-ratio:4/5!important;height:auto!important;min-height:0!important}.plabel span{font-size:.74rem}.pcard{width:58%}}</style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -367,7 +383,11 @@ footer{background:var(--ink);color:rgba(252,246,234,.6);padding:0 0 34px}
         <div class="cap rv"><span class="n">T/04</span><h3>로컬 AI</h3><p>고객 데이터를 우리 서버 안에 두는 자체 AI를 준비합니다.</p></div>
       </div>
     </div>
-    <div class="stage dark rv" data-model="chip"><div class="tag"><b></b>AI · 03</div><div class="ld"><div><i></i>LOADING 3D</div></div><div class="hint">DRAG TO ROTATE</div></div>
+    <div class="stage dark rv proc" data-model="camera" data-process="1"><div class="tag"><b></b>PHOTO → 3D · 03</div><div class="ld"><div><i></i>LOADING 3D</div></div>
+      <div class="pphoto"><div class="pcard"><img src="img/process/camera.jpg" alt="3D로 만들기 전 원본 사진: 빈티지 필름 카메라"><i class="pscan"></i></div><span class="pcap">INPUT · 사진 1장</span></div>
+      <div class="plabel"><b id="pTitle">사진 1장</b><span id="pDesc">물건을 찍은 사진 한 장에서 시작합니다.</span></div>
+      <div class="psteps" role="tablist" aria-label="3D 제작 과정"><button data-i="0"><em></em>01 사진</button><button data-i="1"><em></em>02 스캔</button><button data-i="2"><em></em>03 메시</button><button data-i="3"><em></em>04 형태</button><button data-i="4"><em></em>05 텍스처</button></div>
+    </div>
   </div>
 </section>
 
@@ -564,6 +584,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const CFG={
   rocket:{h:2.6,swing:3.2,spin:true,exp:1.2,base:.38,mask:'(1.-smoothstep(.12,.22,sat))*smoothstep(.30,.42,l)',met:1.,rough:.3},
   laptop:{h:1.25,yaw:-.35,swing:.45,cam:[0,1.25,3.2],exp:1.0,base:.5,mask:'(1.-smoothstep(.07,.16,sat))*smoothstep(.33,.45,l)*(1.-smoothstep(.80,.88,l))',met:.95,rough:.3},
+  camera:{h:.62,yaw:-.45,swing:.7,cam:[0,.75,3.6],lift:.1,zoom:1.08,darkRough:.5,exp:1.08,base:.5,mask:'(1.-smoothstep(.1,.2,sat))*smoothstep(.42,.56,l)',met:1.,rough:.28},
   chip:{h:1.0,yaw:.6,swing:.6,zoom:1.3,cam:[0,1.6,2.7],exp:1.1,base:.45,mask:'max((1.-smoothstep(.1,.2,sat))*smoothstep(.35,.5,l), smoothstep(.3,.45,sat)*step(a.b*1.4,a.g)*step(a.g*.6,a.r)*smoothstep(.3,.45,l))',met:1.,rough:.28},
   puppy:{h:1.9,swing:.5,exp:1.05,base:1.,sheen:0xffd9a8},
   toy:{h:1.6,swing:.45,exp:1.05,base:.95,sheen:0xfff0dc},
@@ -574,11 +595,11 @@ const CFG={
 function upgradeMaterial(mt,cfg){
   const p=cfg.sheen?new THREE.MeshPhysicalMaterial({map:mt.map,color:mt.color,roughness:1,metalness:0,sheen:1,sheenRoughness:.55,sheenColor:new THREE.Color(cfg.sheen)}):new THREE.MeshPhysicalMaterial({map:mt.map,color:mt.color,roughness:cfg.base??.6,metalness:0,clearcoat:cfg.mask?.0:0});
   if(p.map){p.map.colorSpace=THREE.SRGBColorSpace;p.map.anisotropy=8}
-  p.envMapIntensity=1;const ck='rwm|'+(cfg.mask||'')+'|'+(cfg.tint||'')+'|'+cfg.met+'|'+cfg.rough+'|'+(cfg.sheen?1:0);p.customProgramCacheKey=()=>ck;
+  p.envMapIntensity=1;const ck='rwm|'+(cfg.mask||'')+'|'+(cfg.tint||'')+'|'+cfg.met+'|'+cfg.rough+'|'+(cfg.sheen?1:0)+'|'+(cfg.darkRough??'');p.customProgramCacheKey=()=>ck;
   if(cfg.mask){p.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
 {vec3 a=pow(max(diffuseColor.rgb,vec3(0.)),vec3(1./2.2));float l=dot(a,vec3(.2126,.7152,.0722));float mx=max(a.r,max(a.g,a.b)),mn=min(a.r,min(a.g,a.b));float sat=mx>0.001?(mx-mn)/mx:0.;
 float m=clamp(${cfg.mask},0.,1.);${cfg.tint?'diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*'+cfg.tint+',m);':''}metalnessFactor=mix(metalnessFactor,${cfg.met.toFixed(2)},m);roughnessFactor=mix(roughnessFactor,${cfg.rough.toFixed(2)},m);
-roughnessFactor=mix(roughnessFactor,.18,(1.-smoothstep(.06,.14,l))*(1.-m));}`)}}
+roughnessFactor=mix(roughnessFactor,${(cfg.darkRough??.18).toFixed(2)},(1.-smoothstep(.06,.14,l))*(1.-m));}`)}}
   else if(!cfg.sheen){p.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
 {vec3 a=pow(max(diffuseColor.rgb,vec3(0.)),vec3(1./2.2));float l=dot(a,vec3(.2126,.7152,.0722));roughnessFactor=mix(roughnessFactor,.18,1.-smoothstep(.06,.14,l));}`)}}
   return p;
@@ -602,15 +623,56 @@ function load(it){if(it.loading)return;it.loading=true;envReady.then(()=>{it.sce
   const box=new THREE.Box3().setFromObject(m);const size=box.getSize(new THREE.Vector3());const s=it.cfg.h/size.y;m.scale.setScalar(s);
   box.setFromObject(m);const c=box.getCenter(new THREE.Vector3());m.position.x-=c.x;m.position.z-=c.z;m.position.y-=box.min.y;
   const inner=new THREE.Group();inner.add(m);inner.rotation.y=it.cfg.yaw||0;it.pivot.add(inner);
-  const sz=box.getSize(new THREE.Vector3());it.target.set(0,sz.y*.5,0);
+  const sz=box.getSize(new THREE.Vector3());it.target.set(0,sz.y*.5-(it.cfg.lift||0),0);
   // auto frame: distance to fit bounding sphere
   const r=Math.max(sz.x,sz.y,sz.z)*.62*(it.cfg.zoom||1);const dist=r/Math.sin(THREE.MathUtils.degToRad(15))*1.02;const dir=new THREE.Vector3(...(it.cfg.cam||[0,1.1,4.6])).sub(new THREE.Vector3(0,0,0)).normalize();
   it.cam.position.copy(it.target).addScaledVector(dir,dist);it.cam.lookAt(it.target);it.baseCam=it.cam.position.clone();
+  if(it.el.dataset.process)buildProcess(it,m,sz);
   it.loaded=true;it.el.classList.add('ready');
  },undefined,err=>{console.warn('model',it.key,err);it.el.classList.add('ready')})})}
+// ---- photo -> 3D process showcase ----
+const PSTEPS=[['사진 1장','물건을 찍은 사진 한 장에서 시작합니다.'],['포인트 스캔','AI가 사진 속 형태를 읽어 수만 개의 점으로 깊이를 잡습니다.'],['메시 생성','점을 이어 면으로 만들고, 실제 비율의 3D 뼈대를 세웁니다.'],['형태 다듬기','표면을 정리해 손에 쥘 수 있는 하나의 형태로 완성합니다.'],['실사 텍스처','재질과 색을 입혀 사진과 같은 실사 3D 모델이 됩니다.']];
+const PDUR=[2.6,2.6,2.4,2.4,2.6,3.0];
+function buildProcess(it,m,sz){
+  renderer.localClippingEnabled=true;
+  const inner=m.parent,H=sz.y,W=Math.max(sz.x,sz.z);
+  const mkPlane=()=>new THREE.Plane(new THREE.Vector3(0,1,0),1e3);
+  const ptsMat=new THREE.PointsMaterial({color:0x8fb4ff,size:.0085,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending});
+  const pts=m.clone(true);const sw=[];pts.traverse(o=>{if(o.isMesh)sw.push(o)});
+  sw.forEach(o=>{const p=new THREE.Points(o.geometry,ptsMat);p.position.copy(o.position);p.quaternion.copy(o.quaternion);p.scale.copy(o.scale);o.parent.add(p);o.parent.remove(o)});
+  const wireMat=new THREE.MeshBasicMaterial({color:0x4f86ff,wireframe:true,transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending});
+  const clayMat=new THREE.MeshStandardMaterial({color:0xc4bfb7,roughness:.62,metalness:0,clipShadows:true});
+  const mk=mat=>{const c=m.clone(true);c.traverse(o=>{if(o.isMesh){o.material=mat;if(mat!==clayMat){o.castShadow=false;o.receiveShadow=false}}});return c};
+  const wire=mk(wireMat),clay=mk(clayMat);inner.add(pts,wire,clay);
+  const fin=new Set();m.traverse(o=>{if(o.isMesh)fin.add(o.material)});
+  const layers=[[pts,[ptsMat]],[wire,[wireMat]],[clay,[clayMat]],[m,[...fin]]].map(([obj,mats])=>{const pl=mkPlane();mats.forEach(mt=>{mt.clippingPlanes=[pl];mt.clipShadows=true});return {obj,pl}});
+  // scan glow plane + ring
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(120,160,255,.55)');gr.addColorStop(.6,'rgba(80,130,255,.18)');gr.addColorStop(1,'rgba(80,130,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);
+  const glow=new THREE.Mesh(new THREE.PlaneGeometry(W*1.25,W*1.25),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));glow.rotation.x=-Math.PI/2;
+  const ring=new THREE.Mesh(new THREE.RingGeometry(W*.6,W*.612,128),new THREE.MeshBasicMaterial({color:0x9cc0ff,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;
+  const scan=new THREE.Group();scan.add(glow,ring);it.pivot.add(scan);
+  const el=it.el,photo=el.querySelector('.pphoto'),btns=[...el.querySelectorAll('.psteps button')],tEl=el.querySelector('#pTitle'),dEl=el.querySelector('#pDesc');
+  const P={t:0,layers,scan,H,photo,btns,tEl,dEl,last:-1};
+  const starts=[];PDUR.reduce((a,d,i)=>(starts[i]=a,a+d),0);P.starts=starts;P.total=PDUR.reduce((a,b)=>a+b,0);
+  btns.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;P.t=i===0?0:starts[i]-.01}));
+  it.proc=P;
+}
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function stepProcess(P,dt){
+  P.t=(P.t+dt)%P.total;let ph=0;while(ph<PDUR.length-1&&P.t>=P.starts[ph+1])ph++;
+  const k=(P.t-P.starts[ph])/PDUR[ph],h=-.02+(P.H+.04)*ease(Math.min(1,k));
+  const L=P.layers;const FULL=l=>{l.obj.visible=true;l.pl.normal.set(0,1,0);l.pl.constant=1e3},OFF=l=>{l.obj.visible=false},BELOW=l=>{l.obj.visible=true;l.pl.normal.set(0,-1,0);l.pl.constant=h},ABOVE=l=>{l.obj.visible=true;l.pl.normal.set(0,1,0);l.pl.constant=-h};
+  L.forEach(OFF);
+  if(ph===1)BELOW(L[0]);else if(ph>=2&&ph<=4){ABOVE(L[ph-2]);BELOW(L[ph-1])}else if(ph===5)FULL(L[3]);
+  P.scan.visible=ph>=1&&ph<=4;P.scan.position.y=h;P.scan.children[0].material.opacity=Math.sin(Math.min(1,k)*Math.PI)*.9+.1;
+  const si=Math.min(ph,4);
+  if(si!==P.last){P.last=si;P.btns.forEach((b,i)=>{b.classList.toggle('on',i===si);b.classList.toggle('done',i<si)});P.tEl.textContent=PSTEPS[si][0];P.dEl.textContent=PSTEPS[si][1]}
+  const fill=ph===5?1:Math.min(1,k);P.btns[si].style.setProperty('--p',fill);
+  P.photo.classList.toggle('on',ph===0||(ph===1&&k<.55));P.photo.classList.toggle('scan',ph===0&&k>.25);
+}
 const lio=new IntersectionObserver(es=>es.forEach(e=>{const it=items.find(i=>i.el===e.target);it.vis=e.isIntersecting;if(e.isIntersecting)load(it)}),{rootMargin:'900px 0px'});
 items.forEach(it=>{lio.observe(it.el);
-  let down=false,lx=0;it.el.addEventListener('pointerdown',e=>{down=true;lx=e.clientX;it.dragV=0;it.el.setPointerCapture(e.pointerId)});
+  let down=false,lx=0;it.el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;down=true;lx=e.clientX;it.dragV=0;it.el.setPointerCapture(e.pointerId)});
   it.el.addEventListener('pointermove',e=>{const r=it.el.getBoundingClientRect();it.mx=(e.clientX-r.left)/r.width-.5;it.my=(e.clientY-r.top)/r.height-.5;if(!down)return;const dx=e.clientX-lx;lx=e.clientX;it.drag+=dx*.012;it.dragV=dx*.012});
   const up=()=>{down=false};it.el.addEventListener('pointerup',up);it.el.addEventListener('pointercancel',up);it.el.addEventListener('pointerleave',()=>{it.mx=0;it.my=0});
 });
@@ -625,7 +687,8 @@ function frame(){requestAnimationFrame(frame);if(document.hidden)return;const dt
     const sp=(r.top+r.height/2-H/2)/H;
     const idle=it.cfg.spin?t*.35:Math.sin((t+it.t0)*.45)*it.cfg.swing*.5;
     it.pivot.rotation.y=idle+it.drag-sp*.6;
-    it.pivot.position.y=Math.sin((t+it.t0)*1.1)*.03;
+    it.pivot.position.y=it.proc?0:Math.sin((t+it.t0)*1.1)*.03;
+    if(it.proc)stepProcess(it.proc,dt);
     if(it.baseCam){const mx=it.mx||0,my=it.my||0;it.cam.position.set(it.baseCam.x+mx*.35,it.baseCam.y-my*.25,it.baseCam.z);it.cam.lookAt(it.target)}
     it.cam.aspect=r.width/r.height;it.cam.updateProjectionMatrix();
     renderer.toneMappingExposure=it.cfg.exp||1;
