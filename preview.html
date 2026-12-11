@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>RiseWithMore — 라이즈위드모어 · 3D × AI 스타트업</title>
+<meta name="description" content="라이즈위드모어(RiseWithMore)는 실시간 3D 웹과 AI 3D 생성 기술로 제품을 만드는 서울의 스타트업입니다. 메인 프로젝트: 펫스타웨이, 서울포르마.">
+<meta name="theme-color" content="#fcf6ea">
+<link rel="canonical" href="https://jake12733.github.io/risewithmore/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RiseWithMore — 더 많은 것과 함께, 다시 일어섭니다">
+<meta property="og:description" content="3D × AI 스타트업 라이즈위드모어. 메인 프로젝트 펫스타웨이(PetStarWay) · 서울포르마.">
+<meta property="og:image" content="https://jake12733.github.io/risewithmore/img/rwm-banner.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141414'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='800' font-size='36' fill='%23fcf6ea'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --cream:#fcf6ea;--cream-2:#f4ecdc;--card:#fffdf8;--ink:#141414;--ink-2:#3b3a36;--mute:#7c776c;--line:rgba(20,20,20,.12);
+  --blue:#2457e6;--coral:#f2603d;--lime:#d8e86c;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--r:28px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:430;line-height:1.65;letter-spacing:-.018em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--blue);color:#fff}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:5;pointer-events:none}
+
+/* header */
+header{position:fixed;top:14px;left:0;right:0;z-index:50}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 10px 0 22px;border-radius:999px;background:rgba(252,246,234,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--line);box-shadow:0 10px 40px -20px rgba(0,0,0,.25)}
+.brand{font-weight:800;font-size:1.08rem;letter-spacing:-.04em;display:flex;align-items:center;gap:9px}
+.brand .mk{width:28px;height:28px;border-radius:9px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:.86rem}
+.hd nav{display:flex;gap:26px}
+.hd nav a{font-size:.88rem;font-weight:550;color:var(--ink-2);transition:color .2s}
+.hd nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:650;font-size:.9rem;border:1px solid var(--ink);transition:transform .3s var(--ease),background .3s,color .3s;cursor:pointer;background:none;color:var(--ink);font-family:var(--sans)}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:var(--cream)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.lg{height:54px;padding:0 26px;font-size:.98rem}
+.menu-btn{display:none}
+.ov{position:fixed;inset:0;background:var(--cream);z-index:60;display:flex;flex-direction:column;justify-content:space-between;padding:26px 24px 40px;transform:translateY(-100%);visibility:hidden;overflow:hidden;transition:transform .6s var(--ease),visibility .6s}
+.ov.on{transform:none;visibility:visible}
+.ov nav a{display:block;font-size:min(10vw,7vh);font-weight:780;letter-spacing:-.05em;line-height:1.2}
+
+/* common */
+section{position:relative;padding:130px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
+h1,h2{font-weight:800;letter-spacing:-.055em;line-height:1.08}
+h2{font-size:clamp(2.1rem,4.6vw,3.9rem);margin-bottom:20px}
+h2 .hl{color:var(--blue)}
+h3{font-size:1.18rem;font-weight:720;letter-spacing:-.035em}
+.lead{font-size:1.08rem;color:var(--ink-2);max-width:560px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.split.rev>.stage{order:-1}
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* 3D stage */
+.stage{position:relative;aspect-ratio:1/1;border-radius:36px;background:radial-gradient(90% 80% at 50% 38%,#ffffff 0%,#f1eadb 62%,#e7dcc6 100%);overflow:hidden;cursor:grab;touch-action:pan-y;box-shadow:inset 0 0 0 1px rgba(20,20,20,.06),0 40px 80px -50px rgba(60,40,10,.35)}
+.stage:active{cursor:grabbing}
+.stage .tag{position:absolute;left:20px;top:18px;z-index:6;font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;gap:8px;align-items:center}
+.stage .tag b{width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.stage .hint{position:absolute;right:20px;bottom:16px;z-index:6;font:500 .66rem var(--mono);letter-spacing:.06em;color:var(--mute);opacity:.8}
+.stage .ld{position:absolute;inset:0;display:grid;place-items:center;font:500 .7rem var(--mono);color:var(--mute);letter-spacing:.08em;transition:opacity .6s}
+.stage.ready .ld{opacity:0}
+.stage .ld i{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--blue);animation:sp 1s linear infinite;display:block;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.stage.dark{background:radial-gradient(90% 80% at 50% 38%,#2b2b31 0%,#151519 70%,#0d0d10 100%)}
+.stage.dark .tag,.stage.dark .hint,.stage.dark .ld{color:rgba(255,255,255,.55)}
+
+/* hero */
+.hero{padding:150px 0 70px;min-height:100vh;display:flex;align-items:center}
+.hero .split{grid-template-columns:1.05fr .95fr}
+.hero h1{font-size:clamp(2.7rem,6.2vw,5.8rem)}h1,h2,h3,p,li{word-break:keep-all;overflow-wrap:break-word}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.16em;background:var(--blue);border-radius:99px;transform:scaleX(0);transform-origin:left;animation:ul 1.2s .6s var(--ease) forwards;z-index:-1;opacity:.9}
+.hero h1 .c{color:var(--coral)}
+@keyframes ul{to{transform:scaleX(1)}}
+.hero .lead{margin-top:26px;font-size:1.15rem}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero .facts{display:flex;gap:34px;margin-top:46px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero .facts div b{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.04em}
+.hero .facts div span{font-size:.82rem;color:var(--mute)}
+.hero .stage{aspect-ratio:4/5}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.84rem;font-weight:600;margin-bottom:26px}
+.badge i{font-style:normal;background:var(--ink);color:var(--cream);font:600 .66rem var(--mono);padding:4px 9px;border-radius:99px;letter-spacing:.06em}
+
+/* marquee */
+.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--cream-2)}
+.mq-t{display:flex;gap:46px;width:max-content;animation:mq 38s linear infinite;font-size:1.5rem;font-weight:780;letter-spacing:-.04em;white-space:nowrap}
+.mq-t span{display:inline-flex;align-items:center;gap:46px}
+.mq-t span::after{content:"✦";color:var(--coral);font-size:1rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* banner */
+.bn{padding:110px 0}
+.bn-card{border-radius:36px;overflow:hidden;border:1px solid var(--line);background:#fcf6ea;box-shadow:0 40px 90px -60px rgba(0,0,0,.4)}
+.bn-card img{width:100%;height:auto}
+.bn-row{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:40px;align-items:end}
+.bn-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+/* principles */
+.prin{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.prin div{display:grid;grid-template-columns:56px 1fr;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.prin span{grid-row:span 2;font:500 .76rem var(--mono);color:var(--coral);padding-top:4px}
+.prin p{color:var(--mute);font-size:.95rem}
+
+/* structure */
+.org{display:grid;grid-template-columns:1fr;gap:16px;margin-top:40px}
+.org-top{display:flex;justify-content:center}
+.oc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:0 20px 50px -40px rgba(0,0,0,.35)}
+.oc .mono{color:var(--mute)}
+.oc h3{margin:8px 0 6px;font-size:1.4rem}
+.oc p{color:var(--ink-2);font-size:.94rem}
+.oc.parent{background:var(--ink);color:var(--cream);width:min(520px,100%);text-align:center}
+.oc.parent p,.oc.parent .mono{color:rgba(252,246,234,.7)}
+.org-line{height:40px;position:relative}
+.org-line::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed rgba(20,20,20,.3)}
+.org-line::after{content:"";position:absolute;left:25%;right:25%;bottom:0;border-top:1.5px dashed rgba(20,20,20,.3)}
+.org-kids{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.oc .pill{display:inline-block;margin-top:12px;font:600 .72rem var(--mono);padding:5px 10px;border-radius:99px;letter-spacing:.05em}
+.pill.blue{background:rgba(36,87,230,.1);color:var(--blue)}
+.pill.coral{background:rgba(242,96,61,.12);color:var(--coral)}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.cap{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.cap .n{font:500 .7rem var(--mono);color:var(--blue)}
+.cap h3{margin:8px 0 6px}
+.cap p{font-size:.9rem;color:var(--mute)}
+
+/* product */
+.prod-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:8px;align-items:center;font:600 .74rem var(--mono);letter-spacing:.05em;padding:6px 12px;border-radius:99px;background:var(--ink);color:var(--cream);margin-bottom:16px}
+.chip.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#58d68d;box-shadow:0 0 8px #58d68d}
+.chip.soon{background:var(--coral)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.stats b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.05em;line-height:1.1}
+.stats span{font-size:.8rem;color:var(--mute)}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.feat span{font-size:.84rem;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(20px,calc((100vw - 1240px)/2)) 20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tc{flex:none;width:min(360px,78vw);scroll-snap-align:start;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s}
+.tc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.tc .im{position:relative;aspect-ratio:16/10;overflow:hidden;background:#222}
+.tc .im img{width:100%;height:100%;object-fit:cover}
+.tc .fl{position:absolute;left:12px;top:12px;display:flex;gap:6px}
+.tc .fl span{font:600 .68rem var(--mono);padding:5px 9px;border-radius:99px;background:rgba(252,246,234,.92);letter-spacing:.04em}
+.tc .fl .wip{background:var(--coral);color:#fff}
+.tc .bd{padding:18px 20px 22px}
+.tc .bd p{color:var(--mute);font-size:.88rem;margin-top:6px}
+.tc .bd .seat{margin-top:12px;font:500 .72rem var(--mono);color:var(--blue)}
+.rail-nav{display:flex;gap:8px}
+.rail-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:none;font-size:1.1rem;cursor:pointer;transition:background .3s,color .3s}
+.rail-nav button:hover{background:var(--ink);color:var(--cream)}
+
+/* pipeline */
+.pipe{list-style:none;display:grid;gap:8px;margin-top:26px;counter-reset:p}
+.pipe li{display:grid;grid-template-columns:44px 1fr;gap:2px 12px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--card);transition:border-color .4s,transform .4s var(--ease)}
+.pipe li span{grid-row:span 2;font:600 .78rem var(--mono);color:var(--mute);padding-top:3px}
+.pipe li p{font-size:.86rem;color:var(--mute)}
+.pipe li.on{border-color:var(--blue);transform:translateX(6px)}
+.pipe li.on span{color:var(--blue)}
+
+/* global */
+.mkt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.mkt div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.mkt b{display:block}
+.mkt span{font-size:.8rem;color:var(--mute)}
+.route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:18px;font-size:.88rem}
+.route span{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.route span.done{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.route span.now{border-color:var(--coral);color:var(--coral);font-weight:650}
+.route i{font-style:normal;color:var(--mute)}
+
+/* roadmap */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 22px}
+.st .when{font:600 .72rem var(--mono);color:var(--blue);letter-spacing:.06em}
+.st h3{margin:10px 0 12px}
+.st ul{list-style:none;display:grid;gap:7px}
+.st li{font-size:.88rem;color:var(--ink-2);padding-left:16px;position:relative}
+.st li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--line)}
+.st.now{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.st.now li{color:rgba(252,246,234,.82)}
+.st.now li::before{background:var(--coral)}
+.st.now .when{color:var(--lime)}
+.give{margin-top:16px;border-radius:28px;padding:34px;background:var(--blue);color:#fff;display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center}
+.give h3{font-size:1.8rem;letter-spacing:-.05em;line-height:1.2}
+.give p{opacity:.86}
+.give q{display:block;font-size:1.05rem;font-weight:600;background:rgba(255,255,255,.12);border-radius:18px;padding:18px 20px;quotes:none}
+.give small{display:block;margin-top:10px;opacity:.7;font:500 .7rem var(--mono);letter-spacing:.05em}
+
+/* channels / faq */
+.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.ch a{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;min-height:170px;display:flex;flex-direction:column;gap:8px;transition:transform .4s var(--ease),border-color .3s}
+.ch a:hover{transform:translateY(-6px);border-color:var(--blue)}
+.ch a .mono{color:var(--coral)}
+.ch a b{font-size:1.15rem}
+.ch a p{color:var(--mute);font-size:.88rem}
+.faq{margin-top:50px;border-top:1px solid var(--line)}
+.fq{border-bottom:1px solid var(--line)}
+.fq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;background:none;border:0;font:700 1.05rem var(--sans);letter-spacing:-.03em;text-align:left;cursor:pointer;color:var(--ink)}
+.fq button::after{content:"+";font-size:1.5rem;font-weight:300;transition:transform .4s var(--ease)}
+.fq.open button::after{transform:rotate(45deg)}
+.fq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.fq.open .a{grid-template-rows:1fr}
+.fq .a p{overflow:hidden;color:var(--ink-2)}
+.fq.open .a p{padding-bottom:22px}
+
+/* contact */
+.ct{background:var(--ink);color:var(--cream);border-radius:44px 44px 0 0;padding:120px 0 60px}
+.ct .eyebrow{color:var(--lime)}
+.ct h2 .hl{color:var(--lime)}
+.ct .stage{background:radial-gradient(90% 80% at 50% 38%,#2b2b31 0%,#151519 70%,#0d0d10 100%)}
+.ct dl{display:grid;gap:16px;margin-top:28px}
+.ct dt{color:rgba(252,246,234,.5)}
+.ct dd{font-size:1.08rem;font-weight:550}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:40px}
+form .full{grid-column:1/-1}
+form input,form textarea{width:100%;padding:15px 16px;border-radius:16px;border:1px solid rgba(252,246,234,.18);background:rgba(252,246,234,.05);color:var(--cream);font:inherit;font-size:.95rem;outline:none;transition:border-color .3s}
+form input::placeholder,form textarea::placeholder{color:rgba(252,246,234,.45)}
+form input:focus,form textarea:focus{border-color:var(--lime)}
+form textarea{min-height:130px;resize:vertical}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.chips input{display:none}
+.chips label{padding:8px 14px;border-radius:99px;border:1px solid rgba(252,246,234,.2);font-size:.85rem;cursor:pointer;transition:all .3s}
+.chips input:checked+label{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.ferr{grid-column:1/-1;color:#ff9a8a;font-size:.85rem;min-height:1em}
+.note{grid-column:1/-1;color:rgba(252,246,234,.5);font-size:.8rem}
+footer{background:var(--ink);color:rgba(252,246,234,.6);padding:0 0 34px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:26px;border-top:1px solid rgba(252,246,234,.12);font:500 .72rem var(--mono);letter-spacing:.04em}
+.ft a:hover{color:var(--cream)}
+.wm{font-weight:850;letter-spacing:-.07em;font-size:clamp(3rem,14.5vw,13.5rem);line-height:.9;color:var(--cream);margin-top:40px;white-space:nowrap}
+.wm span{color:var(--lime)}
+
+@media (max-width:980px){
+  .hd nav,.hd .btn.dark{display:none}
+  .menu-btn{display:inline-flex}
+  section{padding:90px 0}
+  .split,.hero .split,.bn-row,.give{grid-template-columns:1fr;gap:34px}
+  .split.rev>.stage{order:0}
+  .hero{padding-top:120px}
+  .hero .stage{aspect-ratio:1/1}
+  .tl,.ch{grid-template-columns:1fr 1fr}
+  .org-kids{grid-template-columns:1fr}
+  .org-line::after{display:none}
+  .bn-links{justify-content:flex-start}
+}
+@media (max-width:560px){
+  .tl,.ch,.caps,.mkt,form{grid-template-columns:1fr}
+  .stats b{font-size:1.5rem}
+  .hero .facts{gap:22px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.mq-t{animation:none}}
+@media(max-width:640px){.facts{display:grid!important;grid-template-columns:1fr 1fr;gap:18px 12px}}.proc .pphoto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;transform:scale(.94);transition:opacity .7s,transform .9s var(--ease);pointer-events:none;z-index:2}
+.proc .pphoto.on{opacity:1;transform:none}
+.pcard{position:relative;width:52%;aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);border:7px solid #f4efe6;background:#ddd}
+.pcard img{width:100%;height:100%;object-fit:cover;display:block}
+.pscan{position:absolute;left:0;right:0;height:35%;top:-35%;background:linear-gradient(180deg,transparent,rgba(79,134,255,.35) 85%,#9cc0ff);opacity:0}
+.pphoto.scan .pscan{opacity:1;animation:pscan 1.5s linear infinite}
+@keyframes pscan{to{top:100%}}
+.pcap{font:600 .68rem 'JetBrains Mono',monospace;letter-spacing:.14em;color:#c9c4bb}
+.plabel{position:absolute;left:22px;bottom:68px;z-index:3;max-width:74%;pointer-events:none}
+.plabel b{display:block;color:#fff;font-size:1.05rem;margin-bottom:4px}
+.plabel span{color:#b9b4ab;font-size:.82rem;line-height:1.5;word-break:keep-all}
+.psteps{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;z-index:3}
+.psteps button{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#9d978d;font:600 .66rem 'JetBrains Mono',monospace;letter-spacing:.02em;padding:9px 2px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .3s,border-color .3s}
+.psteps button em{position:absolute;inset:0;z-index:-1;transform-origin:left;transform:scaleX(var(--p,0));background:rgba(79,134,255,.38);opacity:0}
+.psteps button.on{color:#fff;border-color:#4f86ff}.psteps button.on em{opacity:1}
+.psteps button.done{color:#dfe8ff;border-color:rgba(79,134,255,.45)}.psteps button.done em{opacity:1;transform:scaleX(1);background:rgba(79,134,255,.16)}
+@media(max-width:640px){.psteps{left:10px;right:10px;bottom:10px;gap:4px}.psteps button{font-size:.56rem;padding:8px 0}.plabel{left:14px;bottom:52px;max-width:88%}.plabel b{font-size:.92rem}.stage.proc{aspect-ratio:4/5!important;height:auto!important;min-height:0!important}.plabel span{font-size:.74rem}.pcard{width:58%}}</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header><div class="wrap hd">
+  <a href="#top" class="brand"><span class="mk">R</span>RiseWithMore</a>
+  <nav><a href="#about">회사</a><a href="#structure">구조</a><a href="#petstarway">펫스타웨이</a><a href="#forma">서울포르마</a><a href="#global">글로벌</a><a href="#roadmap">로드맵</a></nav>
+  <div style="display:flex;gap:8px"><a class="btn dark" href="#contact">협업 · 투자 문의</a><button class="btn menu-btn" id="mOpen">Menu</button></div>
+</div></header>
+<div class="ov" id="ov">
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="brand"><span class="mk">R</span>RiseWithMore</span><button class="btn" id="mClose">Close</button></div>
+  <nav><a href="#about">회사</a><a href="#structure">구조</a><a href="#petstarway">펫스타웨이</a><a href="#forma">서울포르마</a><a href="#global">글로벌</a><a href="#roadmap">로드맵</a><a href="#contact">문의</a></nav>
+  <span class="mono" style="color:var(--mute)">Seoul · Yeongdeungpo</span>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap split">
+    <div>
+      <div class="badge rv"><i>NEW</i>펫스타웨이 · 6개 나라 테마 월드 공개 준비 중</div>
+      <h1 class="rv">더 많은 것과 함께,<br><span class="u">다시 일어서는</span><br><span class="c">팀.</span></h1>
+      <p class="lead rv">라이즈위드모어는 <b>실시간 3D 웹</b>과 <b>AI 3D 생성</b>으로 사람의 마음에 남는 제품을 만드는 서울의 스타트업입니다. 작게 만들고, 빠르게 다듬고, 과정은 모두 공개합니다.</p>
+      <div class="ctas rv"><a class="btn blue lg" href="#petstarway">우리가 만드는 것 →</a><a class="btn lg" href="#contact">함께하기</a></div>
+      <div class="facts rv">
+        <div><b>2</b><span>메인 프로젝트</span></div>
+        <div><b>6</b><span>3D 테마 월드</span></div>
+        <div><b>9</b><span>지원 언어</span></div>
+        <div><b>2026</b><span>서울 영등포에서 시작</span></div>
+      </div>
+    </div>
+    <div class="stage rv" data-model="rocket"><div class="tag"><b></b>RISE · 01</div><div class="ld"><div><i></i>LOADING 3D</div></div><div class="hint">DRAG TO ROTATE</div></div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-t"><span>Real-time 3D Web</span><span>AI 3D Generation</span><span>PetStarWay</span><span>Seoul Forma</span><span>Custom 3D Goods</span><span>Build in Public</span><span>라윗모</span><span>Real-time 3D Web</span><span>AI 3D Generation</span><span>PetStarWay</span><span>Seoul Forma</span><span>Custom 3D Goods</span><span>Build in Public</span><span>라윗모</span></div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap split rev">
+    <div class="stage rv" data-model="laptop"><div class="tag"><b></b>BUILD · 02</div><div class="ld"><div><i></i>LOADING 3D</div></div><div class="hint">DRAG TO ROTATE</div></div>
+    <div>
+      <span class="eyebrow rv">About us</span>
+      <h2 class="rv">기술이 먼저가 아니라,<br><span class="hl">사람이 먼저</span>입니다.</h2>
+      <p class="lead rv">2026년 11월, 함께할 팀원을 찾는 글 하나로 시작했습니다. 11월 25일 팀이 꾸려졌고, 한 달이 채 되지 않아 6개 나라의 3D 월드를 지었습니다. 3D 공간부터 서버, 결제, AI 자동화까지 직접 만듭니다.</p>
+      <div class="prin rv">
+        <div><span>P/01</span><h3>마음에서 출발</h3><p>사람이 오래 간직하고 싶은 것에서 제품을 시작합니다.</p></div>
+        <div><span>P/02</span><h3>직접 만든다</h3><p>3D 월드, AI 3D 생성, 서버와 결제까지 우리 손으로 짓습니다.</p></div>
+        <div><span>P/03</span><h3>과정을 공개한다</h3><p>성공하면 다큐멘터리, 실패하면 인간극장. 모든 과정을 채널에 기록합니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER / BUILD IN PUBLIC -->
+<section class="bn" id="story" style="padding-top:0">
+  <div class="wrap">
+    <div class="bn-card rv"><img src="img/rwm-banner.webp" alt="라윗모 RiseWithMore — 노트북, AI 로봇, 그리고 함께 걷는 팀" width="1408" height="280"></div>
+    <div class="bn-row">
+      <div class="rv"><span class="eyebrow">Build in public · 라윗모</span><h2 style="margin:0">사람과 AI가<br>함께 걷는 회사.</h2></div>
+      <div class="rv"><p class="lead">유튜브 ‘라윗모’에 2n살 대표의 창업기를 그대로 올립니다. 만드는 사람, 만드는 과정, 그리고 그 사이의 실패까지.</p>
+        <div class="bn-links" style="margin-top:18px"><a class="btn dark" href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener">YouTube 라윗모 ↗</a><a class="btn" href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener">Instagram ↗</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRUCTURE -->
+<section id="structure" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div style="text-align:center;max-width:720px;margin:0 auto">
+      <span class="eyebrow rv">Company</span>
+      <h2 class="rv">하나의 회사,<br><span class="hl">두 개의 메인 프로젝트.</span></h2>
+      <p class="lead rv" style="margin:0 auto">라이즈위드모어가 기술과 방향을 잡고, 그 위에서 두 개의 프로젝트가 자랍니다. 해외 결제와 확장을 처음부터 염두에 두고 회사 구조를 갖추고 있습니다.</p>
+    </div>
+    <div class="org">
+      <div class="org-top rv"><div class="oc parent"><span class="mono">Parent company</span><h3>라이즈위드모어</h3><p>기술 · 기획 · 운영 · 펫스타웨이 관장</p></div></div>
+      <div class="org-line rv"></div>
+      <div class="org-kids">
+        <div class="oc rv"><span class="mono">Project 01</span><h3>펫스타웨이 PetStarWay</h3><p>반려동물 3D 추모 공간. 라이즈위드모어가 직접 운영합니다.</p><span class="pill blue">OPERATED BY RWM</span></div>
+        <div class="oc rv"><span class="mono">Project 02</span><h3>서울포르마 Seoul Forma</h3><p>라이즈위드모어의 자회사이자 메인 프로젝트. 공개를 준비하고 있습니다.</p><span class="pill coral">SUBSIDIARY · COMING SOON</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section id="tech">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow rv">What we build with</span>
+      <h2 class="rv">네 가지 기술,<br><span class="hl">하나의 제품 감각.</span></h2>
+      <p class="lead rv">설치 없이 브라우저에서 바로 걷는 3D 공간, 사진 한 장으로 만드는 3D 모델, 그리고 그것을 손에 잡히는 물건으로 잇는 일까지.</p>
+      <div class="caps">
+        <div class="cap rv"><span class="n">T/01</span><h3>실시간 3D 웹</h3><p>앱 설치 없이 브라우저에서 바로 걷고 둘러보는 3D 월드.</p></div>
+        <div class="cap rv"><span class="n">T/02</span><h3>AI 3D 생성</h3><p>사진 한 장으로 3D 모델을. 검사부터 배치까지 자동화.</p></div>
+        <div class="cap rv"><span class="n">T/03</span><h3>맞춤 3D 굿즈</h3><p>디지털 3D 데이터를 손에 잡히는 장난감과 굿즈로.</p></div>
+        <div class="cap rv"><span class="n">T/04</span><h3>로컬 AI</h3><p>고객 데이터를 우리 서버 안에 두는 자체 AI를 준비합니다.</p></div>
+      </div>
+    </div>
+    <div class="stage dark rv proc" data-model="camera" data-process="1"><div class="tag"><b></b>PHOTO → 3D · 03</div><div class="ld"><div><i></i>LOADING 3D</div></div>
+      <div class="pphoto"><div class="pcard"><img src="img/process/camera.jpg" alt="3D로 만들기 전 원본 사진: 빈티지 필름 카메라"><i class="pscan"></i></div><span class="pcap">INPUT · 사진 1장</span></div>
+      <div class="plabel"><b id="pTitle">사진 1장</b><span id="pDesc">물건을 찍은 사진 한 장에서 시작합니다.</span></div>
+      <div class="psteps" role="tablist" aria-label="3D 제작 과정"><button data-i="0"><em></em>01 사진</button><button data-i="1"><em></em>02 스캔</button><button data-i="2"><em></em>03 메시</button><button data-i="3"><em></em>04 형태</button><button data-i="4"><em></em>05 텍스처</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- PETSTARWAY -->
+<section id="petstarway" style="background:var(--cream-2);padding-bottom:90px">
+  <div class="wrap split rev">
+    <div class="stage rv" data-model="puppy"><div class="tag"><b></b>PETSTARWAY · 04</div><div class="ld"><div><i></i>LOADING 3D</div></div><div class="hint">DRAG TO ROTATE</div></div>
+    <div>
+      <span class="chip live rv">PROJECT 01 · LAUNCH-READY</span>
+      <h2 class="rv">펫스타웨이,<br><span class="hl">걸어서 만나는</span> 추모 공간.</h2>
+      <p class="lead rv">반려동물을 떠나보낸 보호자가 언제든 브라우저로 걸어 들어가 아이를 만나는 3D 추모 공간입니다. 아이의 사진과 이름, 나이, 편지를 입력하면 그대로 3D 공간에 실시간으로 비춰지고, 엘리베이터를 타면 층마다 다른 나라의 월드가 열립니다.</p>
+      <div class="stats rv"><div><b>6</b><span>나라별 테마 월드</span></div><div><b>9</b><span>지원 언어</span></div><div><b>0</b><span>앱 설치</span></div></div>
+      <div class="feat rv"><span>자리 등록</span><span>헌화 · 편지</span><span>추억 공방</span><span>안내데스크 좌석 선택</span><span>엘리베이터 이동</span><span>순간이동</span></div>
+      <div style="display:flex;gap:10px;margin-top:26px;flex-wrap:wrap" class="rv"><a class="btn blue" href="https://petstarway.com/" target="_blank" rel="noopener">petstarway.com ↗</a><a class="btn" href="#worlds">월드 둘러보기</a></div>
+    </div>
+  </div>
+  <div class="wrap prod-head" id="worlds" style="margin-top:110px">
+    <div><span class="eyebrow rv">PetStarWay worlds</span><h2 class="rv" style="margin:0">층마다 한 나라.</h2></div>
+    <div class="rail-nav rv"><button id="rPrev" aria-label="이전">←</button><button id="rNext" aria-label="다음">→</button></div>
+  </div>
+  <div class="rail" id="rail">
+    <article class="tc"><div class="im"><img loading="lazy" src="img/themes/loading-theme1-wide.webp" alt="별빛 벚꽃 정원"><div class="fl"><span>1F</span><span>KOREA</span></div></div><div class="bd"><h3>🌸 별빛 벚꽃 정원</h3><p>커다란 벚꽃나무와 원형 산책로, 정원 10곳의 추모 자리.</p><div class="seat">정원 10곳 · 1,000 자리</div></div></article>
+    <article class="tc"><div class="im"><img loading="lazy" src="img/themes/loading-theme2-wide.webp" alt="등대 별빛 서고"><div class="fl"><span>2F</span><span>SEASIDE</span></div></div><div class="bd"><h3>🗼 등대 별빛 서고</h3><p>노을빛 바다 언덕 위 하얀 등대, 10층 서가의 추모 자리.</p><div class="seat">10층 서가 · 1,000 자리</div></div></article>
+    <article class="tc"><div class="im"><img loading="lazy" src="img/themes/loading-theme3.jpg" alt="별빛 궁궐 마당"><div class="fl"><span>3F</span><span>KOREA</span></div></div><div class="bd"><h3>🏯 별빛 궁궐 마당</h3><p>산자락 아래 한옥 궁궐, 별빛전 봉안당.</p><div class="seat">별빛전 1–3층 · 365 자리</div></div></article>
+    <article class="tc"><div class="im"><img loading="lazy" src="img/themes/loading-usa-wide.jpg" alt="백악관 별빛 기념관"><div class="fl"><span>4F</span><span>USA</span></div></div><div class="bd"><h3>🗽 백악관 별빛 기념관</h3><p>빌딩 숲 한가운데 백악관과 기념관, 자유의 여신상과 금문교.</p><div class="seat">펜타곤 봉안당 · 1,000 자리</div></div></article>
+    <article class="tc"><div class="im"><img loading="lazy" src="img/themes/loading-china-wide.jpg" alt="중국 명소 성곽"><div class="fl"><span>5F</span><span>CHINA</span></div></div><div class="bd"><h3>🏯 중국 명소 성곽</h3><p>만리장성 안의 천안문 · 자금성 · 천단 · 병마용 · 와이탄.</p><div class="seat">자금성 봉안당 · 570 자리</div></div></article>
+    <article class="tc"><div class="im"><img loading="lazy" src="img/themes/loading-japan-wide.jpg" alt="일본 명소 성곽"><div class="fl"><span>6F</span><span>JAPAN</span><span class="wip">제작 중</span></div></div><div class="bd"><h3>🏯 일본 명소 성곽</h3><p>가미나리몬 · 오층탑 · 금각사 · 천 개의 도리이 · 대불과 사슴.</p><div class="seat">천수각 봉안당 · 570 자리</div></div></article>
+  </div>
+</section>
+
+<!-- WORKSHOP -->
+<section id="workshop">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow rv">PetStarWay · 추억 공방</span>
+      <h2 class="rv">사진 한 장이<br><span class="hl">3D가 되기까지.</span></h2>
+      <p class="lead rv">아이가 아끼던 장난감 사진을 올리면, 검사부터 3D 제작, 보관과 배치까지 서버가 끝까지 이어 갑니다. 브라우저를 닫아도 괜찮습니다.</p>
+      <ol class="pipe" id="pipe">
+        <li><span>01</span><b>사진 업로드</b><p>사진은 비공개 저장소에 보관됩니다.</p></li>
+        <li><span>02</span><b>AI 사진 검사</b><p>3D 제작에 알맞은 사진인지 AI가 먼저 확인합니다.</p></li>
+        <li><span>03</span><b>결제 확인</b><p>서버가 결제 금액과 주문자를 검증합니다.</p></li>
+        <li><span>04</span><b>3D 제작 요청</b><p>검증이 끝나면 3D 모델 제작이 시작됩니다.</p></li>
+        <li><span>05</span><b>진행 상태 자동 확인</b><p>제작 상황을 서버가 주기적으로 확인합니다.</p></li>
+        <li><span>06</span><b>보관함 · 공간 배치</b><p>완성된 장난감이 보관함과 아이 곁 진열장에 놓입니다.</p></li>
+      </ol>
+    </div>
+    <div class="stage rv" data-model="toy"><div class="tag"><b></b>PHOTO → 3D · 05</div><div class="ld"><div><i></i>LOADING 3D</div></div><div class="hint">DRAG TO ROTATE</div></div>
+  </div>
+</section>
+
+<!-- SEOUL FORMA -->
+<section id="forma" style="background:var(--ink);color:var(--cream)">
+  <div class="wrap split rev">
+    <div class="stage dark rv" data-model="forma"><div class="tag"><b></b>SEOUL FORMA · 06</div><div class="ld"><div><i></i>LOADING 3D</div></div><div class="hint">DRAG TO ROTATE</div></div>
+    <div>
+      <span class="chip soon rv">PROJECT 02 · COMING SOON</span>
+      <h2 class="rv">서울포르마,<br><span style="color:var(--lime)">두 번째 메인 프로젝트.</span></h2>
+      <p class="lead rv" style="color:rgba(252,246,234,.75)">서울포르마는 라이즈위드모어의 자회사이자, 펫스타웨이와 함께 회사의 중심에 있는 메인 프로젝트입니다. 펫스타웨이에서 다진 3D · AI 기술 위에서 준비하고 있으며, 자세한 내용은 곧 이곳에서 처음 공개합니다.</p>
+      <div style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap" class="rv"><a class="btn" style="border-color:var(--cream);color:var(--cream)" href="#contact">소식 먼저 받기 →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL -->
+<section id="global">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow rv">Global</span>
+      <h2 class="rv">서울에서 시작해,<br><span class="hl">세계의 보호자에게.</span></h2>
+      <p class="lead rv">처음부터 해외를 위해 만들었습니다. 화면과 안내는 9개 언어로, 결제는 국내외를 함께 받을 수 있도록 준비하고 있습니다.</p>
+      <div class="mkt rv"><div><b>🇺🇸 미국</b><span>중점 출시 국가</span></div><div><b>🇯🇵 일본</b><span>중점 출시 국가</span></div><div><b>🇬🇧 영국</b><span>중점 출시 국가</span></div><div><b>🇸🇬 싱가포르</b><span>중점 출시 국가</span></div></div>
+      <p class="mono rv" style="margin-top:26px;color:var(--mute)">Theme route</p>
+      <div class="route rv"><span class="done">한국</span><i>→</i><span class="done">미국</span><i>→</i><span class="done">중국</span><i>→</i><span class="now">일본</span><i>→</i><span>싱가포르</span><i>→</i><span>인도</span></div>
+    </div>
+    <div class="stage rv" data-model="globe"><div class="tag"><b></b>GLOBAL · 07</div><div class="ld"><div><i></i>LOADING 3D</div></div><div class="hint">DRAG TO ROTATE</div></div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" style="background:var(--cream-2)">
+  <div class="wrap">
+    <span class="eyebrow rv">Roadmap</span>
+    <h2 class="rv">작게 시작해서,<br><span class="hl">빠르게 다듬습니다.</span></h2>
+    <div class="tl">
+      <div class="st rv"><span class="when">2026.11</span><h3>팀을 꾸리다</h3><ul><li>11월 13일 팀원 모집</li><li>11월 25일 팀 합류</li><li>펫스타웨이 핵심 기능</li></ul></div>
+      <div class="st now rv"><span class="when">2026.12 · NOW</span><h3>세계를 짓다</h3><ul><li>회사 서버 · 도메인 이전</li><li>한국 · 미국 · 중국 월드</li><li>일본 월드 제작</li><li>9개 언어 · 모바일 최적화</li></ul></div>
+      <div class="st rv"><span class="when">LAUNCH</span><h3>문을 열다</h3><ul><li>국내외 결제 연결</li><li>미국 · 일본 · 영국 · 싱가포르</li><li>공식 SNS 운영</li></ul></div>
+      <div class="st rv"><span class="when">NEXT</span><h3>더 멀리</h3><ul><li>싱가포르 · 인도 월드</li><li>서울포르마 공개</li><li>자체 서버 · 로컬 AI</li><li>맞춤 3D 굿즈</li></ul></div>
+    </div>
+    <div class="give rv">
+      <div><span class="mono" style="opacity:.7">Giving back</span><h3 style="margin-top:10px">기억하는 마음이<br>다른 아이를 살리도록.</h3><p style="margin-top:12px">수익이 생기면 도움이 필요한 한 아이를 골라 후원하고, 그 과정과 결과를 SNS에 투명하게 공개할 계획입니다.</p></div>
+      <div><q>“여러분의 나눔이 ○○이의 다리 수술비에 쓰였어요. 건강을 되찾은 ○○이는 지난달 새 가족을 만났습니다 🏡”</q><small>이런 소식을 전하는 날을 준비하고 있습니다 · 협력 단체 협의 예정</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHANNELS + FAQ -->
+<section id="channels">
+  <div class="wrap">
+    <span class="eyebrow rv">Channels</span>
+    <h2 class="rv">과정을<br><span class="hl">숨기지 않습니다.</span></h2>
+    <div class="ch">
+      <a class="rv" href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener"><span class="mono">YouTube ↗</span><b>라윗모</b><p>2n살 대표의 창업 기록. 성공하면 다큐멘터리, 실패하면 인간극장.</p></a>
+      <a class="rv" href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener"><span class="mono">Instagram ↗</span><b>@risewithmore</b><p>스타트업 일상과 사무실 이야기를 릴스로.</p></a>
+      <a class="rv" href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener"><span class="mono">Threads ↗</span><b>Threads</b><p>짧은 생각과 개발 소식.</p></a>
+      <a class="rv" href="https://petstarway.com/" target="_blank" rel="noopener"><span class="mono">Product ↗</span><b>PetStarWay</b><p>반려동물 3D 추모 공간 바로 입장.</p></a>
+    </div>
+    <div class="faq">
+      <div class="fq rv"><button>라이즈위드모어는 어떤 회사인가요?</button><div class="a"><p>실시간 3D 웹과 AI 3D 생성 기술로 디지털 제품과 맞춤 3D 장난감·굿즈를 만드는 서울 영등포의 스타트업입니다. 김민찬 대표가 이끌고 있으며, 펫스타웨이와 서울포르마를 메인 프로젝트로 두고 있습니다.</p></div></div>
+      <div class="fq rv"><button>펫스타웨이는 무엇인가요?</button><div class="a"><p>반려동물을 위한 3D 추모 공간입니다. 앱 설치 없이 웹에서 나라별 테마 월드를 걸으며 아이의 자리에 사진과 편지를 남기고, 헌화와 꾸미기, 3D 장난감 만들기를 할 수 있습니다.</p></div></div>
+      <div class="fq rv"><button>서울포르마는 무엇인가요?</button><div class="a"><p>라이즈위드모어의 자회사이자 메인 프로젝트입니다. 지금은 공개를 준비하고 있으며, 자세한 내용은 이 사이트와 공식 채널에서 먼저 알려 드립니다.</p></div></div>
+      <div class="fq rv"><button>언제 이용할 수 있고, 요금은 어떻게 되나요?</button><div class="a"><p>정식 출시를 준비하고 있습니다. 자세한 요금과 출시 일정은 출시 때 공지합니다.</p></div></div>
+      <div class="fq rv"><button>협업이나 투자 문의도 받나요?</button><div class="a"><p>반려동물 장례식장, 동물병원, 보호소, 굿즈 제작, 콘텐츠 협업, 투자 모두 환영합니다. 아래 양식이나 이메일로 편하게 연락 주세요.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="ct" id="contact">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow rv">Contact</span>
+      <h2 class="rv">다음 프로젝트를<br><span class="hl">함께 만들 분.</span></h2>
+      <dl class="rv">
+        <div><dt class="mono">Email</dt><dd><a href="mailto:kimmc@risewithmore.com">kimmc@risewithmore.com</a></dd></div>
+        <div><dt class="mono">Tel</dt><dd><a href="tel:01058401229">010 · 5840 · 1229</a></dd></div>
+        <div><dt class="mono">Office</dt><dd>서울 영등포구 선유동2로 74, 11층 L29호 (디모어타워)</dd></div>
+      </dl>
+      <form id="cform" class="rv" novalidate>
+        <input id="fn" placeholder="성함 *">
+        <input id="fc" placeholder="회사 / 소속">
+        <input id="ft" type="tel" placeholder="연락처">
+        <input id="fe" type="email" placeholder="이메일">
+        <div class="chips">
+          <input type="checkbox" id="k1" value="펫스타웨이"><label for="k1">펫스타웨이</label>
+          <input type="checkbox" id="k2" value="제휴 · 협업"><label for="k2">제휴 · 협업</label>
+          <input type="checkbox" id="k3" value="3D · 굿즈"><label for="k3">3D · 굿즈</label>
+          <input type="checkbox" id="k6" value="서울포르마"><label for="k6">서울포르마</label>
+          <input type="checkbox" id="k4" value="투자"><label for="k4">투자</label>
+          <input type="checkbox" id="k5" value="기타"><label for="k5">기타</label>
+        </div>
+        <textarea id="fm" class="full" placeholder="문의 내용을 적어주세요 *"></textarea>
+        <div class="ferr" id="ferr"></div>
+        <button class="btn full" type="submit" style="background:var(--lime);border-color:var(--lime);color:var(--ink);height:54px">이메일로 보내기 →</button>
+        <p class="note">버튼을 누르면 작성한 내용이 담긴 메일 앱이 열립니다.</p>
+      </form>
+    </div>
+    <div class="stage dark rv" data-model="mail"><div class="tag"><b></b>LET'S TALK · 08</div><div class="ld"><div><i></i>LOADING 3D</div></div><div class="hint">DRAG TO ROTATE</div></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="wm">RiseWith<span>More</span></div>
+  <div class="ft" style="margin-top:36px">
+    <span>© 2026 RiseWithMore</span>
+    <span>상호 라이즈위드모어 · 대표 김민찬 · 사업자등록번호 722-06-03434</span>
+    <span><a href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener">Threads</a></span>
+    <span>3D models made with Tripo · HDRI: Poly Haven (CC0)</span>
+    <a href="v2.html">이전 버전</a>
+  </div>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#mOpen').onclick=()=>$('#ov').classList.add('on');$('#mClose').onclick=()=>$('#ov').classList.remove('on');
+$$('#ov nav a').forEach(a=>a.onclick=()=>$('#ov').classList.remove('on'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+$$('.fq button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+const rail=$('#rail');$('#rNext').onclick=()=>rail.scrollBy({left:380,behavior:'smooth'});$('#rPrev').onclick=()=>rail.scrollBy({left:-380,behavior:'smooth'});
+const pipeLis=$$('#pipe li'),pipeSec=$('#workshop');
+addEventListener('scroll',()=>{const r=pipeSec.getBoundingClientRect();const p=Math.max(0,Math.min(.999,(innerHeight*.7-r.top)/(r.height*.8)));const k=Math.floor(p*6);pipeLis.forEach((li,i)=>li.classList.toggle('on',i===k))},{passive:true});
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),m=$('#fm').value.trim();if(!n||!m){$('#ferr').textContent='성함과 문의 내용을 적어 주세요.';return}$('#ferr').textContent='';const k=$$('.chips input:checked').map(x=>x.value).join(', ');const body=`성함: ${n}\n회사/소속: ${$('#fc').value}\n연락처: ${$('#ft').value}\n이메일: ${$('#fe').value}\n분야: ${k}\n\n${m}`;location.href=`mailto:kimmc@risewithmore.com?subject=${encodeURIComponent('[라이즈위드모어 문의] '+n)}&body=${encodeURIComponent(body)}`});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+
+const isMobile=matchMedia('(max-width:980px)').matches||matchMedia('(pointer:coarse)').matches;
+const canvas=document.getElementById('gl');
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){document.querySelectorAll('.stage').forEach(s=>s.classList.add('ready'));throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.75:2));
+renderer.setSize(innerWidth,innerHeight,false);
+renderer.setClearColor(0x000000,0);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.0;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+// per-model tuning (scale = target height in world units, yaw = facing offset)
+const CFG={
+  rocket:{h:2.6,swing:3.2,spin:true,exp:1.2,base:.38,mask:'(1.-smoothstep(.12,.22,sat))*smoothstep(.30,.42,l)',met:1.,rough:.3},
+  laptop:{h:1.25,yaw:-.35,swing:.45,cam:[0,1.25,3.2],exp:1.0,base:.5,mask:'(1.-smoothstep(.07,.16,sat))*smoothstep(.33,.45,l)*(1.-smoothstep(.80,.88,l))',met:.95,rough:.3},
+  camera:{h:.62,yaw:-.45,swing:.7,cam:[0,.75,3.6],lift:.1,zoom:1.08,darkRough:.5,exp:1.08,base:.5,mask:'(1.-smoothstep(.1,.2,sat))*smoothstep(.42,.56,l)',met:1.,rough:.28},
+  chip:{h:1.0,yaw:.6,swing:.6,zoom:1.3,cam:[0,1.6,2.7],exp:1.1,base:.45,mask:'max((1.-smoothstep(.1,.2,sat))*smoothstep(.35,.5,l), smoothstep(.3,.45,sat)*step(a.b*1.4,a.g)*step(a.g*.6,a.r)*smoothstep(.3,.45,l))',met:1.,rough:.28},
+  puppy:{h:1.9,swing:.5,exp:1.05,base:1.,sheen:0xffd9a8,smooth:6,fur:{len:.05,cell:.0042,grav:.022}},
+  toy:{h:1.6,swing:.45,exp:1.05,base:.95,sheen:0xfff0dc},
+  forma:{h:2.3,swing:3.2,spin:true,exp:1.15,base:.22,mask:'smoothstep(.2,.35,l)',met:1.,rough:.18,tint:'vec3(1.,.72,.3)'},
+  globe:{h:2.1,swing:.6,exp:1.05,base:.5,mask:'smoothstep(.3,.45,sat)*(1.-smoothstep(.5,.62,l))*step(a.b*1.3,a.g)',met:.9,rough:.32},
+  mail:{h:.55,swing:.5,cam:[0,1.7,2.4],exp:1.1,base:.85,mask:'smoothstep(.3,.45,sat)*step(a.b*1.4,a.g)*step(a.g*.55,a.r)*smoothstep(.35,.5,l)*(1.-step(.5,a.r-a.g))',met:1.,rough:.25},
+};
+function upgradeMaterial(mt,cfg){
+  const p=cfg.sheen?new THREE.MeshPhysicalMaterial({map:mt.map,color:mt.color,roughness:1,metalness:0,sheen:1,sheenRoughness:.55,sheenColor:new THREE.Color(cfg.sheen)}):new THREE.MeshPhysicalMaterial({map:mt.map,color:mt.color,roughness:cfg.base??.6,metalness:0,clearcoat:cfg.mask?.0:0});
+  if(p.map){p.map.colorSpace=THREE.SRGBColorSpace;p.map.anisotropy=8}
+  p.envMapIntensity=1;const ck='rwm|'+(cfg.mask||'')+'|'+(cfg.tint||'')+'|'+cfg.met+'|'+cfg.rough+'|'+(cfg.sheen?1:0)+'|'+(cfg.darkRough??'');p.customProgramCacheKey=()=>ck;
+  if(cfg.mask){p.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
+{vec3 a=pow(max(diffuseColor.rgb,vec3(0.)),vec3(1./2.2));float l=dot(a,vec3(.2126,.7152,.0722));float mx=max(a.r,max(a.g,a.b)),mn=min(a.r,min(a.g,a.b));float sat=mx>0.001?(mx-mn)/mx:0.;
+float m=clamp(${cfg.mask},0.,1.);${cfg.tint?'diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*'+cfg.tint+',m);':''}metalnessFactor=mix(metalnessFactor,${cfg.met.toFixed(2)},m);roughnessFactor=mix(roughnessFactor,${cfg.rough.toFixed(2)},m);
+roughnessFactor=mix(roughnessFactor,${(cfg.darkRough??.18).toFixed(2)},(1.-smoothstep(.06,.14,l))*(1.-m));}`)}}
+  else if(!cfg.sheen){p.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
+{vec3 a=pow(max(diffuseColor.rgb,vec3(0.)),vec3(1./2.2));float l=dot(a,vec3(.2126,.7152,.0722));roughnessFactor=mix(roughnessFactor,.18,1.-smoothstep(.06,.14,l));}`)}}
+  return p;
+}const stages=[...document.querySelectorAll('.stage[data-model]')];
+let envTex=null;const pmrem=new THREE.PMREMGenerator(renderer);
+const envReady=new Promise(res=>new RGBELoader().load('env/studio.hdr',t=>{t.mapping=THREE.EquirectangularReflectionMapping;envTex=pmrem.fromEquirectangular(t).texture;t.dispose();res()},undefined,()=>res()));
+const loader=new GLTFLoader();
+const items=stages.map(el=>{
+  const key=el.dataset.model,cfg=CFG[key]||{h:1.6,swing:.5};
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(30,1,.05,100);
+  const cp=cfg.cam||[0,1.1,4.6];cam.position.set(...cp);
+  const pivot=new THREE.Group();scene.add(pivot);
+  const key1=new THREE.DirectionalLight(0xfff4e6,1.6);key1.position.set(2.5,5,3.5);key1.castShadow=true;key1.shadow.mapSize.set(1024,1024);key1.shadow.radius=6;key1.shadow.bias=-.0005;const sc=key1.shadow.camera;sc.left=-2.5;sc.right=2.5;sc.top=2.5;sc.bottom=-2.5;sc.near=.5;sc.far=15;scene.add(key1);
+  const rim=new THREE.DirectionalLight(0xdfe8ff,.8);rim.position.set(-3,2.5,-3);scene.add(rim);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(10,10),new THREE.ShadowMaterial({opacity:el.classList.contains('dark')?.55:.22}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+  return {el,key,cfg,scene,cam,pivot,loaded:false,loading:false,vis:false,drag:0,dragV:0,hover:0,t0:Math.random()*10,target:new THREE.Vector3(0,.9,0)};
+});
+function load(it){if(it.loading)return;it.loading=true;envReady.then(()=>{it.scene.environment=envTex;loader.load('models/'+it.key+'.glb',g=>{
+  const m=g.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(it.cfg.smooth)smoothGeo(o.geometry,it.cfg.smooth);if(o.material)o.material=upgradeMaterial(o.material,it.cfg);}});
+  const box=new THREE.Box3().setFromObject(m);const size=box.getSize(new THREE.Vector3());const s=it.cfg.h/size.y;m.scale.setScalar(s);
+  box.setFromObject(m);const c=box.getCenter(new THREE.Vector3());m.position.x-=c.x;m.position.z-=c.z;m.position.y-=box.min.y;
+  const inner=new THREE.Group();inner.add(m);inner.rotation.y=it.cfg.yaw||0;it.pivot.add(inner);
+  const sz=box.getSize(new THREE.Vector3());it.target.set(0,sz.y*.5-(it.cfg.lift||0),0);
+  // auto frame: distance to fit bounding sphere
+  const r=Math.max(sz.x,sz.y,sz.z)*.62*(it.cfg.zoom||1);const dist=r/Math.sin(THREE.MathUtils.degToRad(15))*1.02;const dir=new THREE.Vector3(...(it.cfg.cam||[0,1.1,4.6])).sub(new THREE.Vector3(0,0,0)).normalize();
+  it.cam.position.copy(it.target).addScaledVector(dir,dist);it.cam.lookAt(it.target);it.baseCam=it.cam.position.clone();
+  if(it.el.dataset.process)buildProcess(it,m,sz);
+  if(it.cfg.fur)buildFur(m,it.cfg.fur);
+  it.loaded=true;it.el.classList.add('ready');
+ },undefined,err=>{console.warn('model',it.key,err);it.el.classList.add('ready')})})}
+// ---- geometry smoothing (Taubin, welded by position) ----
+function smoothGeo(g,iters){
+  const P=g.attributes.position,n=P.count,a=P.array;const map=new Map();const wid=new Int32Array(n);let W=0;const q=1e5;
+  for(let i=0;i<n;i++){const k=Math.round(a[i*3]*q)+','+Math.round(a[i*3+1]*q)+','+Math.round(a[i*3+2]*q);let id=map.get(k);if(id===undefined){id=W++;map.set(k,id)}wid[i]=id}
+  const p=new Float32Array(W*3);for(let i=0;i<n;i++){const w=wid[i];p[w*3]=a[i*3];p[w*3+1]=a[i*3+1];p[w*3+2]=a[i*3+2]}
+  const idx=g.index?g.index.array:null,T=idx?idx.length/3:n/3;const tri=v=>idx?idx[v]:v;
+  const deg=new Int32Array(W+1);const edges=[];
+  for(let t=0;t<T;t++){const A=wid[tri(t*3)],B=wid[tri(t*3+1)],C=wid[tri(t*3+2)];deg[A]+=2;deg[B]+=2;deg[C]+=2}
+  const off=new Int32Array(W+1);for(let i=0;i<W;i++)off[i+1]=off[i]+deg[i];const nb=new Int32Array(off[W]);const fill=off.slice(0,W);
+  for(let t=0;t<T;t++){const A=wid[tri(t*3)],B=wid[tri(t*3+1)],C=wid[tri(t*3+2)];nb[fill[A]++]=B;nb[fill[A]++]=C;nb[fill[B]++]=A;nb[fill[B]++]=C;nb[fill[C]++]=A;nb[fill[C]++]=B}
+  const tmp=new Float32Array(W*3);
+  for(let it=0;it<iters;it++)for(const lam of [.5,-.53]){for(let v=0;v<W;v++){const s=off[v],e=off[v+1];if(e===s){tmp[v*3]=p[v*3];tmp[v*3+1]=p[v*3+1];tmp[v*3+2]=p[v*3+2];continue}let x=0,y=0,z=0;for(let k=s;k<e;k++){const u=nb[k];x+=p[u*3];y+=p[u*3+1];z+=p[u*3+2]}const c=e-s;tmp[v*3]=p[v*3]+lam*(x/c-p[v*3]);tmp[v*3+1]=p[v*3+1]+lam*(y/c-p[v*3+1]);tmp[v*3+2]=p[v*3+2]+lam*(z/c-p[v*3+2])}p.set(tmp)}
+  // smooth normals across UV seams
+  const nr=new Float32Array(W*3);const vA=new THREE.Vector3(),vB=new THREE.Vector3(),vC=new THREE.Vector3();
+  for(let t=0;t<T;t++){const A=wid[tri(t*3)],B=wid[tri(t*3+1)],C=wid[tri(t*3+2)];vA.fromArray(p,A*3);vB.fromArray(p,B*3).sub(vA);vC.fromArray(p,C*3).sub(vA);vB.cross(vC);for(const w of [A,B,C]){nr[w*3]+=vB.x;nr[w*3+1]+=vB.y;nr[w*3+2]+=vB.z}}
+  if(!g.attributes.normal)g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n*3),3));const N=g.attributes.normal.array;
+  for(let i=0;i<n;i++){const w=wid[i];a[i*3]=p[w*3];a[i*3+1]=p[w*3+1];a[i*3+2]=p[w*3+2];const x=nr[w*3],y=nr[w*3+1],z=nr[w*3+2],l=Math.hypot(x,y,z)||1;N[i*3]=x/l;N[i*3+1]=y/l;N[i*3+2]=z/l}
+  P.needsUpdate=true;g.attributes.normal.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();
+}
+// ---- shell fur ----
+function buildFur(m,F){
+  const N=isMobile?12:22;m.updateMatrixWorld(true);const meshes=[];m.traverse(o=>{if(o.isMesh)meshes.push(o)});
+  for(const o of meshes){
+    const sc=o.getWorldScale(new THREE.Vector3()).x;const inv=new THREE.Matrix4().copy(o.matrixWorld).invert();const gl=new THREE.Vector3(0,-1,0).transformDirection(inv).multiplyScalar(F.grav/sc);
+    for(let i=1;i<=N;i++){const h=i/N;
+      const mat=new THREE.MeshStandardMaterial({map:o.material.map,color:0xffffff,roughness:.85,metalness:0});mat.envMapIntensity=.9;
+      mat.customProgramCacheKey=()=>'fur';
+      const U={uH:{value:h},uLen:{value:F.len/sc},uCell:{value:F.cell/sc},uGrav:{value:gl}};
+      mat.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+        s.vertexShader='uniform float uH,uLen;uniform vec3 uGrav;varying vec3 vBase;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvBase=position;transformed+=normalize(objectNormal)*uLen*uH+uGrav*uH*uH;');
+        s.fragmentShader='uniform float uH,uCell;varying vec3 vBase;\nfloat h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}\nfloat vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 q=vBase/uCell;float n=.62*vn(q)+.38*vn(q*2.9+7.1);if(n<mix(.32,.8,uH))discard;diffuseColor.rgb*=mix(.5,1.08,uH);}');};
+      const sh=new THREE.Mesh(o.geometry,mat);sh.castShadow=false;sh.receiveShadow=false;sh.renderOrder=i;o.add(sh);
+    }
+  }
+}
+// ---- photo -> 3D process showcase ----
+const PSTEPS=[['사진 1장','물건을 찍은 사진 한 장에서 시작합니다.'],['포인트 스캔','AI가 사진 속 형태를 읽어 수만 개의 점으로 깊이를 잡습니다.'],['메시 생성','점을 이어 면으로 만들고, 실제 비율의 3D 뼈대를 세웁니다.'],['형태 다듬기','표면을 정리해 손에 쥘 수 있는 하나의 형태로 완성합니다.'],['실사 텍스처','재질과 색을 입혀 사진과 같은 실사 3D 모델이 됩니다.']];
+const PDUR=[2.6,2.6,2.4,2.4,2.6,3.0];
+function buildProcess(it,m,sz){
+  renderer.localClippingEnabled=true;
+  const inner=m.parent,H=sz.y,W=Math.max(sz.x,sz.z);
+  const mkPlane=()=>new THREE.Plane(new THREE.Vector3(0,1,0),1e3);
+  const ptsMat=new THREE.PointsMaterial({color:0x8fb4ff,size:.0085,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending});
+  const pts=m.clone(true);const sw=[];pts.traverse(o=>{if(o.isMesh)sw.push(o)});
+  sw.forEach(o=>{const p=new THREE.Points(o.geometry,ptsMat);p.position.copy(o.position);p.quaternion.copy(o.quaternion);p.scale.copy(o.scale);o.parent.add(p);o.parent.remove(o)});
+  const wireMat=new THREE.MeshBasicMaterial({color:0x4f86ff,wireframe:true,transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending});
+  const clayMat=new THREE.MeshStandardMaterial({color:0xc4bfb7,roughness:.62,metalness:0,clipShadows:true});
+  const mk=mat=>{const c=m.clone(true);c.traverse(o=>{if(o.isMesh){o.material=mat;if(mat!==clayMat){o.castShadow=false;o.receiveShadow=false}}});return c};
+  const wire=mk(wireMat),clay=mk(clayMat);inner.add(pts,wire,clay);
+  const fin=new Set();m.traverse(o=>{if(o.isMesh)fin.add(o.material)});
+  const layers=[[pts,[ptsMat]],[wire,[wireMat]],[clay,[clayMat]],[m,[...fin]]].map(([obj,mats])=>{const pl=mkPlane();mats.forEach(mt=>{mt.clippingPlanes=[pl];mt.clipShadows=true});return {obj,pl}});
+  // scan glow plane + ring
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(120,160,255,.55)');gr.addColorStop(.6,'rgba(80,130,255,.18)');gr.addColorStop(1,'rgba(80,130,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);
+  const glow=new THREE.Mesh(new THREE.PlaneGeometry(W*1.25,W*1.25),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));glow.rotation.x=-Math.PI/2;
+  const ring=new THREE.Mesh(new THREE.RingGeometry(W*.6,W*.612,128),new THREE.MeshBasicMaterial({color:0x9cc0ff,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;
+  const scan=new THREE.Group();scan.add(glow,ring);it.pivot.add(scan);
+  const el=it.el,photo=el.querySelector('.pphoto'),btns=[...el.querySelectorAll('.psteps button')],tEl=el.querySelector('#pTitle'),dEl=el.querySelector('#pDesc');
+  const P={t:0,layers,scan,H,photo,btns,tEl,dEl,last:-1};
+  const starts=[];PDUR.reduce((a,d,i)=>(starts[i]=a,a+d),0);P.starts=starts;P.total=PDUR.reduce((a,b)=>a+b,0);
+  btns.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;P.t=i===0?0:starts[i]-.01}));
+  it.proc=P;
+}
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function stepProcess(P,dt){
+  P.t=(P.t+dt)%P.total;let ph=0;while(ph<PDUR.length-1&&P.t>=P.starts[ph+1])ph++;
+  const k=(P.t-P.starts[ph])/PDUR[ph],h=-.02+(P.H+.04)*ease(Math.min(1,k));
+  const L=P.layers;const FULL=l=>{l.obj.visible=true;l.pl.normal.set(0,1,0);l.pl.constant=1e3},OFF=l=>{l.obj.visible=false},BELOW=l=>{l.obj.visible=true;l.pl.normal.set(0,-1,0);l.pl.constant=h},ABOVE=l=>{l.obj.visible=true;l.pl.normal.set(0,1,0);l.pl.constant=-h};
+  L.forEach(OFF);
+  if(ph===1)BELOW(L[0]);else if(ph>=2&&ph<=4){ABOVE(L[ph-2]);BELOW(L[ph-1])}else if(ph===5)FULL(L[3]);
+  P.scan.visible=ph>=1&&ph<=4;P.scan.position.y=h;P.scan.children[0].material.opacity=Math.sin(Math.min(1,k)*Math.PI)*.9+.1;
+  const si=Math.min(ph,4);
+  if(si!==P.last){P.last=si;P.btns.forEach((b,i)=>{b.classList.toggle('on',i===si);b.classList.toggle('done',i<si)});P.tEl.textContent=PSTEPS[si][0];P.dEl.textContent=PSTEPS[si][1]}
+  const fill=ph===5?1:Math.min(1,k);P.btns[si].style.setProperty('--p',fill);
+  P.photo.classList.toggle('on',ph===0||(ph===1&&k<.55));P.photo.classList.toggle('scan',ph===0&&k>.25);
+}
+const lio=new IntersectionObserver(es=>es.forEach(e=>{const it=items.find(i=>i.el===e.target);it.vis=e.isIntersecting;if(e.isIntersecting)load(it)}),{rootMargin:'900px 0px'});
+items.forEach(it=>{lio.observe(it.el);
+  let down=false,lx=0;it.el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;down=true;lx=e.clientX;it.dragV=0;it.el.setPointerCapture(e.pointerId)});
+  it.el.addEventListener('pointermove',e=>{const r=it.el.getBoundingClientRect();it.mx=(e.clientX-r.left)/r.width-.5;it.my=(e.clientY-r.top)/r.height-.5;if(!down)return;const dx=e.clientX-lx;lx=e.clientX;it.drag+=dx*.012;it.dragV=dx*.012});
+  const up=()=>{down=false};it.el.addEventListener('pointerup',up);it.el.addEventListener('pointercancel',up);it.el.addEventListener('pointerleave',()=>{it.mx=0;it.my=0});
+});
+function resize(){renderer.setSize(innerWidth,innerHeight,false)}addEventListener('resize',resize);
+const clock=new THREE.Clock();
+function frame(){requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  renderer.setScissorTest(false);renderer.clear();renderer.setScissorTest(true);
+  const H=innerHeight,W=innerWidth;
+  for(const it of items){if(!it.loaded||!it.vis)continue;const r=it.el.getBoundingClientRect();if(r.bottom<0||r.top>H||r.right<0||r.left>W)continue;
+    // motion: idle swing / spin + drag inertia + scroll-linked turn
+    it.drag+=it.dragV;it.dragV*=.92;
+    const sp=(r.top+r.height/2-H/2)/H;
+    const idle=it.cfg.spin?t*.35:Math.sin((t+it.t0)*.45)*it.cfg.swing*.5;
+    it.pivot.rotation.y=idle+it.drag-sp*.6;
+    it.pivot.position.y=it.proc?0:Math.sin((t+it.t0)*1.1)*.03;
+    if(it.proc)stepProcess(it.proc,dt);
+    if(it.baseCam){const mx=it.mx||0,my=it.my||0;it.cam.position.set(it.baseCam.x+mx*.35,it.baseCam.y-my*.25,it.baseCam.z);it.cam.lookAt(it.target)}
+    it.cam.aspect=r.width/r.height;it.cam.updateProjectionMatrix();
+    renderer.toneMappingExposure=it.cfg.exp||1;
+    const y=H-r.bottom;renderer.setViewport(r.left,y,r.width,r.height);renderer.setScissor(r.left,y,r.width,r.height);
+    renderer.render(it.scene,it.cam);
+  }
+}
+frame();
+window.__rwm={items,renderer};
+</script>
+</body>
+</html>
