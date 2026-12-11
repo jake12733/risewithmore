@@ -83,7 +83,7 @@ h3{font-size:1.18rem;font-weight:720;letter-spacing:-.035em}
 /* hero */
 .hero{padding:150px 0 70px;min-height:100vh;display:flex;align-items:center}
 .hero .split{grid-template-columns:1.05fr .95fr}
-.hero h1{font-size:clamp(3rem,7.4vw,6.6rem)}
+.hero h1{font-size:clamp(2.7rem,6.2vw,5.8rem)}h1,h2,h3,p,li{word-break:keep-all;overflow-wrap:break-word}
 .hero h1 .u{position:relative;white-space:nowrap}
 .hero h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.16em;background:var(--blue);border-radius:99px;transform:scaleX(0);transform-origin:left;animation:ul 1.2s .6s var(--ease) forwards;z-index:-1;opacity:.9}
 .hero h1 .c{color:var(--coral)}
@@ -564,10 +564,10 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const CFG={
   rocket:{h:2.6,swing:3.2,spin:true,exp:1.2,base:.38,mask:'(1.-smoothstep(.12,.22,sat))*smoothstep(.30,.42,l)',met:1.,rough:.3},
   laptop:{h:1.25,yaw:-.35,swing:.45,cam:[0,1.25,3.2],exp:1.0,base:.5,mask:'(1.-smoothstep(.07,.16,sat))*smoothstep(.33,.45,l)*(1.-smoothstep(.80,.88,l))',met:.95,rough:.3},
-  chip:{h:1.0,yaw:.6,swing:.6,cam:[0,1.6,2.7],exp:1.1,base:.45,mask:'max((1.-smoothstep(.1,.2,sat))*smoothstep(.35,.5,l), smoothstep(.3,.45,sat)*step(a.b*1.4,a.g)*step(a.g*.6,a.r)*smoothstep(.3,.45,l))',met:1.,rough:.28},
+  chip:{h:1.0,yaw:.6,swing:.6,zoom:1.3,cam:[0,1.6,2.7],exp:1.1,base:.45,mask:'max((1.-smoothstep(.1,.2,sat))*smoothstep(.35,.5,l), smoothstep(.3,.45,sat)*step(a.b*1.4,a.g)*step(a.g*.6,a.r)*smoothstep(.3,.45,l))',met:1.,rough:.28},
   puppy:{h:1.9,swing:.5,exp:1.05,base:1.,sheen:0xffd9a8},
   toy:{h:1.6,swing:.45,exp:1.05,base:.95,sheen:0xfff0dc},
-  forma:{h:2.3,swing:3.2,spin:true,exp:1.15,base:.22,mask:'smoothstep(.22,.38,sat)*smoothstep(.22,.38,l)',met:1.,rough:.1},
+  forma:{h:2.3,swing:3.2,spin:true,exp:1.15,base:.22,mask:'smoothstep(.22,.38,sat)*smoothstep(.22,.38,l)',met:1.,rough:.2,tint:'vec3(1.,.74,.34)'},
   globe:{h:2.1,swing:.6,exp:1.05,base:.5,mask:'smoothstep(.3,.45,sat)*(1.-smoothstep(.5,.62,l))*step(a.b*1.3,a.g)',met:.9,rough:.32},
   mail:{h:.55,swing:.5,cam:[0,1.7,2.4],exp:1.1,base:.85,mask:'smoothstep(.3,.45,sat)*step(a.b*1.4,a.g)*step(a.g*.55,a.r)*smoothstep(.35,.5,l)*(1.-step(.5,a.r-a.g))',met:1.,rough:.25},
 };
@@ -577,7 +577,7 @@ function upgradeMaterial(mt,cfg){
   p.envMapIntensity=1;
   if(cfg.mask){p.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
 {vec3 a=pow(max(diffuseColor.rgb,vec3(0.)),vec3(1./2.2));float l=dot(a,vec3(.2126,.7152,.0722));float mx=max(a.r,max(a.g,a.b)),mn=min(a.r,min(a.g,a.b));float sat=mx>0.001?(mx-mn)/mx:0.;
-float m=clamp(${cfg.mask},0.,1.);metalnessFactor=mix(metalnessFactor,${cfg.met.toFixed(2)},m);roughnessFactor=mix(roughnessFactor,${cfg.rough.toFixed(2)},m);
+float m=clamp(${cfg.mask},0.,1.);${cfg.tint?'diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*'+cfg.tint+',m);':''}metalnessFactor=mix(metalnessFactor,${cfg.met.toFixed(2)},m);roughnessFactor=mix(roughnessFactor,${cfg.rough.toFixed(2)},m);
 roughnessFactor=mix(roughnessFactor,.18,(1.-smoothstep(.06,.14,l))*(1.-m));}`)}}
   else if(!cfg.sheen){p.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
 {vec3 a=pow(max(diffuseColor.rgb,vec3(0.)),vec3(1./2.2));float l=dot(a,vec3(.2126,.7152,.0722));roughnessFactor=mix(roughnessFactor,.18,1.-smoothstep(.06,.14,l));}`)}}
@@ -604,7 +604,7 @@ function load(it){if(it.loading)return;it.loading=true;envReady.then(()=>{it.sce
   const inner=new THREE.Group();inner.add(m);inner.rotation.y=it.cfg.yaw||0;it.pivot.add(inner);
   const sz=box.getSize(new THREE.Vector3());it.target.set(0,sz.y*.5,0);
   // auto frame: distance to fit bounding sphere
-  const r=Math.max(sz.x,sz.y,sz.z)*.62;const dist=r/Math.sin(THREE.MathUtils.degToRad(15))*1.02;const dir=new THREE.Vector3(...(it.cfg.cam||[0,1.1,4.6])).sub(new THREE.Vector3(0,0,0)).normalize();
+  const r=Math.max(sz.x,sz.y,sz.z)*.62*(it.cfg.zoom||1);const dist=r/Math.sin(THREE.MathUtils.degToRad(15))*1.02;const dir=new THREE.Vector3(...(it.cfg.cam||[0,1.1,4.6])).sub(new THREE.Vector3(0,0,0)).normalize();
   it.cam.position.copy(it.target).addScaledVector(dir,dist);it.cam.lookAt(it.target);it.baseCam=it.cam.position.clone();
   it.loaded=true;it.el.classList.add('ready');
  },undefined,err=>{console.warn('model',it.key,err);it.el.classList.add('ready')})})}
