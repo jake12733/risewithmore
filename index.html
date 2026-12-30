@@ -452,7 +452,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
       <figure class="shot"><img src="img/company/team-real.webp" alt="김민찬 대표와 승현 CTO" loading="lazy"><figcaption><small>Team</small><h3>9년 차 개발자, CTO 합류</h3><p>김민찬 대표(왼쪽)와 승현 CTO. 대기업과 스타트업에서 일한 9년 차 개발자입니다.</p></figcaption></figure>
       <figure class="shot"><img src="img/company/server-real.webp" alt="서버 케이스 안을 살펴보는 대표" loading="lazy"><figcaption><small>Server room</small><h3>서버실 구축 중</h3><p>서버 케이스가 도착했고, 부품이 들어오는 대로 서버를 세웁니다.</p></figcaption></figure>
       <figure class="shot"><div style="position:relative"><model-viewer id="objMv" data-src="models/dominion-camera.glb" alt="DOMINION OBJECT에서 사진 2장으로 만든 8mm 카메라 3D 모델" poster="img/company/dominion-object.webp" auto-rotate rotation-per-second="24deg" auto-rotate-delay="0" disable-zoom disable-pan interaction-prompt="none" camera-orbit="35deg 78deg 105%" shadow-intensity="1" exposure="1.05" environment-image="neutral"></model-viewer><span class="mvh">360° 3D</span></div><figcaption><small>3D AI</small><h3>DOMINION OBJECT</h3><p>직접 만든 3D 생성 프로그램입니다. 글이나 사진으로 3D 모델을 만들고 STL(3D 프린트) 등으로 내려받습니다. 위 모델은 사진 2장으로 39초 만에 만든 실제 결과물입니다. PC에서는 끌어서 돌려 볼 수 있습니다.</p></figcaption></figure>
-      <figure class="shot"><img src="img/company/toy-maker.webp" alt="펫스타웨이 추억의 장난감 만들기 화면" loading="lazy"><figcaption><small>Photo to 3D</small><h3>추억의 장난감 만들기</h3><p>펫스타웨이 기능입니다. 장난감 사진 최대 3장으로 3D 장난감을 만들어 아이 자리에 놓도록 개발하고 있습니다.</p></figcaption></figure>
+      <figure class="shot"><video class="autov" data-src="img/company/toy-process.mp4" poster="img/company/toy-process-poster.webp" muted loop playsinline preload="none" aria-label="도미니온 오브젝트로 강아지 장난감을 만들어 펫스타웨이 아이 자리에 놓는 과정"></video><figcaption><small>Toy making</small><h3>추억의 장난감 만들기</h3><p>도미니온 오브젝트에 글로 명령해 강아지 장난감을 3D로 만들고(60초), 펫스타웨이 미리보기의 추억 공방에서 사진으로 만들어 아이 자리에 놓기까지. 실제 화면을 빠르게 재생했습니다.</p></figcaption></figure>
       <figure class="shot"><img src="img/company/dominion-log.webp" alt="DOMINION 기록 화면" loading="lazy"><figcaption><small>Build log</small><h3>AI 팀 작업 기록</h3><p>DOMINION이 AI 직원들이 한 일을 날짜별로 남깁니다. 12월에만 419건이 기록됐습니다.</p></figcaption></figure>
     </div>
     <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
@@ -801,8 +801,12 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 
 
   // 영상: AI 영상이 사진처럼 보이는데 잔떨림·되감길 때 튐이 커서, 기본은 멈춘 사진이고 마우스를 올릴 때만 재생
-  $$('.shot video').forEach((v) => { v.muted = true; const f = v.closest('.shot');
+  $$('.shot video:not(.autov)').forEach((v) => { v.muted = true; const f = v.closest('.shot');
     if (fine && !still) { f.addEventListener('pointerenter', () => { v.preload = 'auto'; v.play().catch(() => {}); }); f.addEventListener('pointerleave', () => { v.pause(); v.currentTime = 0; }); } });
+
+  // 장난감 과정 영상: 화면에 보일 때만 불러와 소리 없이 반복 재생, 벗어나면 멈춤
+  $$('.autov').forEach((v) => { v.muted = true; if (still) { v.controls = true; v.src = v.dataset.src; return; }
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }, { threshold: .25 }).observe(v); });
 
   // 유튜브 · 인스타 영상 창
   const lb = $('#lb'), lbBox = $('#lbBox'); let lbFrom = null;
