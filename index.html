@@ -15,7 +15,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');
+// 언어: ?lang= > 고른 언어 > 브라우저 언어 > 한국어. 한국어가 아니면 그 언어 사전을 먼저 읽는다
+(() => { const L = ['ko', 'en', 'ja', 'zh-CN', 'zh-TW', 'es', 'fr', 'de', 'vi'];
+  const pick = (x) => { if (!x) return; x = x.toLowerCase(); if (x.startsWith('zh')) return /tw|hk|mo|hant/.test(x) ? 'zh-TW' : 'zh-CN'; return L.find((l) => l === x.slice(0, 2)); };
+  let s; try { s = localStorage.getItem('rwm_lang'); } catch (e) {}
+  const lang = pick(new URLSearchParams(location.search).get('lang')) || pick(s) || (navigator.languages || [navigator.language]).map(pick).find(Boolean) || 'ko';
+  window.RWM_LANG = lang; document.documentElement.lang = lang;
+  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=1"><\/script>');
+})();</script>
 <style>
 :root{--bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--fg:#f2ede3;--fg2:#bdb6a8;--mute:#7d776c;--line:rgba(212,175,106,.16);--line2:rgba(255,255,255,.08);
   --gold:#d4af6a;--gold2:#f3d99b;--gold3:#9c7a3c;--grad:linear-gradient(100deg,#9c7a3c 0%,#f3d99b 35%,#d4af6a 55%,#fff3cf 70%,#9c7a3c 100%);
@@ -63,6 +71,20 @@ html:not(.js) .loader{display:none}
 .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;letter-spacing:-.02em}
 .logo svg{width:32px;height:32px}
 .logo small{font-weight:400;color:var(--mute);font-size:12.5px}
+.nav-r{display:flex;align-items:center;gap:12px}
+.lang{position:relative;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 15px;border:1px solid var(--line);border-radius:999px;color:var(--fg2);font:600 12.5px/1 var(--sans);letter-spacing:.06em;transition:border-color .3s,color .3s}
+.lang:hover,.lang:focus-within{border-color:rgba(212,175,106,.55);color:var(--gold2)}
+.lang svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lang select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}
+.lang option{background:#111113;color:#f2ede3}
+html:not([lang=ko]) body{word-break:normal;overflow-wrap:break-word}
+html:not([lang=ko]) .logo small{display:none}
+@media (max-width:460px){.logo small{display:none}.nav-r{gap:8px}}
+html[lang=de] h2,html[lang=de] h3,html[lang=fr] h2,html[lang=fr] h3,html[lang=es] h2,html[lang=vi] h2{hyphens:auto}
+html[lang=ja],html[lang^=zh]{line-break:strict}
+html[lang=ja]{--sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Pretendard Variable",sans-serif}
+html[lang=zh-CN]{--sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Pretendard Variable",sans-serif}
+html[lang=zh-TW]{--sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Pretendard Variable",sans-serif}
 .menu{display:flex;gap:36px;font-size:14px;color:var(--fg2)}
 .menu a{position:relative;overflow:hidden;display:inline-block;height:1.7em}
 .menu a span{display:block;transition:transform .45s var(--ease)}
@@ -395,8 +417,11 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     <nav class="menu" aria-label="주 메뉴">
       <a href="#about"><span>회사</span><span>회사</span></a><a href="#petstarway"><span>펫스타웨이</span><span>펫스타웨이</span></a><a href="#projects"><span>프로젝트</span><span>프로젝트</span></a><a href="#tech"><span>기술</span><span>기술</span></a><a href="#inside"><span>회사 안</span><span>회사 안</span></a><a href="#channels"><span>채널</span><span>채널</span></a>
     </nav>
+    <div class="nav-r">
+    <label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></svg><span id="langCode">KO</span><select id="langSel" aria-label="Language / 언어"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option></select></label>
     <a href="#contact" class="btn btn-line" data-mag>문의하기 <i>→</i></a>
     <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
+    </div>
   </div>
 </header>
 <nav class="sheet" id="sheet" aria-label="모바일 메뉴"><a href="#about">회사 <em>About</em></a><a href="#petstarway">펫스타웨이 <em>Project</em></a><a href="#projects">프로젝트 <em>Company</em></a><a href="#tech">기술 <em>Tech</em></a><a href="#inside">회사 안 <em>Inside</em></a><a href="#channels">채널 <em>Channels</em></a><a href="#roadmap">로드맵 <em>Roadmap</em></a><a href="#contact">문의하기 <em>Contact</em></a></nav>
@@ -644,8 +669,32 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 </footer>
 
 <script>
+// 번역 적용: 사전 키는 원문(공백 정리한 innerHTML·글자·속성값)과 그대로 맞춘다
+(() => {
+  const lang = window.RWM_LANG || 'ko', D = window.RWM_DICT, sel = document.getElementById('langSel');
+  sel.value = lang; document.getElementById('langCode').textContent = lang.replace('zh-CN', '简').replace('zh-TW', '繁').toUpperCase();
+  sel.onchange = () => { try { localStorage.setItem('rwm_lang', sel.value); } catch (e) {} const u = new URL(location.href); if (sel.value === 'ko') u.searchParams.delete('lang'); else u.searchParams.set('lang', sel.value); location.href = u.href; };
+  window.rwmT = (s) => (D && D[s]) || s;
+  if (!D) return;
+  const N = (s) => s.replace(/\s+/g, ' ').trim(), A = ['alt', 'aria-label', 'placeholder', 'title', 'data-cur'];
+  const walk = (el) => {
+    for (const a of A) { const v = el.getAttribute(a); if (v && D[v]) el.setAttribute(a, D[v]); }
+    const k = N(el.innerHTML); if (k && D[k]) { el.innerHTML = D[k]; return; }
+    for (const c of [...el.childNodes]) {
+      if (c.nodeType === 3) { const t = N(c.nodeValue); if (t && D[t]) c.nodeValue = c.nodeValue.match(/^\s*/)[0] + D[t] + c.nodeValue.match(/\s*$/)[0]; }
+      else if (c.nodeType === 1 && !/^(script|style|svg|select)$/i.test(c.tagName)) walk(c);
+    }
+  };
+  walk(document.body);
+  document.title = 'RiseWithMore';
+  const d = D['라이즈위드모어는 3D와 AI로 서비스를 만드는 서울의 기술 회사입니다. 반려동물 3D 추모 공간 펫스타웨이를 운영합니다.'];
+  if (d) for (const m of document.querySelectorAll('meta[name=description],meta[property="og:description"]')) m.content = d;
+})();
+</script>
+<script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const T = window.rwmT || ((s) => s);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
   const root = document.documentElement;
@@ -729,7 +778,9 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 
   // 스크롤에 따라 금색으로 채워지는 문장 ([ ] 안은 금색)
   const st = $('#state'); let gold = false;
-  st.innerHTML = st.textContent.split(/(\[|\])|\s+/).filter((s) => s !== undefined && s !== '').map((w) => { if (w === '[') { gold = true; return ''; } if (w === ']') { gold = false; return ''; } return `<span class="w${gold ? ' g' : ''}">${w}</span>`; }).filter(Boolean).join(' ');
+  // 일본어·중국어는 띄어쓰기가 없어 글자 단위로 나눈다
+  const cjk = /^(ja|zh)/.test(root.lang), stx = st.textContent.replace(/\](\s*[.,。，、!?;:！？])/g, '$1]');
+  st.innerHTML = stx.split(cjk ? /(\[|\])/ : /(\[|\])|\s+/).filter((s) => s !== undefined && s !== '').flatMap((w) => cjk && w !== '[' && w !== ']' ? [...w.trim()] : [w]).map((w) => { if (w === '[') { gold = true; return ''; } if (w === ']') { gold = false; return ''; } return w === ' ' ? ' ' : `<span class="w${gold ? ' g' : ''}">${w}</span>`; }).filter(Boolean).join(cjk ? '' : ' ');
   const words = $$('.w', st);
 
   // 가로로 흐르는 월드 (데스크톱)
@@ -813,7 +864,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 
   // 모바일 메뉴
   const burger = $('#burger'), sheet = $('#sheet');
-  const setSheet = (o) => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); document.body.style.overflow = o ? 'hidden' : ''; };
+  const setSheet = (o) => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', T(o ? '메뉴 닫기' : '메뉴 열기')); document.body.style.overflow = o ? 'hidden' : ''; };
   burger.onclick = () => setSheet(!sheet.classList.contains('open'));
   $$('a', sheet).forEach((a) => a.onclick = () => setSheet(false));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setSheet(false); });
@@ -837,7 +888,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 
   // 유튜브 · 인스타 영상 창
   const lb = $('#lb'), lbBox = $('#lbBox'); let lbFrom = null;
-  const openLb = (src, ig) => { lbFrom = document.activeElement; lbBox.className = 'lb-box' + (ig ? ' ig' : ''); lbBox.innerHTML = '<iframe src="' + src + '" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; lb.hidden = false; document.body.style.overflow = 'hidden'; $('#lbX').focus(); };
+  const openLb = (src, ig) => { lbFrom = document.activeElement; lbBox.className = 'lb-box' + (ig ? ' ig' : ''); lbBox.innerHTML = '<iframe src="' + src + '" title="' + T('영상') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; lb.hidden = false; document.body.style.overflow = 'hidden'; $('#lbX').focus(); };
   const closeLb = () => { if (lb.hidden) return; lb.hidden = true; lbBox.innerHTML = ''; document.body.style.overflow = ''; lbFrom?.focus(); };
   $$('[data-yt]').forEach((b) => b.onclick = () => openLb('https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&playsinline=1&rel=0', false));
   // 인스타는 iframe 직접 퍼가기를 막아서 공식 embed.js 방식
