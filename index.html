@@ -158,6 +158,8 @@ html:not(.js) .hero h1 .cc{transform:none}
 .shot:hover{border-color:rgba(212,175,106,.45)}
 .shot video,.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#111;transition:transform 1.2s var(--ease)}
 .shot:hover video,.shot:hover img{transform:scale(1.04)}
+.shot model-viewer{display:block;width:100%;height:auto;aspect-ratio:16/10;background:radial-gradient(circle at 50% 45%,#2b2316,#0d0d0f 72%);--poster-color:transparent;--progress-bar-color:#d4af6a}
+.shot .mvh{position:absolute;right:14px;bottom:12px;font-size:11px;letter-spacing:.12em;color:rgba(243,217,155,.75);pointer-events:none}
 .shot figcaption{padding:22px 24px 26px}
 .shot small{font-size:11px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase}
 .shot h3{font-size:21px;margin:8px 0 6px;font-weight:600}.shot p{margin:0;font-size:14px;color:var(--mute)}
@@ -449,7 +451,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
       <figure class="shot"><img src="img/company/office-real.webp" alt="라이즈위드모어 사무실" loading="lazy"><figcaption><small>Office</small><h3>깔끔한 오피스</h3><p>밝고 넓은 공간에서 일합니다.</p></figcaption></figure>
       <figure class="shot"><img src="img/company/team-real.webp" alt="김민찬 대표와 승현 CTO" loading="lazy"><figcaption><small>Team</small><h3>9년 차 개발자, CTO 합류</h3><p>김민찬 대표(왼쪽)와 승현 CTO. 대기업과 스타트업에서 일한 9년 차 개발자입니다.</p></figcaption></figure>
       <figure class="shot"><img src="img/company/server-real.webp" alt="서버 케이스 안을 살펴보는 대표" loading="lazy"><figcaption><small>Server room</small><h3>서버실 구축 중</h3><p>서버 케이스가 도착했고, 부품이 들어오는 대로 서버를 세웁니다.</p></figcaption></figure>
-      <figure class="shot"><img src="img/company/dominion-object.webp" alt="DOMINION OBJECT에서 사진 2장으로 만든 8mm 카메라 3D 모델" loading="lazy"><figcaption><small>3D AI</small><h3>DOMINION OBJECT</h3><p>직접 만든 3D 생성 프로그램입니다. 글이나 사진으로 3D 모델을 만들고 STL(3D 프린트) 등으로 내려받습니다. 사진은 사진 2장으로 39초 만에 만든 모델입니다.</p></figcaption></figure>
+      <figure class="shot"><div style="position:relative"><model-viewer id="objMv" data-src="models/dominion-camera.glb" alt="DOMINION OBJECT에서 사진 2장으로 만든 8mm 카메라 3D 모델" poster="img/company/dominion-object.webp" auto-rotate rotation-per-second="24deg" auto-rotate-delay="0" disable-zoom disable-pan interaction-prompt="none" camera-orbit="35deg 78deg 105%" shadow-intensity="1" exposure="1.05" environment-image="neutral"></model-viewer><span class="mvh">360° 3D</span></div><figcaption><small>3D AI</small><h3>DOMINION OBJECT</h3><p>직접 만든 3D 생성 프로그램입니다. 글이나 사진으로 3D 모델을 만들고 STL(3D 프린트) 등으로 내려받습니다. 위 모델은 사진 2장으로 39초 만에 만든 실제 결과물입니다. PC에서는 끌어서 돌려 볼 수 있습니다.</p></figcaption></figure>
       <figure class="shot"><img src="img/company/toy-maker.webp" alt="펫스타웨이 추억의 장난감 만들기 화면" loading="lazy"><figcaption><small>Photo to 3D</small><h3>추억의 장난감 만들기</h3><p>펫스타웨이 기능입니다. 장난감 사진 최대 3장으로 3D 장난감을 만들어 아이 자리에 놓도록 개발하고 있습니다.</p></figcaption></figure>
       <figure class="shot"><img src="img/company/dominion-log.webp" alt="DOMINION 기록 화면" loading="lazy"><figcaption><small>Build log</small><h3>AI 팀 작업 기록</h3><p>DOMINION이 AI 직원들이 한 일을 날짜별로 남깁니다. 12월에만 419건이 기록됐습니다.</p></figcaption></figure>
     </div>
@@ -742,6 +744,14 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   const langs = ['한국어', 'English', '日本語', '简体中文', '繁體中文', 'Español', 'Français', 'Deutsch', 'Tiếng Việt'], fl = $('#flip'); let li = 0;
   if (!still) setInterval(() => { if (document.hidden) return; li = (li + 1) % langs.length; fl.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-100%)', opacity: 0 }], { duration: 300, easing: 'ease-in' }).onfinish = () => { fl.textContent = langs[li]; fl.animate([{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 400, easing: 'cubic-bezier(.2,.75,.15,1)' }); }; }, 1800);
 
+
+
+  // DOMINION OBJECT 칸: 화면 가까이 오면 그때 3D 뷰어(model-viewer, Apache-2.0)와 모델을 불러 돌림. PC는 끌어서 돌리기
+  const mv = $('#objMv');
+  if (mv) new IntersectionObserver((es, io) => { if (!es[0].isIntersecting) return; io.disconnect();
+    if (matchMedia('(pointer:fine)').matches) mv.setAttribute('camera-controls', '');
+    const s = document.createElement('script'); s.type = 'module'; s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(s);
+    mv.setAttribute('src', mv.dataset.src); if (still) mv.removeAttribute('auto-rotate'); }, { rootMargin: '400px' }).observe(mv);
 
   // FAQ: 마우스를 올리면 펼쳐져 사진과 답이 보임
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.faq details').forEach(d => { let tm; d.addEventListener('mouseenter', () => { clearTimeout(tm); tm = setTimeout(() => { d.open = true; }, 120); }); d.addEventListener('mouseleave', () => { clearTimeout(tm); tm = setTimeout(() => { d.open = false; }, 220); }); }); // 지나가기만 한 칸은 안 펼치고, 잠깐 벗어나도 바로 안 닫음
