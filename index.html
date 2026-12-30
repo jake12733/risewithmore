@@ -153,6 +153,9 @@ html:not(.js) .hero h1 .cc{transform:none}
 
 /* hero video */
 .hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4;filter:saturate(.8) sepia(.2)}
+.hero .story{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:min(var(--max),calc(100% - 48px));z-index:3;display:flex;align-items:baseline;gap:12px;font-size:13px;color:rgba(243,238,228,.72);pointer-events:none}
+.hero .story small{font-size:10px;letter-spacing:.24em;color:rgba(243,238,228,.4)}.hero .story b{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--gold);min-width:46px}
+@media (max-width:620px){.hero .story{bottom:16px;font-size:12px}.hero .story small{display:none}.hero .scroll-hint{display:none}}
 /* inside gallery */
 .shot{flex:0 0 clamp(320px,38vw,560px);margin:0;border-radius:22px;overflow:hidden;background:var(--bg2);border:1px solid var(--line2);transition:border-color .4s}
 .shot:hover{border-color:rgba(212,175,106,.45)}
@@ -396,7 +399,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 <main id="top">
 <!-- HERO -->
 <section class="hero">
-  <video class="bgv" id="heroV" src="img/company/hero-object.mp4" poster="img/company/hero-object-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video class="bgv" id="heroV" src="img/company/hero-story.mp4" poster="img/company/hero-story-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
   <div class="ring" aria-hidden="true">
@@ -411,7 +414,8 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
       <div class="cta"><a href="#petstarway" class="btn btn-gold" data-mag>펫스타웨이 보기 <i>→</i></a><a href="#contact" class="btn btn-line" data-mag>협업 · 투자 문의</a></div>
     </div>
   </div>
-  <div class="bg-note">배경: DOMINION OBJECT가 3D 장난감을 만드는 실제 화면 (빠르게 재생)</div>
+  <div class="story" aria-hidden="true"><small>MAKING OF PETSTARWAY</small><b id="stD">12.07</b><span id="stC">첫 구상</span></div>
+  <div class="scroll-hint" aria-hidden="true">SCROLL<i></i></div>
 </section>
 
 <div class="mq" aria-hidden="true"><div class="tr"><span>Real-time 3D Web</span><span class="f">PetStarWay</span><span>AI 3D Generation</span><span class="f">Seoul Forma</span><span>Custom 3D Goods</span><span class="f">Build in Public</span></div><div class="tr"><span>Real-time 3D Web</span><span class="f">PetStarWay</span><span>AI 3D Generation</span><span class="f">Seoul Forma</span><span>Custom 3D Goods</span><span class="f">Build in Public</span></div></div>
@@ -820,7 +824,10 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     if (fine && !still) { f.addEventListener('pointerenter', () => { v.preload = 'auto'; v.play().catch(() => {}); }); f.addEventListener('pointerleave', () => { v.pause(); v.currentTime = 0; }); } });
 
   // 첫 화면 배경 영상: 움직임 줄이기 설정이면 멈춤, 화면 밖이면 멈춤
-  { const hv = $('#heroV'); if (hv) { hv.muted = true; if (still) { hv.removeAttribute('autoplay'); hv.pause(); } else new IntersectionObserver(([e]) => { e.isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv); } }
+  { const hv = $('#heroV'); if (hv) { hv.muted = true; if (still) { hv.removeAttribute('autoplay'); hv.pause(); } else new IntersectionObserver(([e]) => { e.isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
+    // 펫스타웨이를 만든 날짜와 장면 이름 (실제 작업 화면, 날짜는 그 화면을 찍은 날)
+    const SC = [[0,'12.07','첫 구상'],[1.2,'12.07','추모 조형물 3D 시험'],[2.4,'12.08','첫 3D 건물'],[3.6,'12.08','정원 배치도'],[4.8,'12.08','궁궐 테마'],[6,'12.08','연못과 정자'],[7.2,'12.08','추모관 안'],[8.4,'12.09','미국 테마 구상'],[9.6,'12.09','테마 이동 화면'],[10.8,'12.09','봉안당'],[12,'12.11','중국 테마'],[13.2,'12.11','일본 테마'],[14.4,'12.11','일본 봉안당'],[15.6,'12.11','황금 용'],[16.8,'12.13','싱가포르 테마'],[18,'12.13','눈 내린 금각'],[19.2,'12.13','인도 테마'],[20.4,'12.22','황금 봉안당'],[21.6,'12.22','PETSTARWAY 배'],[22.8,'12.25','노을 정원'],[24,'12.25','밤의 PETSTARWAY'],[25.2,'12.25','대관람차 안'],[26.4,'지금','등대 섬 테마'],[27.6,'지금','펫스타웨이']], sd = $('#stD'), sc = $('#stC'); let cur = -1;
+    hv.addEventListener('timeupdate', () => { let k = 0; for (let i = 0; i < SC.length; i++) if (hv.currentTime - .25 >= SC[i][0]) k = i; if (k !== cur) { cur = k; sd.textContent = SC[k][1]; sc.textContent = SC[k][2]; } }); } }
 
   // 장난감 과정 영상: 화면에 보일 때만 불러와 소리 없이 반복 재생, 벗어나면 멈춤
   $$('.autov').forEach((v) => { v.muted = true; if (still) { v.controls = true; v.src = v.dataset.src; return; }
