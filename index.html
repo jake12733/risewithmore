@@ -152,9 +152,13 @@ html:not(.js) .hero h1 .cc{transform:none}
 .feats span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;color:var(--fg2)}
 
 /* hero video */
-.hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,9,8,.8),rgba(10,9,8,.45) 50%,rgba(10,9,8,.15));pointer-events:none}
-.hero .story{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:min(var(--max),calc(100% - 48px));z-index:3;display:flex;align-items:baseline;gap:12px;font-size:13px;color:rgba(243,238,228,.72);pointer-events:none}
+.hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(10,9,8,.6),rgba(10,9,8,0) 26%,rgba(10,9,8,0) 62%,rgba(10,9,8,.75));pointer-events:none}
+/* 금빛 로고 영상: 가운데 로고 자리를 비우고 위에 머리글, 아래에 설명 */
+.hero .wrap{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;min-height:100svh;padding:clamp(100px,15vh,160px) 0 clamp(70px,9vh,120px)}
+.hero .wrap .row{flex-direction:column;align-items:center;gap:24px}.hero .scroll-hint{display:none}.hero .lead{max-width:640px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .story{display:none;position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:min(var(--max),calc(100% - 48px));z-index:3;display:flex;align-items:baseline;gap:12px;font-size:13px;color:rgba(243,238,228,.72);pointer-events:none}
 .hero .story small{font-size:10px;letter-spacing:.24em;color:rgba(243,238,228,.4)}.hero .story b{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--gold);min-width:46px}
 @media (max-width:620px){.hero .story{bottom:16px;font-size:12px}.hero .story small{display:none}.hero .scroll-hint{display:none}}
 /* inside gallery */
@@ -400,7 +404,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 <main id="top">
 <!-- HERO -->
 <section class="hero">
-  <video class="bgv" id="heroV" src="img/company/hero-themes.mp4?v=2" poster="img/company/hero-themes-poster.webp?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video class="bgv" id="heroV" poster="img/company/hero-gold-poster.webp?v=1" data-mposter="img/company/hero-gold-m-poster.webp?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="img/company/hero-gold-m.mp4?v=1" type="video/mp4" media="(max-aspect-ratio: 6/5)"><source src="img/company/hero-gold.mp4?v=1" type="video/mp4"></video>
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
   <div class="ring" aria-hidden="true">
@@ -409,13 +413,12 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   </div>
   <div class="wrap">
     <div class="eyebrow">RiseWithMore · Seoul</div>
-    <h1 id="title"><span class="ln" data-split>떠나보낸 아이를,</span><span class="ln"><span class="gold" data-split>다시 만나는</span> <span data-split>곳.</span></span></h1>
+    <h1 class="sr">RiseWithMore 라이즈위드모어</h1>
     <div class="row">
-      <p class="lead">라이즈위드모어는 반려동물 3D 추모 공간 <b>펫스타웨이</b>를 만들고 운영하는 서울의 기술 회사입니다. 보호자는 앱 설치 없이 브라우저로 걸어 들어가, 아이의 자리에 사진과 편지를 남깁니다.</p>
-      <div class="cta"><a href="#petstarway" class="btn btn-gold" data-mag>펫스타웨이 보기 <i>→</i></a><a href="#contact" class="btn btn-line" data-mag>협업 · 투자 문의</a></div>
+      <p class="lead">라이즈위드모어는 3D와 AI로 서비스를 만드는 서울의 기술 회사입니다. 반려동물 3D 추모 공간 <b>펫스타웨이</b>를 운영하고, 직접 만든 AI 시스템 <b>DOMINION</b>으로 작은 팀이 모두 직접 개발합니다.</p>
+      <div class="cta"><a href="#about" class="btn btn-gold" data-mag>회사 소개 <i>→</i></a><a href="#contact" class="btn btn-line" data-mag>협업 · 투자 문의</a></div>
     </div>
   </div>
-  <div class="story" aria-hidden="true"><small>MAKING OF PETSTARWAY</small><b id="stD">THEME 01</b><span id="stC">별빛 벚꽃 정원</span></div>
   <div class="scroll-hint" aria-hidden="true">SCROLL<i></i></div>
 </section>
 
@@ -826,9 +829,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 
   // 첫 화면 배경 영상: 움직임 줄이기 설정이면 멈춤, 화면 밖이면 멈춤
   { const hv = $('#heroV'); if (hv) { hv.muted = true; if (still) { hv.removeAttribute('autoplay'); hv.pause(); } else new IntersectionObserver(([e]) => { e.isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
-    // 펫스타웨이 제작 과정 장(章) 이름 (실제 작업 화면을 빠르게 재생)
-    const SC = [[0,'THEME 01','별빛 벚꽃 정원'],[3.56,'THEME 02','등대 섬'],[9.13,'THEME 03','궁궐'],[14.7,'THEME 04','미국'],[19.85,'THEME 05','중국'],[25.42,'THEME 06','일본'],[30.15,'THEME 07','싱가포르'],[35.3,'THEME 08','인도'],[40.03,'NOW','펫스타웨이']], sd = $('#stD'), sc = $('#stC'); let cur = -1;
-    hv.addEventListener('timeupdate', () => { let k = 0; for (let i = 0; i < SC.length; i++) if (hv.currentTime >= SC[i][0]) k = i; if (k !== cur) { cur = k; sd.textContent = SC[k][1]; sc.textContent = SC[k][2]; } }); } }
+    if (matchMedia('(max-aspect-ratio: 6/5)').matches) hv.poster = hv.dataset.mposter; } }
 
   // 장난감 과정 영상: 화면에 보일 때만 불러와 소리 없이 반복 재생, 벗어나면 멈춤
   $$('.autov').forEach((v) => { v.muted = true; if (still) { v.controls = true; v.src = v.dataset.src; return; }
