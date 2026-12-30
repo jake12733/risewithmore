@@ -386,7 +386,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 <main id="top">
 <!-- HERO -->
 <section class="hero">
-  <video class="bgv" src="img/company/skyline.mp4" poster="img/company/skyline-poster.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+  <img class="bgv" src="img/company/skyline-poster.webp" alt="" aria-hidden="true">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
   <div class="ring" aria-hidden="true">
@@ -442,10 +442,10 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
       <p class="lead rv d2" style="margin:0">서울 영등포의 작은 사무실에서 3D 월드를 설계하고, 서버를 직접 세우고, 손에 잡히는 굿즈를 만듭니다. 그리고 그 모든 과정을 카메라에 담습니다.</p>
     </div>
     <div class="track" id="track">
-      <figure class="shot"><video data-auto src="img/company/office-gem.mp4" poster="img/company/office-gem-poster.webp" muted loop playsinline preload="none"></video><figcaption><small>Workspace</small><h3>3D 월드를 짓는 책상</h3><p>브라우저에서 걷는 정원과 궁궐이 이 화면에서 태어납니다.</p></figcaption></figure>
-      <figure class="shot"><video data-auto src="img/company/team-gem.mp4" poster="img/company/team-gem-poster.webp" muted loop playsinline preload="none"></video><figcaption><small>Planning</small><h3>화이트보드 위의 설계</h3><p>길 하나, 등불 하나까지 함께 그리고 고칩니다.</p></figcaption></figure>
-      <figure class="shot"><video data-auto src="img/company/server.mp4" poster="img/company/server-poster.webp" muted loop playsinline preload="none"></video><figcaption><small>Server room</small><h3>우리 손으로 세운 서버</h3><p>고객의 소중한 기억을 우리 서버 안에 둡니다.</p></figcaption></figure>
-      <figure class="shot"><video data-auto src="img/company/printer-gem.mp4" poster="img/company/printer-gem-poster.webp" muted loop playsinline preload="none"></video><figcaption><small>Custom goods</small><h3>손에 잡히는 기억</h3><p>디지털 3D 데이터를 실제 굿즈로 출력합니다.</p></figcaption></figure>
+      <figure class="shot"><video src="img/company/office-gem.mp4" poster="img/company/office-gem-poster.webp" muted loop playsinline preload="none"></video><figcaption><small>Workspace</small><h3>3D 월드를 짓는 책상</h3><p>브라우저에서 걷는 정원과 궁궐이 이 화면에서 태어납니다.</p></figcaption></figure>
+      <figure class="shot"><video src="img/company/team-gem.mp4" poster="img/company/team-gem-poster.webp" muted loop playsinline preload="none"></video><figcaption><small>Planning</small><h3>화이트보드 위의 설계</h3><p>길 하나, 등불 하나까지 함께 그리고 고칩니다.</p></figcaption></figure>
+      <figure class="shot"><video src="img/company/server.mp4" poster="img/company/server-poster.webp" muted loop playsinline preload="none"></video><figcaption><small>Server room</small><h3>우리 손으로 세운 서버</h3><p>고객의 소중한 기억을 우리 서버 안에 둡니다.</p></figcaption></figure>
+      <figure class="shot"><video src="img/company/printer-gem.mp4" poster="img/company/printer-gem-poster.webp" muted loop playsinline preload="none"></video><figcaption><small>Custom goods</small><h3>손에 잡히는 기억</h3><p>디지털 3D 데이터를 실제 굿즈로 출력합니다.</p></figcaption></figure>
       <figure class="shot"><img src="img/company/photo3d.webp" alt="사진 한 장이 3D로" loading="lazy"><figcaption><small>Photo to 3D</small><h3>사진 한 장이 3D로</h3><p>아끼던 장난감 사진이 3D 모델이 되는 순간.</p></figcaption></figure>
       <figure class="shot"><img src="img/company/meeting.webp" alt="아이디어가 오가는 밤" loading="lazy"><figcaption><small>Team</small><h3>아이디어가 오가는 밤</h3><p>작게 만들고, 빠르게 다듬는 팀.</p></figcaption></figure>
       <figure class="shot"><img src="img/company/studio.webp" alt="과정을 기록하는 스튜디오" loading="lazy"><figcaption><small>Build in public</small><h3>과정을 기록하는 스튜디오</h3><p>성공하면 다큐멘터리, 실패하면 인간극장.</p></figcaption></figure>
@@ -773,13 +773,9 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   $('#topBtn').onclick = () => scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
 
 
-  // 영상: 보일 때만 재생
-  const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !still) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
-  $$('video').forEach((v) => { v.muted = true; if (!('auto' in v.dataset)) vio.observe(v); });
-  // 가로로 흐르는 갤러리 영상은 감시자가 놓쳐서 스크롤마다 직접 확인
-  const autos = $$('video[data-auto]');
-  const checkVids = () => autos.forEach((v) => { const r = v.getBoundingClientRect(), on = !still && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; if (on && v.paused) { v.preload = 'auto'; v.play().catch(() => {}); } else if (!on && !v.paused) v.pause(); });
-  addEventListener('scroll', checkVids, { passive: true }); $('#track').addEventListener('scroll', checkVids, { passive: true }); checkVids();
+  // 영상: AI 영상이 사진처럼 보이는데 잔떨림·되감길 때 튐이 커서, 기본은 멈춘 사진이고 마우스를 올릴 때만 재생
+  $$('.shot video').forEach((v) => { v.muted = true; const f = v.closest('.shot');
+    if (fine && !still) { f.addEventListener('pointerenter', () => { v.preload = 'auto'; v.play().catch(() => {}); }); f.addEventListener('pointerleave', () => { v.pause(); v.currentTime = 0; }); } });
 
   // 유튜브 · 인스타 영상 창
   const lb = $('#lb'), lbBox = $('#lbBox'); let lbFrom = null;
