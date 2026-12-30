@@ -276,7 +276,12 @@ html:not(.js) .hero h1 .cc{transform:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";width:12px;height:12px;flex:none;margin-top:8px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);transition:transform .4s var(--ease)}
 .faq details[open] summary::after{transform:rotate(-135deg)}
-.faq p{margin:0 0 28px;color:var(--fg2);max-width:740px}
+.faq p{margin:0;color:var(--fg2);max-width:740px}
+.faq .fa{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center;padding:0 0 30px}
+.faq .fa img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid var(--line);opacity:0;transform:scale(1.06);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.faq details[open] .fa img{opacity:1;transform:none}
+.faq .fa small{display:block;margin-top:12px;font-size:12px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+@media (max-width:720px){.faq .fa{grid-template-columns:1fr;gap:18px}}
 
 /* contact */
 .contact{overflow:hidden}
@@ -571,10 +576,10 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 <section style="padding-top:0">
   <div class="wrap"><div class="faq">
     <div class="eyebrow rv" style="margin-bottom:26px">FAQ</div>
-    <details class="rv"><summary>라이즈위드모어는 어떤 회사인가요?</summary><p>반려동물 3D 추모 공간 펫스타웨이를 만들고 운영하는 서울 영등포의 기술 회사입니다. 대표는 김민찬이며, 두 번째 프로젝트 서울포르마를 준비하고 있습니다.</p></details>
-    <details class="rv"><summary>펫스타웨이는 무엇인가요?</summary><p>반려동물을 위한 3D 추모 공간입니다. 앱 설치 없이 웹에서 나라별 테마 월드를 걸으며 아이의 자리에 사진과 편지를 남기고, 헌화와 꾸미기, 3D 장난감 만들기를 할 수 있습니다.</p></details>
-    <details class="rv"><summary>서울포르마는 무엇인가요?</summary><p>라이즈위드모어가 준비하고 있는 두 번째 프로젝트입니다. 공개되면 이 사이트와 공식 채널에서 알려 드립니다.</p></details>
-    <details class="rv"><summary>협업이나 투자 문의도 받나요?</summary><p>반려동물 장례식장, 동물병원, 보호소, 굿즈 제작, 콘텐츠 협업, 투자 모두 환영합니다. 아래 양식이나 이메일로 편하게 연락 주세요.</p></details>
+    <details class="rv"><summary>라이즈위드모어는 어떤 회사인가요?</summary><div class="fa"><img src="img/company/team-real.webp" alt="라이즈위드모어 팀이 일하는 모습" loading="lazy"><div><p>반려동물 3D 추모 공간 펫스타웨이를 만들고 운영하는 서울 영등포의 기술 회사입니다. 대표는 김민찬이며, 두 번째 프로젝트 서울포르마를 준비하고 있습니다.</p><small>RiseWithMore · Seoul</small></div></div></details>
+    <details class="rv"><summary>펫스타웨이는 무엇인가요?</summary><div class="fa"><img src="img/themes/loading-theme2-wide.webp" alt="펫스타웨이 3D 월드" loading="lazy"><div><p>반려동물을 위한 3D 추모 공간입니다. 앱 설치 없이 웹에서 나라별 테마 월드를 걸으며 아이의 자리에 사진과 편지를 남기고, 헌화와 꾸미기, 3D 장난감 만들기를 할 수 있습니다.</p><small>PetStarway · 3D Memorial</small></div></div></details>
+    <details class="rv"><summary>서울포르마는 무엇인가요?</summary><div class="fa"><img src="img/company/faq-seoulforma.webp" alt="서울 야경 이미지 (AI 생성)" loading="lazy"><div><p>라이즈위드모어가 준비하고 있는 두 번째 프로젝트입니다. 공개되면 이 사이트와 공식 채널에서 알려 드립니다.</p><small>Seoul Forma · Coming soon</small></div></div></details>
+    <details class="rv"><summary>협업이나 투자 문의도 받나요?</summary><div class="fa"><img src="img/company/faq-partner.webp" alt="협업 미팅 이미지 (AI 생성)" loading="lazy"><div><p>반려동물 장례식장, 동물병원, 보호소, 굿즈 제작, 콘텐츠 협업, 투자 모두 환영합니다. 아래 양식이나 이메일로 편하게 연락 주세요.</p><small>Partnership · Contact</small></div></div></details>
   </div></div>
 </section>
 
@@ -615,7 +620,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
       <div class="biz">
         <b>라이즈위드모어 주식회사</b><span class="sep">|</span>대표 김민찬<span class="sep">|</span>사업자등록번호 833-87-03859<span class="sep">|</span>통신판매업 신고 2026-서울영등포-2818 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8338703859" target="_blank" rel="noopener">사업자정보 확인</a><br>
         서울특별시 영등포구 선유동2로 74, 11층 L29호(당산동5가, 디모어타워)<span class="sep">|</span>kimmc@risewithmore.com<span class="sep">|</span>010-5840-1229<br>
-        © 2026 RiseWithMore Inc. All rights reserved.<br><span class="ai-note">사무실 · 팀 · 서버실 사진은 라윗모 유튜브 영상의 실제 장면이고, 프로그램 사진은 실제 화면입니다. 첫 화면 배경은 AI로 만든 연출 이미지입니다.</span>
+        © 2026 RiseWithMore Inc. All rights reserved.<br><span class="ai-note">사무실 · 팀 · 서버실 사진은 라윗모 유튜브 영상의 실제 장면이고, 프로그램 사진은 실제 화면입니다. 첫 화면 배경과 FAQ의 서울 야경 · 협업 미팅 사진은 AI로 만든 연출 이미지입니다.</span>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:22px">
         <button class="top-btn" id="topBtn" aria-label="맨 위로" data-mag>↑</button>
@@ -738,6 +743,10 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   // 9개 언어 돌아가기
   const langs = ['한국어', 'English', '日本語', '简体中文', '繁體中文', 'Español', 'Français', 'Deutsch', 'Tiếng Việt'], fl = $('#flip'); let li = 0;
   if (!still) setInterval(() => { if (document.hidden) return; li = (li + 1) % langs.length; fl.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-100%)', opacity: 0 }], { duration: 300, easing: 'ease-in' }).onfinish = () => { fl.textContent = langs[li]; fl.animate([{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 400, easing: 'cubic-bezier(.2,.75,.15,1)' }); }; }, 1800);
+
+
+  // FAQ: 마우스를 올리면 펼쳐져 사진과 답이 보임
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.faq details').forEach(d => { let tm; d.addEventListener('mouseenter', () => { clearTimeout(tm); tm = setTimeout(() => { d.open = true; }, 120); }); d.addEventListener('mouseleave', () => { clearTimeout(tm); tm = setTimeout(() => { d.open = false; }, 220); }); }); // 지나가기만 한 칸은 안 펼치고, 잠깐 벗어나도 바로 안 닫음
 
   // 점 지구본: 언어가 바뀔 때마다 그 인사말이 앞으로 돌아와 빛남. 끌어서 돌릴 수 있음
   const gc = $('#globe'), gx = gc.getContext('2d');
