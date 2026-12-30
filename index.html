@@ -226,9 +226,9 @@ html:not(.js) .hero h1 .cc{transform:none}
 /* global */
 .gl{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .orb{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin-left:auto}
-.orb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.orb .o1{animation:spin 40s linear infinite}.orb .o2{animation:spin 26s linear infinite reverse}.orb .o3{animation:spin 60s linear infinite}
-.orb .core{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a2f1c,#0a0a0b 70%);box-shadow:0 0 80px rgba(212,175,106,.25),inset 0 0 40px rgba(212,175,106,.15);display:grid;place-items:center;text-align:center}
+.orb canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.orb canvas:active{cursor:grabbing}
+.orb::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(212,175,106,.14),transparent 68%);pointer-events:none}
+.orb .core{position:absolute;left:0;right:0;bottom:-34px;text-align:center;pointer-events:none}
 .flip{height:1.3em;overflow:hidden;font-size:clamp(20px,2.2vw,28px);font-weight:600;color:var(--gold2)}
 .flip span{display:block}
 .core small{display:block;font-size:11px;letter-spacing:.28em;color:var(--mute);margin-top:8px}
@@ -512,12 +512,8 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
       <p class="lead rv d2" style="margin-top:26px">펫스타웨이는 한국어, 영어, 일본어, 중국어(간체 · 번체), 스페인어, 프랑스어, 독일어, 베트남어로 볼 수 있습니다.</p>
 </div>
     <div class="orb rv d2" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <g class="o3" style="transform-origin:200px 200px"><circle cx="200" cy="200" r="196" fill="none" stroke="rgba(212,175,106,.12)" stroke-dasharray="2 8"/></g>
-        <g class="o1" style="transform-origin:200px 200px"><ellipse cx="200" cy="200" rx="170" ry="170" fill="none" stroke="rgba(212,175,106,.28)"/><circle cx="370" cy="200" r="5" fill="#d4af6a"/><circle cx="30" cy="200" r="3" fill="#f3d99b"/></g>
-        <g class="o2" style="transform-origin:200px 200px"><ellipse cx="200" cy="200" rx="135" ry="135" fill="none" stroke="rgba(212,175,106,.2)" stroke-dasharray="1 5"/><circle cx="200" cy="65" r="4" fill="#d4af6a"/><circle cx="200" cy="335" r="2.5" fill="#fff3cf"/><circle cx="335" cy="200" r="2" fill="#d4af6a"/></g>
-      </svg>
-      <div class="core"><div><div class="flip"><span id="flip">한국어</span></div><small>9 LANGUAGES</small></div></div>
+      <canvas id="globe"></canvas>
+      <div class="core"><div class="flip"><span id="flip">한국어</span></div><small>9 LANGUAGES</small></div>
     </div>
   </div>
 </section>
@@ -742,6 +738,34 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   // 9개 언어 돌아가기
   const langs = ['한국어', 'English', '日本語', '简体中文', '繁體中文', 'Español', 'Français', 'Deutsch', 'Tiếng Việt'], fl = $('#flip'); let li = 0;
   if (!still) setInterval(() => { if (document.hidden) return; li = (li + 1) % langs.length; fl.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-100%)', opacity: 0 }], { duration: 300, easing: 'ease-in' }).onfinish = () => { fl.textContent = langs[li]; fl.animate([{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 400, easing: 'cubic-bezier(.2,.75,.15,1)' }); }; }, 1800);
+
+  // 점 지구본: 언어가 바뀔 때마다 그 인사말이 앞으로 돌아와 빛남. 끌어서 돌릴 수 있음
+  const gc = $('#globe'), gx = gc.getContext('2d');
+  const hiW = ['안녕하세요', 'Hello', 'こんにちは', '你好', '您好', 'Hola', 'Bonjour', 'Hallo', 'Xin chào'].map((w, i) => ({ w, la: (i % 2 ? -1 : 1) * (14 + (i * 23) % 40) * Math.PI / 180, lo: i * 40 * Math.PI / 180 }));
+  const dots = Array.from({ length: 700 }, (_, i) => { const y = 1 - (i + .5) / 350, r = Math.sqrt(1 - y * y), th = i * 2.39996; return [Math.cos(th) * r, y, Math.sin(th) * r]; });
+  let gr = 0, gT = 0, gLi = 0, gS = 1, gOn = false, gDrag = null;
+  const gSize = () => { const b = gc.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); gc.width = b.width * d; gc.height = b.height * d; gS = d; };
+  const gDraw = () => {
+    const W = gc.width, H = gc.height, R = W * .4, cx = W / 2, cy = H / 2, ct = Math.cos(.38), st = Math.sin(.38), c = Math.cos(gr), s = Math.sin(gr);
+    const P = (x, y, z) => { const x1 = x * c + z * s, z1 = -x * s + z * c; return [cx + x1 * R, cy - (y * ct - z1 * st) * R, y * st + z1 * ct]; };
+    gx.clearRect(0, 0, W, H); gx.fillStyle = '#d4af6a';
+    for (const [x, y, z] of dots) { const [px, py, pz] = P(x, y, z); gx.globalAlpha = pz > 0 ? .35 + pz * .65 : .07; gx.beginPath(); gx.arc(px, py, (pz > 0 ? 1.3 + pz * .6 : .9) * gS, 0, 7); gx.fill(); }
+    gx.textAlign = 'center'; gx.textBaseline = 'middle';
+    hiW.forEach((h, i) => {
+      const [px, py, pz] = P(Math.cos(h.la) * Math.sin(h.lo), Math.sin(h.la), Math.cos(h.la) * Math.cos(h.lo)); if (pz < -.15) return;
+      const on = i === li, a = Math.min(1, (pz + .15) * 1.6);
+      if (on) { const pu = (performance.now() % 1600) / 1600; gx.globalAlpha = a * (1 - pu); gx.strokeStyle = '#f3d99b'; gx.lineWidth = 1.5 * gS; gx.beginPath(); gx.arc(px, py, (6 + pu * 26) * gS, 0, 7); gx.stroke(); }
+      gx.globalAlpha = a; gx.fillStyle = on ? '#fff3cf' : '#d4af6a'; gx.beginPath(); gx.arc(px, py, (on ? 4 : 2.5) * gS, 0, 7); gx.fill();
+      gx.globalAlpha = a * (on ? 1 : .55); gx.fillStyle = on ? '#f3d99b' : '#b9a37a'; gx.font = (on ? 600 : 500) + ' ' + (on ? 19 : 13) * gS + 'px "Pretendard Variable", Pretendard, sans-serif'; gx.fillText(h.w, px, py - (on ? 22 : 15) * gS);
+    });
+    gx.globalAlpha = 1;
+  };
+  const gLoop = () => { if (!gOn) return; if (!document.hidden) { if (li !== gLi) { gT -= ((li - gLi + 9) % 9) * 40 * Math.PI / 180; gLi = li; } if (gDrag === null) gr += (gT - gr) * .05; gDraw(); } requestAnimationFrame(gLoop); };
+  gSize(); gDraw(); addEventListener('resize', () => { gSize(); gDraw(); });
+  gc.addEventListener('pointerdown', e => { gDrag = e.clientX; gc.setPointerCapture(e.pointerId); });
+  gc.addEventListener('pointermove', e => { if (gDrag === null) return; gr += (e.clientX - gDrag) * .008; gT = gr; gDrag = e.clientX; if (!gOn) gDraw(); });
+  gc.addEventListener('pointerup', () => { gDrag = null; });
+  if (!still) new IntersectionObserver(([e]) => { const was = gOn; gOn = e.isIntersecting; if (gOn && !was) gLoop(); }).observe(gc);
 
   // 하단 큰 글씨: 마우스 따라 빛
   const ft = $('#ftBig');
