@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RiseWithMore · 라이즈위드모어</title>
+<meta name="description" content="라이즈위드모어는 3D와 AI로 서비스를 만드는 서울의 기술 회사입니다. 반려동물 3D 추모 공간 펫스타웨이를 운영합니다.">
+<meta property="og:title" content="RiseWithMore · 라이즈위드모어">
+<meta property="og:description" content="라이즈위드모어는 3D와 AI로 서비스를 만드는 서울의 기술 회사입니다. 반려동물 3D 추모 공간 펫스타웨이를 운영합니다.">
+<meta property="og:image" content="https://jake12733.github.io/risewithmore/img/company/og-risewithmore.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jake12733.github.io/risewithmore/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Cpath d='M20 46V18h13a9 9 0 0 1 0 18h-6l12 10' fill='none' stroke='%23d4af6a' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#111114;--ink2:#3d3d45;--mute:#6e6e78;--line:#e4e4ea;--acc:#12b8a0;--acc-ink:#0b7a6b;--acc-soft:#e3f7f3;--r:28px;--gap:16px;--max:1240px;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--num:Inter,"Pretendard Variable",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);letter-spacing:-.012em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:12px}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+.skip{position:absolute;left:-999px;top:10px;z-index:99;background:#fff;padding:10px 16px;border-radius:12px}.skip:focus{left:10px}
+
+/* pill nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(980px,calc(100% - 24px));display:flex;align-items:center;gap:6px;padding:7px 7px 7px 16px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border:1px solid rgba(0,0,0,.06);box-shadow:0 8px 30px -12px rgba(0,0,0,.18);transition:box-shadow .3s}
+.logo{display:flex;align-items:center;gap:9px;font:700 15px/1 var(--num);letter-spacing:-.02em;white-space:nowrap;margin-right:auto}
+.logo i{width:28px;height:28px;border-radius:9px;background:var(--ink);display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:14px}
+.logo i b{color:var(--acc)}
+.menu{display:flex;gap:2px}
+.menu a{padding:9px 13px;border-radius:999px;font-size:14px;color:var(--ink2);transition:background .2s,color .2s}
+.menu a:hover,.menu a.on{background:rgba(0,0,0,.05);color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--acc-ink);color:#fff;font-weight:600;font-size:14px;white-space:nowrap;transition:transform .25s var(--ease),background .25s}
+.cta:hover{background:#09665a;transform:translateY(-1px)}
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.05)}
+.burger span{display:block;width:16px;height:2px;margin:3px auto;background:var(--ink);border-radius:2px;transition:transform .3s}
+.nav.open .burger span:first-child{transform:translateY(2.5px) rotate(45deg)}.nav.open .burger span:last-child{transform:translateY(-2.5px) rotate(-45deg)}
+.panel{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:24px;padding:10px;box-shadow:0 20px 50px -20px rgba(0,0,0,.3);display:none}
+.nav.open .panel{display:grid}
+.panel a{padding:14px 16px;border-radius:14px;font-size:17px;font-weight:600}.panel a:hover{background:var(--bg)}
+.panel a small{color:var(--mute);font-weight:400;font-size:13px;margin-left:8px;font-family:var(--num)}
+
+/* type */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 12.5px/1 var(--num);letter-spacing:.02em;color:var(--ink2)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.15;font-weight:700}
+h2{font-size:clamp(32px,4.6vw,56px);margin:18px 0 14px}
+.sub{font-size:clamp(16px,1.5vw,19px);color:var(--mute);max-width:640px;margin:0}
+.acc{color:var(--acc-ink)}
+section{padding:110px 0 0}
+.head{margin-bottom:36px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.card{position:relative;grid-column:span 4;background:var(--card);border-radius:var(--r);padding:28px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transform-style:preserve-3d;transition:transform .45s var(--ease),box-shadow .45s var(--ease);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card.tilt:hover{box-shadow:0 30px 60px -28px rgba(0,0,0,.28)}
+.s3{grid-column:span 3}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.r2{grid-row:span 2}
+.card .k{font:600 12px/1 var(--num);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.card h3{font-size:clamp(21px,2vw,26px);margin:12px 0 8px}
+.card p{margin:0;color:var(--ink2);font-size:15px}
+.card.dark{background:#111114;color:#f4f4f6}.card.dark p{color:#b9b9c2}.card.dark .k{color:#8d8d97}
+.card.mint{background:var(--acc-soft)}
+.media{margin:-28px -28px 22px;position:relative;background:#e9e9ee;overflow:hidden}
+.media img,.media video{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card.tilt:hover .media img,.card.tilt:hover .media video{transform:scale(1.035)}
+.media.r16{aspect-ratio:16/10}.media.r43{aspect-ratio:4/3}
+.full{position:absolute;inset:0;margin:0}
+.full img,.full video{width:100%;height:100%;object-fit:cover}
+.over{position:relative;z-index:2;margin-top:auto;color:#fff}
+.over p{color:rgba(255,255,255,.85)}
+.shade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72));pointer-events:none}
+.tag{position:absolute;z-index:3;top:16px;left:16px;font:600 11.5px/1 var(--num);letter-spacing:.04em;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--ink);backdrop-filter:blur(8px)}
+.tag.r{left:auto;right:16px}
+.big{font:800 clamp(64px,8vw,112px)/.9 var(--num);letter-spacing:-.06em;color:var(--ink);font-variant-numeric:tabular-nums;margin:auto 0 10px}
+.big small{font-size:.38em;letter-spacing:-.02em;font-weight:700;margin-left:4px;color:var(--acc-ink)}
+.big.mid{font-size:clamp(48px,5.6vw,80px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{padding:7px 13px;border-radius:999px;background:var(--bg);font-size:13.5px;color:var(--ink2)}
+.card.dark .chips span{background:rgba(255,255,255,.08);color:#dcdce2}
+.link{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-weight:600;color:var(--acc-ink)}
+.link i{font-style:normal;transition:transform .3s var(--ease)}.link:hover i{transform:translate(3px,-3px)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15.5px;transition:transform .25s var(--ease),background .25s,box-shadow .25s;white-space:nowrap}
+.btn.p{background:var(--acc-ink);color:#fff;box-shadow:0 10px 24px -10px rgba(11,122,107,.6)}.btn.p:hover{transform:translateY(-2px);background:#09665a}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.g:hover{transform:translateY(-2px)}
+
+/* hero */
+.hero{padding:150px 0 0;text-align:center}
+.hero h1{font-size:clamp(40px,7vw,92px);line-height:1.04;letter-spacing:-.05em;margin:22px auto 20px;max-width:1000px}
+.hero .sub{margin:0 auto}
+.hero .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:32px 0 56px}
+.hero .bento{text-align:left}
+.hv{min-height:520px;padding:0;justify-content:flex-end}
+.hv .over{padding:28px}
+.stat{min-height:252px}
+.stat p{font-size:14.5px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:26px;counter-reset:s}
+.steps li{list-style:none;background:var(--bg);border-radius:20px;padding:18px 16px;position:relative}
+.steps li::before{counter-increment:s;content:"0" counter(s);font:700 13px/1 var(--num);color:var(--acc-ink);display:block;margin-bottom:26px}
+.steps b{display:block;font-size:15.5px;margin-bottom:4px}.steps span{font-size:13px;color:var(--mute);line-height:1.5;display:block}
+.steps{padding:0;margin-bottom:0}
+
+/* themes marquee */
+.marq{display:flex;gap:10px;width:max-content;animation:mq 40s linear infinite}
+.marq img{height:150px;width:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
+.mqbox{margin:22px -28px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* tech */
+.shot{margin:22px -28px -28px;background:#0c0c10;aspect-ratio:16/10;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .8s var(--ease)}
+.card.tilt:hover .shot img{transform:scale(1.03)}
+
+/* inside */
+.mv{margin:-28px -28px 22px;aspect-ratio:4/3;background:radial-gradient(circle at 50% 45%,#ffffff,#ebedf0 70%);position:relative}
+.mv model-viewer,.mv img{width:100%;height:100%;display:block;--poster-color:transparent;--progress-bar-color:var(--acc)}
+
+/* roadmap */
+.road .card{min-height:260px}
+.road ul{margin:14px 0 0;padding:0;list-style:none}
+.road li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2);display:flex;gap:10px;align-items:center}
+.road li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line);flex:none}
+.road .now li::before{background:var(--acc)}
+.road .now{outline:2px solid var(--acc);outline-offset:-2px}
+.pill{align-self:flex-start;font:700 11px/1 var(--num);letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:var(--acc);color:#fff;margin-left:auto}
+
+/* channels */
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.reels.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reel{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:9/14;background:#ddd;display:block}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.reel:hover img{transform:scale(1.05)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.75))}
+.reel span{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;color:#fff;font-size:12.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.reel em{position:absolute;z-index:2;top:8px;left:8px;font:700 11px/1 var(--num);font-style:normal;padding:5px 8px;border-radius:999px;background:var(--acc);color:#fff}
+.chh{display:flex;align-items:center;gap:10px}
+.chh .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:#fff;font:700 13px/1 var(--num)}
+.chh a{margin-left:auto;font-size:14px;font-weight:600;color:var(--acc-ink);white-space:nowrap}
+
+/* faq */
+.faq details{background:#fff;border-radius:24px;margin-bottom:12px;overflow:hidden;transition:box-shadow .3s}
+.faq details[open]{box-shadow:0 20px 40px -26px rgba(0,0,0,.25)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:24px 26px;font-size:clamp(18px,2vw,22px);font-weight:700;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary b{font:700 13px/1 var(--num);color:var(--acc-ink);flex:none}
+.faq summary::after{content:"+";margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:500 20px/1 var(--num);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--acc-soft);color:var(--acc-ink)}
+.fa{display:grid;grid-template-columns:1fr 260px;gap:24px;padding:0 26px 26px;align-items:start}
+.fa p{margin:0;color:var(--ink2)}.fa small{display:block;margin-top:10px;font:600 11.5px/1 var(--num);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.fa img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+
+/* contact */
+.contact{padding:44px}
+.contact h2{font-size:clamp(40px,6vw,80px);margin:16px 0 26px}
+.info{display:grid;gap:4px}
+.info div{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.info span{font:600 12px/1.8 var(--num);color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.info a:hover{color:var(--acc-ink)}
+form{display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0}
+legend,.fl{font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:10px;padding:0}
+.ch-opt{display:flex;flex-wrap:wrap;gap:8px}
+.ch-opt label{position:relative}
+.ch-opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.ch-opt span{display:block;padding:9px 16px;border-radius:999px;background:var(--bg);font-size:14px;transition:background .2s,color .2s}
+.ch-opt input:checked+span{background:var(--acc-ink);color:#fff}
+.ch-opt input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);outline:0;resize:vertical;transition:border-color .2s,background .2s}
+.field input:focus,.field textarea:focus{border-color:var(--acc);background:#fff}
+form .btn{justify-content:center;border:0}
+form small{color:var(--mute);font-size:13px;text-align:center}
+
+footer{padding:90px 0 40px;font-size:13.5px;color:var(--mute)}
+.ft{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;padding-top:30px;border-top:1px solid var(--line)}
+.ft b{color:var(--ink2)}
+.ft a.u{color:var(--acc-ink);text-decoration:underline;text-underline-offset:3px}
+.ft nav{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;justify-content:flex-end}
+.ft nav a{padding:8px 14px;border-radius:999px;background:#fff;color:var(--ink2);font-weight:500}
+.ft nav a:hover{color:var(--acc-ink)}
+.ft p{margin:0 0 8px;line-height:1.85}
+.wordmark{font:800 clamp(44px,11vw,170px)/.85 var(--num);letter-spacing:-.065em;color:#e6e6eb;margin:0 0 30px;white-space:nowrap;overflow:hidden}
+.wordmark b{color:var(--acc)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.in.tilt{transition:opacity .8s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease)}
+
+@media (max-width:1060px){
+  .menu{display:none}.burger{display:block}
+  .s3,.s4,.card{grid-column:span 6}.s5,.s7,.s8,.s12{grid-column:span 12}.s6{grid-column:span 6}
+  .hero .hv{grid-column:span 12;min-height:420px}.r2{grid-row:auto}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .road .card{grid-column:span 6}
+}
+@media (max-width:700px){
+  :root{--r:24px;--gap:12px}
+  .wrap{width:calc(100% - 24px)}
+  .card,.s3,.s5,.s6,.s7,.s8,.s12{grid-column:span 12}
+  .card{padding:22px}.media,.mv{margin:-22px -22px 18px}.shot{margin:18px -22px -22px}.mqbox{margin:18px -22px 0}
+  .stat{min-height:0}.stat.half{grid-column:span 6}.stat .big{font-size:56px;margin-top:18px}.stat .big.mid{font-size:38px}
+  .hero{padding-top:116px}.hero .row{margin:26px 0 40px}.hero .hv{min-height:360px}
+  .hero .row .btn{flex:1 1 100%;justify-content:center}
+  section{padding-top:80px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .road .card{grid-column:span 12;min-height:0}
+  .fa{grid-template-columns:1fr;padding:0 20px 22px}.faq summary{padding:20px;gap:12px}
+  .contact{padding:24px}.info div{grid-template-columns:60px 1fr}
+  .ft{grid-template-columns:1fr}.ft nav{justify-content:flex-start}
+  .nav .cta{padding:0 14px}
+  .marq img{height:110px}
+}
+@media (max-width:380px){.logo span{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .marq{animation:none}
+  .card,.media img,.media video,.shot img,.reel img{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="라이즈위드모어 처음으로"><i aria-hidden="true">R<b>.</b></i><span>RiseWithMore</span></a>
+  <nav class="menu" aria-label="주요 메뉴">
+    <a href="#about">회사</a><a href="#petstarway">펫스타웨이</a><a href="#tech">기술</a><a href="#inside">회사 안</a><a href="#roadmap">로드맵</a><a href="#channels">채널</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="cta" href="#contact">문의하기</a>
+  <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="panel"><span></span><span></span></button>
+  <div class="panel" id="panel">
+    <a href="#about">회사<small>About</small></a><a href="#petstarway">펫스타웨이<small>Project</small></a><a href="#company">프로젝트<small>Company</small></a><a href="#tech">기술<small>Tech</small></a><a href="#inside">회사 안<small>Inside</small></a><a href="#roadmap">로드맵<small>Roadmap</small></a><a href="#channels">채널<small>Channels</small></a><a href="#faq">FAQ</a><a href="#contact">문의하기<small>Contact</small></a><a href="index.html">기본 버전 보기<small>index.html</small></a>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow rv">RiseWithMore · Seoul · Real-time 3D × AI</span>
+    <h1 class="rv" style="--d:.06s">3D와 AI로<br>서비스를 만듭니다.</h1>
+    <p class="sub rv" style="--d:.12s">라이즈위드모어는 서울 영등포의 기술 회사입니다. 반려동물 3D 추모 공간 <b class="acc">펫스타웨이</b>를 운영하고, 직접 만든 AI 시스템 <b>DOMINION</b>으로 작은 팀이 모두 직접 개발합니다.</p>
+    <div class="row rv" style="--d:.18s">
+      <a class="btn p" href="#contact">협업 · 투자 문의 <span aria-hidden="true">→</span></a>
+      <a class="btn g" href="https://petstarway.com/" target="_blank" rel="noopener">펫스타웨이 바로 입장 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="bento">
+      <article class="card s6 r2 hv shade tilt rv">
+        <div class="full"><video class="autov" data-src="img/company/hero-themes.mp4" poster="img/company/hero-themes-poster.webp" muted loop playsinline preload="none" aria-label="펫스타웨이 3D 테마 월드 영상"></video></div>
+        <span class="tag">PetStarWay · 3D 테마 월드</span>
+        <div class="over"><div class="k" style="color:rgba(255,255,255,.75)">Project · PetStarWay</div><h3 style="font-size:clamp(24px,2.6vw,34px)">걸어서 만나는 추모 공간</h3><p>앱 설치 없이 휴대폰과 PC 브라우저에서 바로 들어갑니다.</p></div>
+      </article>
+      <article class="card s3 stat tilt rv half"><div class="k">PetStarWay</div><div class="big" data-count="8">8</div><p>3D 테마 월드</p></article>
+      <article class="card s3 stat tilt rv half mint"><div class="k">Global</div><div class="big" data-count="9">9</div><p>지원 언어</p></article>
+      <article class="card s3 stat tilt rv dark half"><div class="k">DOMINION OBJECT</div><div class="big mid" style="color:#fff"><span data-count="2">2</span><small>장</small> <span data-count="39">39</span><small>초</small></div><p>사진 2장으로 3D 모델을 만든 시간</p></article>
+      <article class="card s3 stat tilt rv half"><div class="k">Company</div><div class="big" data-count="2">2</div><p>메인 프로젝트<br>펫스타웨이 · 서울포르마</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv">About us</span><h2 class="rv">작은 팀이 <span class="acc">전부 직접</span> 만듭니다.</h2><p class="sub rv">라이즈위드모어는 반려동물 3D 추모 공간 펫스타웨이를 만듭니다. 직접 만든 AI 시스템 DOMINION으로 작은 팀이 전부 직접 개발합니다.</p></div>
+    <div class="bento">
+      <article class="card s5 tilt rv"><div class="media r43"><img src="img/somang-starlight.jpg" alt="펫스타웨이 별빛 벚꽃 정원" loading="lazy"></div><div class="k">i · 무엇을</div><h3>펫스타웨이</h3><p>반려동물을 떠나보낸 보호자를 위한 3D 추모 공간입니다. 3D 테마 월드 8개, 9개 언어로 휴대폰과 PC에서 바로 들어갑니다.</p></article>
+      <article class="card s4 tilt rv dark"><div class="k">ii · 어떻게</div><h3>자체 AI 시스템 DOMINION</h3><p>회사 일을 돌리는 AI 프로그램을 직접 만들어 씁니다. 그래서 작은 팀이 3D 월드, 서버, 결제를 모두 직접 개발합니다.</p><div class="shot" style="margin-top:auto;transform:translateY(0)"><img src="img/company/dominion-log.webp" alt="DOMINION 작업 기록 화면" loading="lazy"></div></article>
+      <article class="card s3 tilt rv mint"><div class="k">iii · 다음</div><h3>서울포르마 · 3D 굿즈</h3><p>두 번째 프로젝트 서울포르마와 3D 굿즈를 준비하고 있습니다. 만드는 과정은 유튜브와 인스타그램에 공개합니다.</p><a class="link" href="#channels">채널 보기 <i aria-hidden="true">↗</i></a><div class="media r16" style="margin:22px -28px -28px;position:relative"><img src="img/company/faq-seoulforma.webp" alt="서울 야경 이미지 (AI 생성)" loading="lazy"><span class="tag r" style="top:auto;bottom:12px">AI 생성 이미지</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- PETSTARWAY -->
+<section id="petstarway">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv">Project · PetStarWay</span><h2 class="rv">걸어서 만나는<br>추모 공간.</h2><p class="sub rv">아이의 사진과 이름, 편지를 3D 공간의 자리에 남길 수 있습니다. 앱 설치 없이 휴대폰과 PC 브라우저에서 바로 들어갑니다.</p></div>
+    <div class="bento">
+      <article class="card s8 r2 shade tilt rv" style="min-height:540px">
+        <div class="full"><img src="img/somang-spring.jpg" alt="펫스타웨이 봄 정원 화면" loading="lazy"></div>
+        <span class="tag">petstarway.com</span>
+        <div class="over"><h3 style="font-size:clamp(26px,3vw,40px)">아이의 자리에<br>사진과 편지를.</h3>
+          <div class="chips"><span style="background:rgba(255,255,255,.18);color:#fff">추모 자리 등록</span><span style="background:rgba(255,255,255,.18);color:#fff">헌화 · 편지</span><span style="background:rgba(255,255,255,.18);color:#fff">3D 장난감 만들기</span><span style="background:rgba(255,255,255,.18);color:#fff">3D 테마 월드 8개</span><span style="background:rgba(255,255,255,.18);color:#fff">9개 언어</span></div>
+          <a class="btn p" style="margin-top:22px" href="https://petstarway.com/" target="_blank" rel="noopener">petstarway.com <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="card s4 tilt rv"><div class="k">3D Theme worlds</div><div class="big" data-count="8">8</div><p>나라별 분위기의 3D 테마 월드를 걸으며 아이를 만납니다.</p></article>
+      <article class="card s4 tilt rv mint"><div class="k">No install</div><h3>앱 설치 없이,<br>브라우저에서 바로.</h3><p>휴대폰과 PC 브라우저로 들어갑니다.</p></article>
+      <article class="card s12 tilt rv" style="padding-bottom:28px">
+        <div class="chh"><div><div class="k">Theme worlds</div><h3 style="margin-bottom:0">나라별 테마 월드</h3></div></div>
+        <div class="mqbox"><div class="marq">
+          <img src="img/themes/loading-japan-wide.jpg" alt="펫스타웨이 테마 월드 화면 1" loading="lazy"><img src="img/themes/loading-china-wide.jpg" alt="펫스타웨이 테마 월드 화면 2" loading="lazy"><img src="img/themes/loading-usa-wide.jpg" alt="펫스타웨이 테마 월드 화면 3" loading="lazy"><img src="img/themes/loading-india-wide.webp" alt="펫스타웨이 테마 월드 화면 4" loading="lazy"><img src="img/themes/loading-singapore-wide.webp" alt="펫스타웨이 테마 월드 화면 5" loading="lazy"><img src="img/somang-autumn.jpg" alt="펫스타웨이 가을 정원 화면" loading="lazy"><img src="img/garden-entrance.jpg" alt="펫스타웨이 정원 입구 화면" loading="lazy">
+          <img src="img/themes/loading-japan-wide.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/themes/loading-china-wide.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/themes/loading-usa-wide.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/themes/loading-india-wide.webp" alt="" aria-hidden="true" loading="lazy"><img src="img/themes/loading-singapore-wide.webp" alt="" aria-hidden="true" loading="lazy"><img src="img/somang-autumn.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/garden-entrance.jpg" alt="" aria-hidden="true" loading="lazy">
+        </div></div>
+      </article>
+      <article class="card s7 tilt rv dark"><div class="k">Global · 9 Languages</div><h3>화면과 안내는 9개 언어로.</h3><p>펫스타웨이는 한국어, 영어, 일본어, 중국어(간체 · 번체), 스페인어, 프랑스어, 독일어, 베트남어로 볼 수 있습니다.</p>
+        <div class="chips" lang="mul"><span>한국어</span><span lang="en">English</span><span lang="ja">日本語</span><span lang="zh-Hans">简体中文</span><span lang="zh-Hant">繁體中文</span><span lang="es">Español</span><span lang="fr">Français</span><span lang="de">Deutsch</span><span lang="vi">Tiếng Việt</span></div></article>
+      <article class="card s5 tilt rv" style="padding:0;min-height:300px"><div class="full"><img src="img/night-cat.jpg" alt="펫스타웨이 밤 정원의 고양이" loading="lazy"></div><span class="tag">밤 정원</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY -->
+<section id="company">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv">Company</span><h2 class="rv">하나의 회사,<br>두 개의 메인 프로젝트.</h2><p class="sub rv">라이즈위드모어는 펫스타웨이를 만들고 운영하며, 두 번째 프로젝트 서울포르마를 준비하고 있습니다.</p></div>
+    <div class="bento">
+      <article class="card s4 tilt rv"><div class="k">01 · Company</div><h3>라이즈위드모어</h3><p>RiseWithMore. 기술 · 기획 · 운영을 맡고, 펫스타웨이를 직접 운영합니다.</p><div class="chips" style="margin-top:auto;padding-top:22px"><span>Seoul Yeongdeungpo</span></div></article>
+      <article class="card s4 tilt rv mint"><div class="k">02 · Project</div><h3>펫스타웨이</h3><p>PetStarWay. 반려동물을 떠나보낸 보호자가 브라우저로 걸어 들어가 아이를 만나는 3D 추모 공간입니다.</p><a class="link" href="https://petstarway.com/" target="_blank" rel="noopener" style="margin-top:auto;padding-top:22px">Operated by RWM <i aria-hidden="true">↗</i></a></article>
+      <article class="card s4 shade tilt rv" style="min-height:300px"><div class="full"><video class="autov" data-src="img/company/skyline.mp4" poster="img/company/skyline-poster.webp" muted loop playsinline preload="none" aria-label="서울 야경 영상 (AI 생성)"></video></div><span class="tag">Coming soon</span><span class="tag r">AI 생성 이미지</span><div class="over"><div class="k" style="color:rgba(255,255,255,.75)">03 · Project</div><h3>서울포르마</h3><p>Seoul Forma. 라이즈위드모어의 두 번째 프로젝트. 공개를 준비하고 있습니다.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section id="tech">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv">How we build</span><h2 class="rv">작은 팀이 빠른 이유,<br><span class="acc">DOMINION.</span></h2><p class="sub rv">라이즈위드모어는 회사 일을 돌리는 AI 프로그램 DOMINION을 직접 만들어 씁니다. 펫스타웨이 개발과 운영도 이 위에서 돌아갑니다. 그 안에 들어간 네 가지 기술입니다.</p></div>
+    <div class="bento">
+      <article class="card s7 tilt rv"><div class="k">01 · Multi AI</div><h3>여러 AI를 하나로</h3><p>Claude · Codex · Gemini · 로컬 AI 중 일에 맞는 AI에게 맡기고, 한도나 오류가 나면 다음 AI로 넘겨 멈추지 않습니다. 개인정보가 든 일은 회사 PC 안에서만 다룹니다.</p><div class="shot"><img src="img/company/tech-ai.webp" alt="DOMINION AI 모델 화면: Claude Code, Codex, Gemini, 로컬 AI 연결 상태" loading="lazy"></div></article>
+      <article class="card s5 tilt rv"><div class="k">02 · AI Team</div><h3>AI 직원 자동화</h3><p>AI 직원들이 정해 둔 순서와 시간표대로 이어서 일하고, 결과를 스스로 검증합니다. 한 일은 날짜별 기록으로 남습니다.</p><div class="shot"><img src="img/company/tech-team.webp" alt="DOMINION 팀 화면: AI 직원 Intel, Editor, Growth가 이어서 일하는 흐름도" loading="lazy"></div></article>
+      <article class="card s5 tilt rv"><div class="k">03 · Voice</div><h3>말로 맡기는 비서</h3><p>이름을 부르면 대답하고, 말로 시킨 일을 브라우저와 PC 화면에서 직접 합니다. 받아쓰기는 회사 PC에서 돌리고 대표의 말투에 맞춰 학습합니다.</p><div class="shot"><img src="img/company/tech-voice.webp" alt="DOMINION 음성 호출 화면: 듣고 있습니다, 이 PC 안에서 알아듣습니다" loading="lazy"></div></article>
+      <article class="card s7 tilt rv dark"><div class="k">04 · Guardian</div><h3>Guardian 안전 검사</h3><p>AI가 하는 모든 명령을 AI 밖에서 한 번 더 검사합니다. 결제 · 외부 발송 · 삭제는 대표 승인 없이는 실행되지 않고, AI를 속이려는 글이 보이면 그 일을 잠급니다.</p><div class="shot"><img src="img/company/tech-guardian.webp" alt="GUARDIAN 화면: AI 에이전트 감시, 긴급 정지, 기록 위변조 검사" loading="lazy"></div></article>
+      <article class="card s12 rv">
+        <div class="chh"><div><div class="k">PetStarWay · Photo to toy</div><h3 style="margin-bottom:0">사진에서 3D 장난감까지, <span class="acc">6단계</span></h3></div></div>
+        <ol class="steps">
+          <li><b>사진 업로드</b><span>비공개 저장소에 보관</span></li>
+          <li><b>AI 사진 검사</b><span>3D로 만들기 알맞은지 확인</span></li>
+          <li><b>결제 확인</b><span>금액과 주문자를 서버가 검증</span></li>
+          <li><b>3D 제작</b><span>검증 뒤 모델 제작 시작</span></li>
+          <li><b>진행 확인</b><span>제작 상황을 자동으로 확인</span></li>
+          <li><b>보관 · 배치</b><span>보관함과 아이 곁 진열장에</span></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- INSIDE -->
+<section id="inside">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv">Inside RiseWithMore</span><h2 class="rv">일하는 곳,<br>일하는 사람들.</h2><p class="sub rv">당산 다모어타워의 오피스에서 펫스타웨이를 만들고, 서버실을 꾸리고 있습니다. 회사 일을 돕는 프로그램도 직접 만들어 씁니다.</p></div>
+    <div class="bento">
+      <article class="card s7 r2 shade tilt rv" style="min-height:520px"><div class="full"><img src="img/company/office-real.webp" alt="라이즈위드모어 사무실" loading="lazy"></div><span class="tag">Office</span><div class="over"><h3>깔끔한 오피스</h3><p>밝고 넓은 공간에서 일합니다.</p></div></article>
+      <article class="card s5 tilt rv"><div class="media r16"><img src="img/company/team-real.webp" alt="김민찬 대표(왼쪽)와 승현 CTO" loading="lazy"></div><div class="k">Team</div><h3>9년 차 개발자, CTO 합류</h3><p>김민찬 대표(왼쪽)와 승현 CTO. 대기업과 스타트업에서 일한 9년 차 개발자입니다.</p></article>
+      <article class="card s5 tilt rv"><div class="media r16"><img src="img/company/server-real.webp" alt="서버 케이스 안을 살펴보는 대표" loading="lazy"></div><div class="k">Server room</div><h3>서버실 구축 중</h3><p>서버 케이스가 도착했고, 부품이 들어오는 대로 서버를 세웁니다.</p></article>
+      <article class="card s5 tilt rv" id="object"><div class="mv" id="mvBox"><img src="img/company/dominion-object.webp" alt="DOMINION OBJECT에서 사진 2장으로 만든 8mm 카메라 3D 모델" loading="lazy" id="mvPoster"></div><span class="tag r">360° 3D</span><div class="k">3D AI</div><h3>DOMINION OBJECT</h3><div class="big mid" style="margin:4px 0 10px"><span data-count="2">2</span><small>장</small> <span data-count="39">39</span><small>초</small></div><p>직접 만든 3D 생성 프로그램입니다. 글이나 사진으로 3D 모델을 만들고 STL(3D 프린트) 등으로 내려받습니다. 위 모델은 사진 2장으로 39초 만에 만든 실제 결과물입니다. PC에서는 끌어서 돌려 볼 수 있습니다.</p></article>
+      <article class="card s4 tilt rv"><div class="media r43"><video class="autov" data-src="img/company/toy-process.mp4" poster="img/company/toy-process-poster.webp" muted loop playsinline preload="none" aria-label="도미니온 오브젝트로 강아지 장난감을 만들어 펫스타웨이 아이 자리에 놓는 과정"></video></div><div class="k">Toy making</div><h3>추억의 장난감 만들기</h3><p>도미니온 오브젝트에 글로 명령해 강아지 장난감을 3D로 만들고(60초), 펫스타웨이 미리보기의 추억 공방에서 사진으로 만들어 아이 자리에 놓기까지. 실제 화면을 빠르게 재생했습니다.</p></article>
+      <article class="card s3 tilt rv mint"><div class="k">Build log</div><div class="big mid" style="margin-top:22px"><span data-count="419">419</span><small>건</small></div><h3>AI 팀 작업 기록</h3><p>DOMINION이 AI 직원들이 한 일을 날짜별로 남깁니다. 12월에만 419건이 기록됐습니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv">Roadmap</span><h2 class="rv">작게 시작해서,<br>빠르게 다듬습니다.</h2></div>
+    <div class="bento road">
+      <article class="card s3 rv"><div class="k">Company</div><h3>회사</h3><ul><li>라이즈위드모어 주식회사</li><li>통신판매업 신고</li><li>9년 차 개발자 CTO 합류</li></ul></article>
+      <article class="card s3 rv"><div class="k">Product</div><h3>펫스타웨이</h3><ul><li>3D 테마 월드 8개</li><li>9개 언어</li><li>휴대폰 · PC 브라우저</li></ul></article>
+      <article class="card s3 rv now"><div class="chh"><div class="k">Now</div><span class="pill">NOW</span></div><h3>하고 있는 일</h3><ul><li>서버실 구축</li><li>펫스타웨이 다듬기</li><li>유튜브 · 인스타그램 기록</li></ul></article>
+      <article class="card s3 rv dark"><div class="k">Next</div><h3>다음</h3><ul style="color:#dcdce2"><li style="border-color:#2a2a30;color:#dcdce2">서울포르마 공개</li><li style="border-color:#2a2a30;color:#dcdce2">3D 굿즈</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- CHANNELS -->
+<section id="channels">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv">Channels · 라윗모</span><h2 class="rv">과정을 기록합니다.</h2><p class="sub rv">유튜브 쇼츠와 인스타그램 릴스로 회사의 일상과 만드는 과정을 올립니다.</p></div>
+    <div class="bento">
+      <article class="card s7 rv">
+        <div class="chh"><span class="ic" aria-hidden="true">YT</span><div><div class="k">YouTube Shorts</div><b>라윗모 · 대표의 창업 기록</b></div><a href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener">채널 보기 ↗</a></div>
+        <div class="reels">
+          <a class="reel" href="https://www.youtube.com/shorts/bigq26H6P4Y" target="_blank" rel="noopener" aria-label="유튜브 영상: 삼성 AI 안경 끼고 실제로 영어로 대화해본다면? (feat. 감격의 부자상봉)"><img src="img/sns/yt-bigq26H6P4Y.webp" alt="" loading="lazy"><em>조회 8.7만</em><span>삼성 AI 안경 끼고 실제로 영어로 대화해본다면? (feat. 감격의 부자상봉)</span></a>
+          <a class="reel" href="https://www.youtube.com/shorts/4e0D8ocmk0E" target="_blank" rel="noopener" aria-label="유튜브 영상: 토스 이태양 대표님 만나고 결심했어요, 제대로 미쳐보겠다고"><img src="img/sns/yt-4e0D8ocmk0E.webp" alt="" loading="lazy"><span>토스 이태양 대표님 만나고 결심했어요, 제대로 미쳐보겠다고</span></a>
+          <a class="reel" href="https://www.youtube.com/shorts/Z1AcDJloSPU" target="_blank" rel="noopener" aria-label="유튜브 영상: 대표님 쓰러질듯한 케이스 언박싱 · 서버실 구축 3편"><img src="img/sns/yt-Z1AcDJloSPU.webp" alt="" loading="lazy"><span>대표님 쓰러질듯한 케이스 언박싱 · 서버실 구축 3편</span></a>
+          <a class="reel" href="https://www.youtube.com/shorts/JpBi_RKU-GI" target="_blank" rel="noopener" aria-label="유튜브 영상: 우리보다 더 자유로운 회사 다니시는 분..? 신입사원의 이틀 차 출근로그"><img src="img/sns/yt-JpBi_RKU-GI.webp" alt="" loading="lazy"><span>우리보다 더 자유로운 회사 다니시는 분..? 신입사원의 이틀 차 출근로그</span></a>
+          <a class="reel" href="https://www.youtube.com/shorts/Uysg0FbEVZw" target="_blank" rel="noopener" aria-label="유튜브 영상: 어쩌다 26살 대표 밑에서 일하게 됐습니다"><img src="img/sns/yt-Uysg0FbEVZw.webp" alt="" loading="lazy"><span>어쩌다 26살 대표 밑에서 일하게 됐습니다</span></a>
+          <a class="reel" href="https://www.youtube.com/shorts/6BdHgF4tsHU" target="_blank" rel="noopener" aria-label="유튜브 영상: 19살 예비창업자님과의 커피챗"><img src="img/sns/yt-6BdHgF4tsHU.webp" alt="" loading="lazy"><span>19살 예비창업자님과의 커피챗</span></a>
+        </div>
+      </article>
+      <article class="card s5 rv">
+        <div class="chh"><span class="ic" aria-hidden="true">IG</span><div><div class="k">Instagram Reels</div><b>@risewithmore</b></div><a href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener">팔로우 ↗</a></div>
+        <div class="reels four">
+          <a class="reel" href="https://www.instagram.com/reel/DhNm8BIqgfo/" target="_blank" rel="noopener" aria-label="인스타그램 릴스: 개인정보 유출, 최대한 막아드릴게요!"><img src="img/sns/ig-DhNm8BIqgfo.webp" alt="" loading="lazy"><span>개인정보 유출, 최대한 막아드릴게요!</span></a>
+          <a class="reel" href="https://www.instagram.com/reel/DhPzgnIKKSq/" target="_blank" rel="noopener" aria-label="인스타그램 릴스: 개인정보 진심남!!"><img src="img/sns/ig-DhPzgnIKKSq.webp" alt="" loading="lazy"><span>개인정보 진심남!!</span></a>
+          <a class="reel" href="https://www.instagram.com/reel/DhDWwnEq1HR/" target="_blank" rel="noopener" aria-label="인스타그램 릴스: 터미네이터 하나 장만했습니다"><img src="img/sns/ig-DhDWwnEq1HR.webp" alt="" loading="lazy"><span>터미네이터 하나 장만했습니다</span></a>
+          <a class="reel" href="https://www.instagram.com/reel/Dg7nhrwq5P4/" target="_blank" rel="noopener" aria-label="인스타그램 릴스: 이거 그린라이트인가요? (클로드가 혼자 편집한 영상)"><img src="img/sns/ig-Dg7nhrwq5P4.webp" alt="" loading="lazy"><span>이거 그린라이트인가요? (클로드가 혼자 편집한 영상)</span></a>
+        </div>
+      </article>
+      <article class="card s4 tilt rv dark"><div class="chh"><span class="ic" aria-hidden="true" style="background:#fff;color:#111">@</span><div><div class="k">Threads</div><b>@risewithmore</b></div></div><h3 style="margin-top:22px">2n살 대표님의 6천만원짜리 창업기.</h3><p>성공하면 다큐멘터리, 실패하면 인간극장. 첫 스레드 준비 중.</p><a class="link" style="color:#5fe0c8" href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener">팔로우 <i aria-hidden="true">↗</i></a></article>
+      <a class="card s4 tilt rv" href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener"><div class="k">YouTube</div><h3>라윗모</h3><p>대표의 창업 기록을 쇼츠로 담습니다.</p><span class="link" style="margin-top:auto;padding-top:18px">@risewithmore-v3z <i aria-hidden="true">↗</i></span></a>
+      <a class="card s4 tilt rv mint" href="https://petstarway.com/" target="_blank" rel="noopener"><div class="k">Product · PetStarWay</div><h3>반려동물 3D 추모 공간</h3><p>펫스타웨이에 바로 입장합니다.</p><span class="link" style="margin-top:auto;padding-top:18px">petstarway.com <i aria-hidden="true">↗</i></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv">FAQ</span><h2 class="rv">자주 묻는 질문.</h2></div>
+    <details class="rv" open><summary><b>Q/01</b>라이즈위드모어는 어떤 회사인가요?</summary><div class="fa"><div><p>반려동물 3D 추모 공간 펫스타웨이를 만들고 운영하는 서울 영등포의 기술 회사입니다. 대표는 김민찬이며, 두 번째 프로젝트 서울포르마를 준비하고 있습니다.</p><small>RiseWithMore · Seoul</small></div><img src="img/company/faq-ceo-yt.webp" alt="대표 유튜브 채널 라윗모 배너" loading="lazy"></div></details>
+    <details class="rv"><summary><b>Q/02</b>펫스타웨이는 무엇인가요?</summary><div class="fa"><div><p>반려동물을 위한 3D 추모 공간입니다. 앱 설치 없이 웹에서 나라별 테마 월드를 걸으며 아이의 자리에 사진과 편지를 남기고, 헌화와 꾸미기, 3D 장난감 만들기를 할 수 있습니다.</p><small>PetStarway · 3D Memorial</small></div><img src="img/company/faq-petstarway-icon.webp" alt="펫스타웨이 홀로그램 발바닥 아이콘" loading="lazy"></div></details>
+    <details class="rv"><summary><b>Q/03</b>서울포르마는 무엇인가요?</summary><div class="fa"><div><p>라이즈위드모어가 준비하고 있는 두 번째 프로젝트입니다. 공개되면 이 사이트와 공식 채널에서 알려 드립니다.</p><small>Seoul Forma · Coming soon</small></div><img src="img/company/faq-seoulforma.webp" alt="서울 야경 이미지 (AI 생성)" loading="lazy"></div></details>
+    <details class="rv"><summary><b>Q/04</b>협업이나 투자 문의도 받나요?</summary><div class="fa"><div><p>반려동물 장례식장, 동물병원, 보호소, 굿즈 제작, 콘텐츠 협업, 투자 모두 환영합니다. 아래 양식이나 이메일로 편하게 연락 주세요.</p><small>Partnership · Contact</small></div><img src="img/company/faq-partner.webp" alt="협업 미팅 이미지 (AI 생성)" loading="lazy"></div></details>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="bento">
+      <article class="card s6 contact rv"><span class="eyebrow" style="align-self:flex-start;background:var(--bg)">Contact</span><h2>Let’s rise<br><span class="acc">together.</span></h2>
+        <div class="info">
+          <div><span>Email</span><a href="mailto:kimmc@risewithmore.com">kimmc@risewithmore.com</a></div>
+          <div><span>Tel</span><a href="tel:01058401229">010-5840-1229</a></div>
+          <div><span>Office</span><p style="margin:0">서울 영등포구 선유동2로 74, 11층 L29호 (다모어타워)</p></div>
+        </div>
+      </article>
+      <article class="card s6 contact rv">
+        <form id="cf" novalidate>
+          <fieldset><legend>문의 종류</legend><div class="ch-opt">
+            <label><input type="radio" name="t" value="펫스타웨이" checked><span>펫스타웨이</span></label>
+            <label><input type="radio" name="t" value="제휴 · 협업"><span>제휴 · 협업</span></label>
+            <label><input type="radio" name="t" value="3D · 굿즈"><span>3D · 굿즈</span></label>
+            <label><input type="radio" name="t" value="투자"><span>투자</span></label>
+            <label><input type="radio" name="t" value="기타"><span>기타</span></label>
+          </div></fieldset>
+          <div class="field"><label class="fl" for="fn">이름 · 회사</label><input id="fn" name="n" autocomplete="name" required></div>
+          <div class="field"><label class="fl" for="fm">내용</label><textarea id="fm" name="m" rows="6" required></textarea></div>
+          <button class="btn p" type="submit">이메일로 보내기 <span aria-hidden="true">→</span></button>
+          <small>버튼을 누르면 작성한 내용이 담긴 메일 앱이 열립니다.</small>
+        </form>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="wordmark" aria-hidden="true">RiseWithMore<b>.</b></p>
+    <div class="ft">
+      <div>
+        <p><b>라이즈위드모어 주식회사</b> | 대표 김민찬 | 사업자등록번호 833-87-03859 | 통신판매업 신고 2026-서울영등포-2818 <a class="u" href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8338703859" target="_blank" rel="noopener">사업자정보 확인</a></p>
+        <p>서울특별시 영등포구 선유동2로 74, 11층 L29호(당산동5가, 다모어타워) | kimmc@risewithmore.com | 010-5840-1229</p>
+        <p>사무실 · 팀 · 서버실 사진은 라윗모 유튜브 영상의 실제 장면이고, 프로그램 사진은 실제 화면입니다. 서울포르마 카드와 FAQ의 서울 야경 · 협업 미팅 사진은 AI로 만든 연출 이미지입니다.</p>
+        <p>© 2026 RiseWithMore Inc. All rights reserved.</p>
+      </div>
+      <nav aria-label="바깥 링크">
+        <a href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener">Threads</a><a href="https://petstarway.com/" target="_blank" rel="noopener">PetStarWay</a><a href="index.html">기본 버전 보기 →</a><a href="#top">맨 위로 ↑</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // menu
+  const nav = $('#nav'), bg = $('#burger');
+  const setOpen = o => { nav.classList.toggle('open', o); bg.setAttribute('aria-expanded', o); bg.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); };
+  bg.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  $$('#panel a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); bg.focus(); } });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) setOpen(false); });
+
+  // active menu link
+  const links = $$('.menu a'), secs = $$('main > section');
+  let tick = 0;
+  const spy = () => { tick = 0; const mid = innerHeight * 0.4; let cur = ''; secs.forEach(s => { if (s.getBoundingClientRect().top <= mid) cur = '#' + s.id; }); links.forEach(a => a.classList.toggle('on', a.hash === cur)); };
+  addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(spy); }, { passive: true }); spy();
+
+  // reveal, staggered per grid
+  $$('.bento').forEach(g => [...g.children].forEach((c, i) => { if (!c.style.getPropertyValue('--d')) c.style.setProperty('--d', (i % 4) * 0.08 + 's'); }));
+  const counted = new WeakSet();
+  const count = el => {
+    if (counted.has(el) || still) return; counted.add(el);
+    const end = +el.dataset.count, t0 = performance.now(), dur = 1100;
+    const step = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); $$('[data-count]', e.target).forEach(count); io.unobserve(e.target); }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+
+  // tilt on hover (fine pointers only)
+  if (!still && matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.tilt').forEach(c => {
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(1100px) translateY(-6px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`; });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  });
+
+  // videos: load and play only while visible
+  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.src; } v.muted = true; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.25 });
+  $$('video.autov').forEach(v => { v.muted = true; if (still) { v.removeAttribute('loop'); } else vio.observe(v); });
+
+  // DOMINION OBJECT model: load model-viewer when near
+  const box = $('#mvBox');
+  const mio = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; mio.disconnect();
+    const s = document.createElement('script'); s.type = 'module'; s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+    s.onload = () => { const mv = document.createElement('model-viewer');
+      Object.entries({ src: 'models/dominion-camera.glb', alt: 'DOMINION OBJECT에서 사진 2장으로 만든 8mm 카메라 3D 모델', poster: 'img/company/dominion-object.webp', 'camera-controls': '', 'auto-rotate': '', 'rotation-per-second': '24deg', 'auto-rotate-delay': '0', 'disable-zoom': '', 'disable-pan': '', 'interaction-prompt': 'none', 'camera-orbit': '35deg 78deg 105%', 'shadow-intensity': '1', exposure: '1.05', 'environment-image': 'neutral', 'touch-action': 'pan-y' }).forEach(([k, v]) => mv.setAttribute(k, v));
+      mv.addEventListener('load', () => { const p = $('#mvPoster'); if (p) p.remove(); }, { once: true });
+      mv.style.cssText = 'position:absolute;inset:0'; box.appendChild(mv); };
+    document.head.appendChild(s);
+  }, { rootMargin: '300px' });
+  mio.observe(box);
+
+  // contact form -> mail app (same as index.html)
+  $('#cf').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, n = f.n.value.trim(), m = f.m.value.trim(), t = f.t.value;
+    if (!n) { f.n.focus(); return; } if (!m) { f.m.focus(); return; }
+    location.href = 'mailto:kimmc@risewithmore.com?subject=' + encodeURIComponent('[' + t + '] ' + n + ' 님 문의') + '&body=' + encodeURIComponent(m + '\n\n- ' + n);
+  });
+})();
+</script>
+</body>
+</html>
