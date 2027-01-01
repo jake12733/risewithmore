@@ -22,7 +22,7 @@
   let s; try { s = localStorage.getItem('rwm_lang'); } catch (e) {}
   const lang = pick(new URLSearchParams(location.search).get('lang')) || pick(s) || (navigator.languages || [navigator.language]).map(pick).find(Boolean) || 'ko';
   window.RWM_LANG = lang; document.documentElement.lang = lang;
-  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=7"><\/script>');
+  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=8"><\/script>');
 })();</script>
 <style>
 :root{--bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--fg:#f2ede3;--fg2:#bdb6a8;--mute:#7d776c;--line:rgba(212,175,106,.16);--line2:rgba(255,255,255,.08);
@@ -482,6 +482,37 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 #channels .ch a:hover small{color:#ffd84d}#channels .ch a:hover p{color:#d9d2c6}
 @media (max-width:1000px){#channels .reels{padding-block:12px 20px}}
 @media (max-width:620px){#channels .sns-h{font-size:20px;gap:10px}#channels .sns-h b{white-space:nowrap}#channels .sns-h a{white-space:nowrap;padding:6px 12px;font-size:13px}#channels .sns-ic{width:36px;height:36px}}
+#tech{--ink:#1d1b19;--red:#e8513d;--blue:#2860e0;background:#fcf4e9;color:var(--ink);border-top:2px solid var(--ink)}
+#tech .kick{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 var(--sans);letter-spacing:.14em;color:var(--red);text-transform:uppercase}#tech .kick::before{content:"";width:28px;height:2px;background:var(--red)}
+.tk-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:56px}
+#tech h2{margin:18px 0 0;font:400 clamp(46px,5.4vw,80px)/1.08 Jua,var(--sans);letter-spacing:-.02em;color:var(--ink)}#tech h2 .gold{background:none;color:var(--red);animation:none}
+#tech .lead{margin:0;color:#4d4842}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.bx{position:relative;padding:26px 24px;border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:6px 6px 0 var(--ink);overflow:hidden;transition:translate .3s var(--ease),box-shadow .3s}
+.bx:hover{translate:-3px -3px;box-shadow:9px 9px 0 var(--ink)}
+.bx h3{margin:14px 0 8px;font:400 25px/1.2 Jua,var(--sans)}.bx p{margin:0;font-size:14.5px;line-height:1.6;color:#4d4842}
+.bx .ic{width:54px;height:54px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;background:#fff;box-shadow:3px 3px 0 var(--ink);transition:rotate .4s}.bx:hover .ic{rotate:-12deg}
+.bx .ic svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bx.pk{background:#ffe3dc}.bx.bu{background:#dfe8ff}.bx.ye{background:#fff3c4}.bx.gr{background:#e2f1d9}
+.core{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fcf4e9;display:flex;flex-direction:column}
+.core small{font:400 38px/1 Jua,var(--sans);color:#ffd84d}.core h3{font-size:30px}.core p{color:#d9d2c6;max-width:440px}
+.tk-big{position:absolute;right:22px;top:20px;display:flex;flex-direction:column;align-items:center;padding:10px 18px;background:var(--red);border:3px solid #fcf4e9;border-radius:18px;rotate:5deg;color:#fff}.tk-big b{font:400 54px/1 Jua,var(--sans)}.tk-big span{font-size:12.5px;font-weight:700}
+.core img{flex:1 1 0;min-height:220px;margin-top:24px;width:100%;object-fit:cover;object-position:top;border:3px solid #fcf4e9;border-radius:14px;translate:0 8px}
+.tk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.tk-chips span{padding:3px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:12px;font-weight:800}
+.tk-steps{display:flex;gap:6px;margin-top:16px}.tk-steps i{flex:1;height:10px;border:2px solid var(--ink);border-radius:999px;background:#fff;animation:tkst 3.2s infinite}.tk-steps i:nth-child(2){animation-delay:.4s}.tk-steps i:nth-child(3){animation-delay:.8s}.tk-steps i:nth-child(4){animation-delay:1.2s}@keyframes tkst{0%,10%{background:#fff}20%,70%{background:var(--blue)}90%{background:#fff}}
+.tk-wave{display:flex;align-items:center;gap:5px;height:34px;margin-top:14px}.tk-wave i{width:7px;height:100%;border-radius:4px;background:var(--ink);animation:tkw 1s ease-in-out infinite alternate}.tk-wave i:nth-child(2n){animation-delay:-.3s}.tk-wave i:nth-child(3n){animation-delay:-.6s}@keyframes tkw{from{transform:scaleY(.25)}}
+.obj,.toy{grid-column:span 2;padding:12px 12px 22px}.obj h3,.toy h3,.obj p,.toy p{margin-inline:12px}
+.bx .media{position:relative;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#efe4d3}
+.bx model-viewer{display:block;width:100%;height:auto;aspect-ratio:16/10;background:radial-gradient(circle at 50% 45%,#fff,#efe4d3 72%);--poster-color:transparent;--progress-bar-color:var(--red)}
+.bx .mvh{position:absolute;left:10px;top:10px;padding:3px 10px;border:2px solid var(--ink);border-radius:999px;background:#ffd84d;font-size:12px;font-weight:800}
+.bx video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+#tech .tk-fk{margin-top:80px}#tech .flow{margin-top:34px}
+#tech .flow .line{top:26px;height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 18px)}#tech .flow .line i{background:var(--red)}
+#tech .flow li .dot{background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink);font:400 20px Jua,var(--sans)}
+#tech .flow li.on .dot{background:var(--red);color:#fff;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+#tech .flow b{font:400 20px Jua,var(--sans)}#tech .flow span{color:#5e594f}
+@media (max-width:1000px){.tk-head{grid-template-columns:1fr;gap:20px}.bento{grid-template-columns:1fr 1fr}.core,.obj,.toy{grid-column:span 2}.core{grid-row:auto}}
+@media (max-width:620px){.bento{grid-template-columns:1fr;gap:16px}.tk-big{position:static;align-self:flex-start;flex-direction:row;align-items:baseline;gap:8px;margin-top:16px;rotate:-3deg}.bento>.bx{grid-column:auto}.core img{min-height:200px}.tk-big b{font-size:40px}.core small{font-size:30px}}
 </style>
 </head>
 <body>
@@ -499,7 +530,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   <div class="wrap">
     <a href="#top" class="logo" aria-label="RiseWithMore 처음으로"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#141210" stroke="rgba(212,175,106,.4)"/><path d="M22 46V18h12a9 9 0 0 1 0 18h-5l12 10" fill="none" stroke="#d4af6a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>RiseWithMore <small>라이즈위드모어</small></a>
     <nav class="menu" aria-label="주 메뉴">
-      <a href="#about"><span>회사</span><span>회사</span></a><a href="#petstarway"><span>펫스타웨이</span><span>펫스타웨이</span></a><a href="#projects"><span>프로젝트</span><span>프로젝트</span></a><a href="#channels"><span>채널</span><span>채널</span></a><a href="#tech"><span>기술</span><span>기술</span></a><a href="#inside"><span>회사 안</span><span>회사 안</span></a>
+      <a href="#about"><span>회사</span><span>회사</span></a><a href="#petstarway"><span>펫스타웨이</span><span>펫스타웨이</span></a><a href="#projects"><span>프로젝트</span><span>프로젝트</span></a><a href="#channels"><span>채널</span><span>채널</span></a><a href="#tech"><span>기술</span><span>기술</span></a>
     </nav>
     <div class="nav-r">
     <label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></svg><span id="langCode">KO</span><select id="langSel" aria-label="Language / 언어"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option></select></label>
@@ -508,7 +539,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     </div>
   </div>
 </header>
-<nav class="sheet" id="sheet" aria-label="모바일 메뉴"><a href="#about">회사 <em>About</em></a><a href="#petstarway">펫스타웨이 <em>Project</em></a><a href="#projects">프로젝트 <em>Company</em></a><a href="#channels">채널 <em>Channels</em></a><a href="#tech">기술 <em>Tech</em></a><a href="#inside">회사 안 <em>Inside</em></a><a href="#roadmap">로드맵 <em>Roadmap</em></a><a href="#contact">문의하기 <em>Contact</em></a></nav>
+<nav class="sheet" id="sheet" aria-label="모바일 메뉴"><a href="#about">회사 <em>About</em></a><a href="#petstarway">펫스타웨이 <em>Project</em></a><a href="#projects">프로젝트 <em>Company</em></a><a href="#channels">채널 <em>Channels</em></a><a href="#tech">기술 <em>Tech</em></a><a href="#roadmap">로드맵 <em>Roadmap</em></a><a href="#contact">문의하기 <em>Contact</em></a></nav>
 
 <main id="top">
 <!-- HERO: 라윗모 -->
@@ -630,21 +661,21 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   </div>
 </section>
 
-<!-- TECH -->
+<!-- TECH: 우리의 기술 (스티커 보드) -->
 <section id="tech">
   <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow rv">How we build</div><h2 class="rv d1">작은 팀이 빠른 이유,<br><span class="gold">DOMINION.</span></h2></div>
-      <p class="lead rv d2">라이즈위드모어는 회사 일을 돌리는 AI 프로그램 DOMINION을 직접 만들어 씁니다. 펫스타웨이 개발과 운영도 이 위에서 돌아갑니다. 그 안에 들어간 네 가지 기술입니다.</p>
+    <div class="tk-head"><div><div class="kick rv">How we build</div><h2 class="rv d1">작은 팀이 빠른 이유,<br><span class="gold">DOMINION.</span></h2></div><p class="lead rv d2">라이즈위드모어는 회사 일을 돌리는 AI 프로그램 DOMINION을 직접 만들어 씁니다. 펫스타웨이 개발과 운영도 이 위에서 돌아갑니다. 그 안에 들어간 네 가지 기술입니다.</p></div>
+    <div class="bento">
+      <article class="bx core rv"><small>DOMINION</small><h3>AI 팀 작업 기록</h3><p>DOMINION이 AI 직원들이 한 일을 날짜별로 남깁니다. 12월에만 419건이 기록됐습니다.</p><div class="tk-big"><b>419</b><span>12월 작업 기록</span></div><img src="img/company/dominion-log.webp" alt="DOMINION 기록 화면" loading="lazy"></article>
+      <article class="bx pk rv d1"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3M10.6 13.4 6.4 16.6M13.4 13.4l4.2 3.2"/></svg></div><h3>여러 AI를 하나로</h3><p>Claude·Codex·Gemini·로컬 AI 중 일에 맞는 AI에게 맡기고, 한도나 오류가 나면 다음 AI로 넘겨 멈추지 않습니다. 개인정보가 든 일은 회사 PC 안에서만 다룹니다.</p><div class="tk-chips"><span>Claude</span><span>Codex</span><span>Gemini</span><span>Local AI</span></div></article>
+      <article class="bx bu rv d2"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h4a3 3 0 0 1 3 3v6"/><path d="m14 13 2 2 2-2"/></svg></div><h3>AI 직원 자동화</h3><p>AI 직원들이 정해 둔 순서와 시간표대로 이어서 일하고, 결과를 스스로 검증합니다. 한 일은 날짜별 기록으로 남습니다.</p><div class="tk-steps"><i></i><i></i><i></i><i></i></div></article>
+      <article class="bx ye rv d1"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>말로 맡기는 비서</h3><p>이름을 부르면 대답하고, 말로 시킨 일을 브라우저와 PC 화면에서 직접 합니다. 받아쓰기는 회사 PC에서 돌리고 대표의 말투에 맞춰 학습합니다.</p><div class="tk-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+      <article class="bx gr rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Guardian 안전 검사</h3><p>AI가 하는 모든 명령을 AI 밖에서 한 번 더 검사합니다. 결제·외부 발송·삭제는 대표 승인 없이는 실행되지 않고, AI를 속이려는 글이 보이면 그 일을 잠급니다.</p></article>
+      <article class="bx obj rv"><div class="media"><model-viewer id="objMv" data-src="models/dominion-camera.glb" alt="DOMINION OBJECT에서 사진 2장으로 만든 8mm 카메라 3D 모델" poster="img/company/dominion-object.webp" auto-rotate rotation-per-second="24deg" auto-rotate-delay="0" disable-zoom disable-pan interaction-prompt="none" camera-orbit="35deg 78deg 105%" shadow-intensity="1" exposure="1.05" environment-image="neutral"></model-viewer><span class="mvh">360° 3D</span></div><h3>DOMINION OBJECT</h3><p>직접 만든 3D 생성 프로그램입니다. 글이나 사진으로 3D 모델을 만들고 STL(3D 프린트) 등으로 내려받습니다. 위 모델은 사진 2장으로 39초 만에 만든 실제 결과물입니다. PC에서는 끌어서 돌려 볼 수 있습니다.</p></article>
+      <article class="bx toy rv d1"><div class="media"><video class="autov" data-src="img/company/toy-process.mp4?v=2" poster="img/company/toy-process-poster.webp?v=2" muted loop playsinline preload="none" aria-label="펫스타웨이 추억 공방에서 오리 사진 1장으로 3D 장난감을 만들어 아이 자리에 놓는 과정"></video></div><h3>추억의 장난감 만들기</h3><p>펫스타웨이 미리보기의 추억 공방에서 오리 사진 1장을 올리면, 도미니온 오브젝트가 3D 장난감을 만들어 아이 자리에 놓습니다. 실제 화면을 녹화했고, 3D 제작 장면은 실제 걸린 시간 그대로입니다.</p></article>
     </div>
-    <div class="tech-grid">
-      <article class="tech rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3M10.6 13.4 6.4 16.6M13.4 13.4l4.2 3.2"/></svg></div><div><h3>여러 AI를 하나로</h3><p>Claude·Codex·Gemini·로컬 AI 중 일에 맞는 AI에게 맡기고, 한도나 오류가 나면 다음 AI로 넘겨 멈추지 않습니다. 개인정보가 든 일은 회사 PC 안에서만 다룹니다.</p><img class="tshot" src="img/company/tech-ai.webp" alt="DOMINION AI 모델 화면: Claude Code, Codex, Gemini, 로컬 AI 연결 상태" loading="lazy"></div></article>
-      <article class="tech rv d1"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h4a3 3 0 0 1 3 3v6"/><path d="m14 13 2 2 2-2"/></svg></div><div><h3>AI 직원 자동화</h3><p>AI 직원들이 정해 둔 순서와 시간표대로 이어서 일하고, 결과를 스스로 검증합니다. 한 일은 날짜별 기록으로 남습니다.</p><img class="tshot" src="img/company/tech-team.webp" alt="DOMINION 팀 화면: AI 직원 Intel, Editor, Growth가 이어서 일하는 흐름도" loading="lazy"></div></article>
-      <article class="tech rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><div><h3>말로 맡기는 비서</h3><p>이름을 부르면 대답하고, 말로 시킨 일을 브라우저와 PC 화면에서 직접 합니다. 받아쓰기는 회사 PC에서 돌리고 대표의 말투에 맞춰 학습합니다.</p><img class="tshot" src="img/company/tech-voice.webp" alt="DOMINION 음성 호출 화면: 듣고 있습니다, 이 PC 안에서 알아듣습니다" loading="lazy"></div></article>
-      <article class="tech rv d1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><h3>Guardian 안전 검사</h3><p>AI가 하는 모든 명령을 AI 밖에서 한 번 더 검사합니다. 결제·외부 발송·삭제는 대표 승인 없이는 실행되지 않고, AI를 속이려는 글이 보이면 그 일을 잠급니다.</p><img class="tshot" src="img/company/tech-guardian.webp" alt="GUARDIAN 화면: AI 에이전트 감시, 긴급 정지, 기록 위변조 검사" loading="lazy"></div></article>
-    </div>
-    <div class="eyebrow rv" style="margin-top:72px">펫스타웨이 · 사진에서 3D 장난감까지</div>
-    <div class="flow" id="flow" style="margin-top:40px" aria-label="사진에서 3D 장난감까지">
+    <div class="kick rv tk-fk">펫스타웨이 · 사진에서 3D 장난감까지</div>
+    <div class="flow" id="flow" aria-label="사진에서 3D 장난감까지">
       <div class="line"><i></i></div>
       <ol>
         <li><div class="dot">i</div><b>사진 업로드</b><span>비공개 저장소에 보관</span></li>
@@ -655,25 +686,6 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
         <li><div class="dot">vi</div><b>보관 · 배치</b><span>보관함과 아이 곁 진열장에</span></li>
       </ol>
     </div>
-  </div>
-</section>
-
-<!-- INSIDE (pinned horizontal) -->
-<section class="pin" id="inside">
-  <div class="stick">
-    <div class="wrap intro">
-      <div><div class="eyebrow rv">Inside RiseWithMore</div><h2 class="rv d1">일하는 곳,<br><span class="gold">일하는 사람들.</span></h2></div>
-      <p class="lead rv d2" style="margin:0">당산 다모어타워의 오피스에서 펫스타웨이를 만들고, 서버실을 꾸리고 있습니다. 회사 일을 돕는 프로그램도 직접 만들어 씁니다.</p>
-    </div>
-    <div class="track" id="track">
-      <figure class="shot"><img src="img/company/office-real.webp" alt="라이즈위드모어 사무실" loading="lazy"><figcaption><small>Office</small><h3>깔끔한 오피스</h3><p>밝고 넓은 공간에서 일합니다.</p></figcaption></figure>
-      <figure class="shot"><img src="img/company/team-real.webp" alt="김민찬 대표와 승현 CTO" loading="lazy"><figcaption><small>Team</small><h3>9년 차 개발자, CTO 합류</h3><p>김민찬 대표(왼쪽)와 승현 CTO. 대기업과 스타트업에서 일한 9년 차 개발자입니다.</p></figcaption></figure>
-      <figure class="shot"><img src="img/company/server-real.webp" alt="서버 케이스 안을 살펴보는 대표" loading="lazy"><figcaption><small>Server room</small><h3>서버실 구축 중</h3><p>서버 케이스가 도착했고, 부품이 들어오는 대로 서버를 세웁니다.</p></figcaption></figure>
-      <figure class="shot"><div style="position:relative"><model-viewer id="objMv" data-src="models/dominion-camera.glb" alt="DOMINION OBJECT에서 사진 2장으로 만든 8mm 카메라 3D 모델" poster="img/company/dominion-object.webp" auto-rotate rotation-per-second="24deg" auto-rotate-delay="0" disable-zoom disable-pan interaction-prompt="none" camera-orbit="35deg 78deg 105%" shadow-intensity="1" exposure="1.05" environment-image="neutral"></model-viewer><span class="mvh">360° 3D</span></div><figcaption><small>3D AI</small><h3>DOMINION OBJECT</h3><p>직접 만든 3D 생성 프로그램입니다. 글이나 사진으로 3D 모델을 만들고 STL(3D 프린트) 등으로 내려받습니다. 위 모델은 사진 2장으로 39초 만에 만든 실제 결과물입니다. PC에서는 끌어서 돌려 볼 수 있습니다.</p></figcaption></figure>
-      <figure class="shot"><video class="autov" data-src="img/company/toy-process.mp4" poster="img/company/toy-process-poster.webp" muted loop playsinline preload="none" aria-label="도미니온 오브젝트로 강아지 장난감을 만들어 펫스타웨이 아이 자리에 놓는 과정"></video><figcaption><small>Toy making</small><h3>추억의 장난감 만들기</h3><p>도미니온 오브젝트에 글로 명령해 강아지 장난감을 3D로 만들고(60초), 펫스타웨이 미리보기의 추억 공방에서 사진으로 만들어 아이 자리에 놓기까지. 실제 화면을 빠르게 재생했습니다.</p></figcaption></figure>
-      <figure class="shot"><img src="img/company/dominion-log.webp" alt="DOMINION 기록 화면" loading="lazy"><figcaption><small>Build log</small><h3>AI 팀 작업 기록</h3><p>DOMINION이 AI 직원들이 한 일을 날짜별로 남깁니다. 12월에만 419건이 기록됐습니다.</p></figcaption></figure>
-    </div>
-    <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
   </div>
 </section>
 
@@ -862,10 +874,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', () => { last = -1; upd(); }); rb.complete ? upd() : rb.addEventListener('load', upd); }
 
   // 가로로 흐르는 월드 (데스크톱)
-  const pin = $('#inside'), track = $('#track'), pbar = $('#pbar'), flow = $('#flow'), flis = $$('li', flow);
-  const wide = () => innerWidth > 1000;
-  const setPin = () => { pin.style.setProperty('--h', wide() ? `${track.scrollWidth - innerWidth + innerHeight * 1.15}px` : 'auto'); };
-  setPin(); addEventListener('resize', setPin); addEventListener('load', setPin);
+  const flow = $('#flow'), flis = $$('li', flow);
 
   // 메뉴, 진행 막대, 스크롤 효과
   const nav = $('#nav'), prog = $('#prog'); let lastY = 0;
@@ -873,8 +882,6 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     const y = scrollY, max = document.body.scrollHeight - innerHeight;
     prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     nav.classList.toggle('on', y > 20); nav.classList.toggle('hide', y > 500 && y > lastY && !$('#sheet').classList.contains('open')); lastY = y;
-    if (wide()) { const pb = pin.getBoundingClientRect(), dist = pin.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -pb.top / dist));
-      track.style.transform = `translate3d(${Math.round(-p * (track.scrollWidth - innerWidth))}px,0,0)`; pbar.style.transform = `scaleX(${p})`; }
     const fb = flow.getBoundingClientRect(), fp = Math.min(1, Math.max(0, (innerHeight * .8 - fb.top) / (innerHeight * .5)));
     flow.querySelector('.line').style.setProperty('--p', fp); flis.forEach((li, i) => li.classList.toggle('on', fp >= i / (flis.length - 1) - .001));
   };
