@@ -22,7 +22,7 @@
   let s; try { s = localStorage.getItem('rwm_lang'); } catch (e) {}
   const lang = pick(new URLSearchParams(location.search).get('lang')) || pick(s) || (navigator.languages || [navigator.language]).map(pick).find(Boolean) || 'ko';
   window.RWM_LANG = lang; document.documentElement.lang = lang;
-  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=2"><\/script>');
+  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=3"><\/script>');
 })();</script>
 <style>
 :root{--bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--fg:#f2ede3;--fg2:#bdb6a8;--mute:#7d776c;--line:rgba(212,175,106,.16);--line2:rgba(255,255,255,.08);
@@ -141,22 +141,36 @@ html[lang=zh-TW]{--sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Prete
 @media (prefers-reduced-motion:reduce){.hero .sc{transition:none}}
 
 /* marquee */
-.mq{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;white-space:nowrap;background:var(--bg)}
+.mq{border-block:2px solid #1d1b19;padding:22px 0;overflow:hidden;white-space:nowrap;background:#fcf4e9}
 .mq .tr{display:inline-flex;gap:56px;animation:mq 38s linear infinite;padding-right:56px}
-.mq span{font-size:clamp(28px,4vw,56px);font-weight:700;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(212,175,106,.55)}
-.mq span.f{color:var(--gold);-webkit-text-stroke:0;font-family:var(--serif);font-style:italic;font-weight:500}
+.mq span{font-size:clamp(28px,4vw,56px);font-weight:700;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px #1d1b19}
+.mq span.f{color:#e8513d;-webkit-text-stroke:0;font-family:var(--serif);font-style:italic;font-weight:500}
 @keyframes mq{to{transform:translateX(-100%)}}
 
 /* about: scroll-filled statement */
-.state{font-size:clamp(28px,4.2vw,58px);font-weight:700;line-height:1.35;letter-spacing:-.04em;margin:36px 0 0;max-width:1100px}
-.state .w{color:#2a2926;transition:color .5s}
-.state .w.on{color:var(--fg)}
-.state .w.g.on{color:var(--gold)}
-.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:90px;border-top:1px solid var(--line)}
-.vals>div{padding:36px 32px 10px 0;border-right:1px solid var(--line2)}
-.vals>div+div{padding-left:32px}.vals>div:last-child{border-right:0}
-.vals em{font:italic 500 46px/1 var(--serif);color:var(--gold)}
-.vals h3{font-size:21px;margin:18px 0 8px}.vals p{margin:0;color:var(--mute)}
+/* about: 채팅 소개 */
+#about{--ink:#1d1b19;--red:#e8513d;--blue:#2860e0;background:#fcf4e9;color:var(--ink);overflow:hidden}
+#about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+#about .kick{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 var(--sans);letter-spacing:.14em;color:var(--red);text-transform:uppercase}#about .kick::before{content:"";width:28px;height:2px;background:var(--red)}
+#about h2{margin:18px 0 0;font:400 clamp(48px,5.4vw,84px)/1.08 Jua,var(--sans);letter-spacing:-.02em;color:var(--ink)}
+#about .wave{display:block;width:min(300px,70%);height:18px;margin:14px 0 0;stroke:var(--blue);stroke-width:6;fill:none;stroke-linecap:round}
+#about .sub{margin:22px 0 28px;font-size:18px;color:#4d4842}
+#about .btn-ink{background:var(--ink);color:#fcf4e9}#about .btn-ink::before{background:var(--red)}
+.chat{position:relative;border:3px solid var(--ink);border-radius:22px;background:var(--blue);padding:10px;box-shadow:8px 8px 0 var(--ink)}
+.chat-bar{display:flex;align-items:center;gap:10px;padding:6px 8px 12px;color:#fff;font:700 15px var(--sans)}.chat-bar .av{background:#fff;color:var(--ink)}.chat-bar i{margin-left:auto;display:flex;gap:6px}.chat-bar i b{width:11px;height:11px;border-radius:50%;background:#fff;opacity:.7}
+.chat-in{background:#fcf4e9;border:2.5px solid var(--ink);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:14px;min-height:430px}
+.chat .m{display:flex;gap:10px;align-items:flex-end;max-width:88%;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.chat .m p{margin:0;padding:13px 17px;border:2px solid var(--ink);border-radius:18px 18px 18px 4px;background:#fff;font-size:16px;line-height:1.6}.chat .m p b{color:var(--red)}
+.chat .me{align-self:flex-end;flex-direction:row-reverse}.chat .me p{background:var(--ink);color:#fcf4e9;border-radius:18px 18px 4px 18px}
+.av{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fcf4e9;font:400 17px Jua,var(--sans)}.me .av{background:var(--red)}
+.chat .typing p{display:flex;gap:5px;padding:16px 18px}.chat .typing p i{width:8px;height:8px;border-radius:50%;background:#9a938a;animation:tp 1s infinite}.chat .typing p i:nth-child(2){animation-delay:.15s}.chat .typing p i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.chat .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0 44px;transition:opacity .45s var(--ease)}.chat .chips a{padding:9px 15px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 14px var(--sans);transition:background .25s,color .25s}.chat .chips a:hover{background:var(--ink);color:#fcf4e9}
+.js .chat:not(.go) .m,.js .chat:not(.go) .chips{opacity:0;transform:translateY(12px)}
+.js .chat .typing{display:none}.js .chat.typing-on .typing{display:flex}
+.chat-base{height:22px;margin:0 -28px;border:3px solid var(--ink);border-top:0;border-radius:0 0 26px 26px;background:repeating-linear-gradient(90deg,#fcf4e9 0 26px,#e9e1d4 26px 30px)}
+#about .mug{position:absolute;left:-74px;bottom:20px;width:60px}
+@media (max-width:900px){#about .wrap{grid-template-columns:1fr;gap:40px}#about .mug{display:none}.chat-in{min-height:0;padding:16px 12px}.chat .m{max-width:96%}.chat .m p{font-size:15px}.chat .chips{margin-left:0}.chat-base{margin:0 -14px}}
 
 /* projects: tilt cards */
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
@@ -362,14 +376,13 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;transform:none}.js .mask{clip-path:none}.hero h1 .cc{transform:none}.loader{display:none}
-  .state .w{color:var(--fg)}
+  .chat .m,.chat .chips{opacity:1!important;transform:none!important}.chat .typing{display:none!important}
 }
 
 @media (max-width:1000px){
   .menu,.nav .btn{display:none}.burger{display:block}
   .ring{width:120px;height:120px;top:96px}
   .cards{grid-template-columns:1fr}.card{min-height:280px}
-  .vals{grid-template-columns:1fr}.vals>div,.vals>div+div{padding:30px 0;border-right:0;border-bottom:1px solid var(--line2)}
   .pin{height:auto!important}.pin .stick{position:static;height:auto;padding:100px 0}
   .track{overflow-x:auto;scroll-snap-type:x mandatory;padding-right:24px;scroll-padding-left:max(20px,calc((100% - var(--max))/2));scrollbar-width:none;transform:none!important}.track::-webkit-scrollbar{display:none}
   .tech-grid{grid-template-columns:1fr}.tech,.tech:nth-child(even){padding:34px 0;border-left:0}
@@ -457,15 +470,29 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 
 <div class="mq" aria-hidden="true"><div class="tr"><span>Real-time 3D Web</span><span class="f">PetStarWay</span><span>AI 3D Generation</span><span class="f">Seoul Forma</span><span>Custom 3D Goods</span><span class="f">Build in Public</span></div><div class="tr"><span>Real-time 3D Web</span><span class="f">PetStarWay</span><span>AI 3D Generation</span><span class="f">Seoul Forma</span><span>Custom 3D Goods</span><span class="f">Build in Public</span></div></div>
 
-<!-- ABOUT -->
+<!-- ABOUT: 채팅 소개 -->
 <section id="about">
   <div class="wrap">
-    <div class="eyebrow rv">About us</div>
-    <p class="state" id="state">라이즈위드모어는 [반려동물 3D 추모 공간] 펫스타웨이를 만듭니다. 직접 만든 AI 시스템 DOMINION으로 [작은 팀이 전부 직접 개발합니다.]</p>
-    <div class="vals">
-      <div class="rv"><em>i. 무엇을</em><h3>펫스타웨이</h3><p>반려동물을 떠나보낸 보호자를 위한 3D 추모 공간입니다. 3D 테마 월드 8개, 9개 언어로 휴대폰과 PC에서 바로 들어갑니다.</p></div>
-      <div class="rv d1"><em>ii. 어떻게</em><h3>자체 AI 시스템 DOMINION</h3><p>회사 일을 돌리는 AI 프로그램을 직접 만들어 씁니다. 그래서 작은 팀이 3D 월드, 서버, 결제를 모두 직접 개발합니다.</p></div>
-      <div class="rv d2"><em>iii. 다음</em><h3>서울포르마 · 3D 굿즈</h3><p>두 번째 프로젝트 서울포르마와 3D 굿즈를 준비하고 있습니다. 만드는 과정은 유튜브와 인스타그램에 공개합니다.</p></div>
+    <div class="rv">
+      <div class="kick">About us</div>
+      <h2>라윗모는<br>어떤 회사예요?</h2>
+      <svg class="wave" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10c20-8 34-8 54 0s34 8 54 0 34-8 54 0 34 8 54 0 34-8 54 0"/></svg>
+      <p class="sub">세 줄로 답해 드릴게요.</p>
+      <a href="#contact" class="btn btn-ink" data-mag>라윗모에 직접 물어보기 <i>→</i></a>
+    </div>
+    <div class="chat-wrap rv d1" style="position:relative">
+      <div class="chat" id="chat" role="log" aria-label="라윗모 소개 대화">
+        <div class="chat-bar"><span class="av" aria-hidden="true">R</span>라윗모<i aria-hidden="true"><b></b><b></b><b></b></i></div>
+        <div class="chat-in">
+          <div class="m me"><span class="av" aria-hidden="true">?</span><p>라윗모는 뭐 하는 회사예요?</p></div>
+          <div class="m"><span class="av" aria-hidden="true">R</span><p>반려동물 3D 추모 공간 <b>펫스타웨이</b>를 만들어요. 3D 테마 월드 8개, 9개 언어로 휴대폰과 PC에서 바로 들어가요.</p></div>
+          <div class="m"><span class="av" aria-hidden="true">R</span><p>회사 일을 돌리는 AI 시스템 <b>DOMINION</b>을 직접 만들어 써요. 그래서 작은 팀이 3D 월드, 서버, 결제를 전부 직접 개발해요.</p></div>
+          <div class="m"><span class="av" aria-hidden="true">R</span><p>다음은 두 번째 프로젝트 <b>서울포르마</b>와 3D 굿즈예요. 만드는 과정은 유튜브와 인스타그램에 공개해요.</p></div>
+          <div class="m typing" aria-hidden="true"><span class="av">R</span><p><i></i><i></i><i></i></p></div>
+          <div class="chips"><a href="#petstarway">펫스타웨이 보기</a><a href="#tech">DOMINION 더 보기</a><a href="#channels">유튜브 · 인스타그램</a></div>
+        </div>
+      </div>
+      <div class="chat-base" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -758,12 +785,11 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     still ? (el.textContent = end) : requestAnimationFrame(step); }), { threshold: .5 });
   $$('[data-count]').forEach((el) => cio.observe(el));
 
-  // 스크롤에 따라 금색으로 채워지는 문장 ([ ] 안은 금색)
-  const st = $('#state'); let gold = false;
-  // 일본어·중국어는 띄어쓰기가 없어 글자 단위로 나눈다
-  const cjk = /^(ja|zh)/.test(root.lang), stx = st.textContent.replace(/\](\s*[.,。，、!?;:！？])/g, '$1]');
-  st.innerHTML = stx.split(cjk ? /(\[|\])/ : /(\[|\])|\s+/).filter((s) => s !== undefined && s !== '').flatMap((w) => cjk && w !== '[' && w !== ']' ? [...w.trim()] : [w]).map((w) => { if (w === '[') { gold = true; return ''; } if (w === ']') { gold = false; return ''; } return w === ' ' ? ' ' : `<span class="w${gold ? ' g' : ''}">${w}</span>`; }).filter(Boolean).join(cjk ? '' : ' ');
-  const words = $$('.w', st);
+  // 소개 채팅: 화면에 들어오면 질문, 입력 중, 답이 차례로 나타남
+  { const ch = $('#chat'), ms = $$('.chat-in > .m:not(.typing), .chat-in > .chips', ch);
+    if (still) ch.classList.add('go'); else new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); ch.classList.add('go');
+      ms.forEach((m, i) => { m.style.transitionDelay = (i === 0 ? 0 : .5 + i * .9) + 's'; });
+      setTimeout(() => ch.classList.add('typing-on'), 450); setTimeout(() => ch.classList.remove('typing-on'), 450 + ms.length * 900); }, { threshold: .35 }).observe(ch); }
 
   // 가로로 흐르는 월드 (데스크톱)
   const pin = $('#inside'), track = $('#track'), pbar = $('#pbar'), flow = $('#flow'), flis = $$('li', flow);
@@ -777,8 +803,6 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     const y = scrollY, max = document.body.scrollHeight - innerHeight;
     prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     nav.classList.toggle('on', y > 20); nav.classList.toggle('hide', y > 500 && y > lastY && !$('#sheet').classList.contains('open')); lastY = y;
-    const sb = st.getBoundingClientRect(), sp = Math.min(1, Math.max(0, (innerHeight * .85 - sb.top) / (sb.height + innerHeight * .35)));
-    const k = still ? words.length : Math.round(sp * words.length); words.forEach((w, i) => w.classList.toggle('on', i < k));
     if (wide()) { const pb = pin.getBoundingClientRect(), dist = pin.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -pb.top / dist));
       track.style.transform = `translate3d(${Math.round(-p * (track.scrollWidth - innerWidth))}px,0,0)`; pbar.style.transform = `scaleX(${p})`; }
     const fb = flow.getBoundingClientRect(), fp = Math.min(1, Math.max(0, (innerHeight * .8 - fb.top) / (innerHeight * .5)));
