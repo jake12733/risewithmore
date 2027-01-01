@@ -22,7 +22,7 @@
   let s; try { s = localStorage.getItem('rwm_lang'); } catch (e) {}
   const lang = pick(new URLSearchParams(location.search).get('lang')) || pick(s) || (navigator.languages || [navigator.language]).map(pick).find(Boolean) || 'ko';
   window.RWM_LANG = lang; document.documentElement.lang = lang;
-  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=9"><\/script>');
+  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=10"><\/script>');
 })();</script>
 <style>
 :root{--bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--fg:#f2ede3;--fg2:#bdb6a8;--mute:#7d776c;--line:rgba(212,175,106,.16);--line2:rgba(255,255,255,.08);
@@ -522,6 +522,31 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 #tech .flow b{font:400 20px Jua,var(--sans)}#tech .flow span{color:#5e594f}
 @media (max-width:1000px){.tk-head{grid-template-columns:1fr;gap:20px}.bento{grid-template-columns:1fr 1fr}.bx.core,.obj,.toy{grid-column:span 2}.bx.core{grid-row:auto}}
 @media (max-width:620px){.bento{grid-template-columns:1fr;gap:16px}.tk-big{position:static;align-self:flex-start;flex-direction:row;align-items:baseline;gap:8px;margin-top:16px;rotate:-3deg}.bento>.bx{grid-column:auto}.bx.core img{min-height:200px}.tk-big b{font-size:40px}.bx.core small{font-size:30px}}
+#contact{--ink:#1d1b19;--red:#e8513d;--blue:#2860e0;background:#fcf4e9;color:var(--ink);border-top:2px solid var(--ink)}
+#contact .eyebrow{gap:10px;font:700 13px/1 var(--sans);letter-spacing:.14em;color:var(--red)}#contact .eyebrow::before{width:28px;height:2px;background:var(--red)}
+#contact .big-cta{font:400 clamp(56px,9vw,150px)/1 Jua,var(--sans);letter-spacing:-.02em;color:var(--ink);margin:24px 0 56px}
+#contact .big-cta .serif{display:inline-block;padding:0 .18em;font-family:Jua,var(--sans);font-style:normal;background:var(--red);color:#fff;-webkit-text-fill-color:#fff;border:.045em solid var(--ink);border-radius:.22em;box-shadow:.05em .05em 0 var(--ink);rotate:-4deg;animation:none}
+#contact .info{display:grid;gap:16px;border:0;align-content:start}
+#contact .info>div{grid-template-columns:86px 1fr;align-items:center;padding:18px 22px;border:3px solid var(--ink);border-radius:18px;background:#ffe3dc;box-shadow:5px 5px 0 var(--ink);transition:translate .25s,box-shadow .25s}
+#contact .info>div:nth-child(2){background:#dfe8ff}#contact .info>div:nth-child(3){background:#fff3c4}
+#contact .info>div:hover{translate:-2px -2px;box-shadow:7px 7px 0 var(--ink)}
+#contact .info span{color:var(--red);font-weight:800;padding:0}#contact .info a,#contact .info p{font:400 clamp(17px,1.5vw,21px)/1.35 Jua,var(--sans);color:var(--ink)}#contact .info a:hover{color:var(--red)}
+#contact form{position:relative;border:3px solid var(--ink);border-radius:24px;background:#fff;box-shadow:8px 8px 0 var(--ink)}
+.ct-bot{position:absolute;right:26px;top:-70px;width:96px;animation:ldbob .9s ease-in-out infinite alternate}
+#contact .fl{color:var(--ink);font-weight:800;letter-spacing:.02em}
+#contact .chips label{border:2.5px solid var(--ink);color:var(--ink);font-weight:700;background:#fff}#contact .chips input:checked+label{background:var(--red);border-color:var(--ink);color:#fff;box-shadow:2px 2px 0 var(--ink)}#contact .chips input:focus-visible+label{outline-color:var(--blue)}
+#contact .field input,#contact .field textarea{border:2.5px solid var(--ink);background:#fcf4e9;color:var(--ink)}#contact .field input::placeholder,#contact .field textarea::placeholder{color:#9a938a}
+#contact .field input:focus,#contact .field textarea:focus{background:#fff;box-shadow:3px 3px 0 var(--ink);border-color:var(--ink)}
+#contact form .btn{background:var(--ink);color:#fcf4e9;animation:none}#contact form .btn::before{background:var(--red)}
+#contact form small{color:#6b655c}
+#foot{--ink:#1d1b19;--red:#e8513d;background:#fcf4e9;color:#5e594f;border-top:2px solid var(--ink)}
+#foot .ft-big{font:400 clamp(56px,14vw,230px)/.95 Jua,var(--sans);letter-spacing:-.03em;background:none;color:var(--ink);-webkit-text-fill-color:currentColor;text-align:center}
+#foot .ft-big em{font-style:normal;color:var(--red)}
+#foot .ft{border-top:2px dashed var(--ink)}
+#foot .biz b{color:var(--ink);font-weight:800}#foot .biz a{color:var(--red)}#foot .biz .sep{color:#c9c0b2}
+#foot .ft nav a{padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;box-shadow:2px 2px 0 var(--ink)}#foot .ft nav{gap:10px}#foot .ft nav a:hover{background:var(--ink);color:#fcf4e9}
+#foot .top-btn{border:2.5px solid var(--ink);background:#ffd84d;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}#foot .top-btn:hover{background:var(--red);color:#fff}
+@media (max-width:620px){.ct-bot{width:70px;top:-52px;right:18px}#contact .info>div{grid-template-columns:64px 1fr;padding:14px 16px}}
 </style>
 </head>
 <body>
@@ -729,7 +754,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 </section>
 
 <!-- CONTACT -->
-<section class="contact" id="contact" style="padding-top:0">
+<section class="contact" id="contact">
   <div class="wrap">
     <div class="eyebrow rv">Contact</div>
     <h2 class="big-cta rv d1">Let’s <span class="serif gold">rise</span><br>together.</h2>
@@ -739,7 +764,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
         <div><span>Tel</span><a href="tel:01058401229">010-5840-1229</a></div>
         <div><span>Office</span><p style="margin:0">서울 영등포구 선유동2로 74, 11층 L29호 (다모어타워)</p></div>
       </div>
-      <form id="cform" class="rv d1" novalidate>
+      <form id="cform" class="rv d1" novalidate><img class="ct-bot" src="img/shorts/rwm-robot.webp" alt="" aria-hidden="true" loading="lazy" width="96" height="96">
         <span class="fl">문의 종류</span>
         <div class="chips">
           <input type="radio" name="t" id="t1" value="펫스타웨이" checked><label for="t1">펫스타웨이</label>
@@ -759,12 +784,12 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 
 <footer id="foot">
   <div class="wrap">
-    <div class="ft-big" id="ftBig" aria-hidden="true">RiseWithMore</div>
+    <div class="ft-big" id="ftBig" aria-hidden="true">Rise<em>With</em>More</div>
     <div class="ft">
       <div class="biz">
         <b>라이즈위드모어 주식회사</b><span class="sep">|</span>대표 김민찬<span class="sep">|</span>사업자등록번호 833-87-03859<span class="sep">|</span>통신판매업 신고 2026-서울영등포-2818 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8338703859" target="_blank" rel="noopener">사업자정보 확인</a><br>
         서울특별시 영등포구 선유동2로 74, 11층 L29호(당산동5가, 다모어타워)<span class="sep">|</span>kimmc@risewithmore.com<span class="sep">|</span>010-5840-1229<br>
-        © 2026 RiseWithMore Inc. All rights reserved.<br><span class="ai-note">사무실 · 팀 · 서버실 사진은 라윗모 유튜브 영상의 실제 장면이고, 프로그램 사진은 실제 화면입니다. 첫 화면 배경과 FAQ의 서울 야경 · 협업 미팅 사진은 AI로 만든 연출 이미지입니다.</span>
+        © 2026 RiseWithMore Inc. All rights reserved.<br><span class="ai-note">첫 화면의 손그림은 실제 사진을 AI로 다시 그린 그림이고, FAQ의 서울 야경 · 협업 미팅 사진은 AI로 만든 연출 이미지입니다. 프로그램 화면과 영상은 실제 화면입니다.</span>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:22px">
         <button class="top-btn" id="topBtn" aria-label="맨 위로" data-mag>↑</button>
