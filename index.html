@@ -494,10 +494,10 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 .bx .ic{width:54px;height:54px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;background:#fff;box-shadow:3px 3px 0 var(--ink);transition:rotate .4s}.bx:hover .ic{rotate:-12deg}
 .bx .ic svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bx.pk{background:#ffe3dc}.bx.bu{background:#dfe8ff}.bx.ye{background:#fff3c4}.bx.gr{background:#e2f1d9}
-.core{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fcf4e9;display:flex;flex-direction:column}
-.core small{font:400 38px/1 Jua,var(--sans);color:#ffd84d}.core h3{font-size:30px}.core p{color:#d9d2c6;max-width:440px}
+.bx.core{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fcf4e9;display:flex;flex-direction:column}
+.bx.core small{font:400 38px/1 Jua,var(--sans);color:#ffd84d}.bx.core h3{font-size:30px}.bx.core p{color:#d9d2c6;max-width:440px}
 .tk-big{position:absolute;right:22px;top:20px;display:flex;flex-direction:column;align-items:center;padding:10px 18px;background:var(--red);border:3px solid #fcf4e9;border-radius:18px;rotate:5deg;color:#fff}.tk-big b{font:400 54px/1 Jua,var(--sans)}.tk-big span{font-size:12.5px;font-weight:700}
-.core img{flex:1 1 0;min-height:220px;margin-top:24px;width:100%;object-fit:cover;object-position:top;border:3px solid #fcf4e9;border-radius:14px;translate:0 8px}
+.bx.core img{flex:1 1 0;min-height:220px;margin-top:24px;width:100%;object-fit:cover;object-position:top;border:3px solid #fcf4e9;border-radius:14px;translate:0 8px}
 .obj,.toy{grid-column:span 2;padding:12px 12px 22px}.obj h3,.toy h3,.obj p,.toy p{margin-inline:12px}
 .bx .media{position:relative;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#efe4d3}
 .bx model-viewer{display:block;width:100%;height:auto;aspect-ratio:16/10;background:radial-gradient(circle at 50% 45%,#fff,#efe4d3 72%);--poster-color:transparent;--progress-bar-color:var(--red)}
@@ -510,13 +510,18 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 .tk-say{display:inline-block;position:relative;margin-top:14px;padding:6px 16px;border:2.5px solid var(--ink);border-radius:18px 18px 18px 4px;background:#fff;font:400 22px Jua,var(--sans);box-shadow:3px 3px 0 var(--ink)}
 .tk-tags{display:flex;flex-wrap:wrap;gap:5px}.tk-tags span{padding:3px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:12px;font-weight:800}
 .tk-src{grid-column:1/-1;margin:-4px 0 4px;font-size:12.5px;color:#7d776c;text-align:right}
+.tklang{grid-column:1/-1;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;background:#ece3ff;padding:30px 34px}
+.tklang h3{font-size:clamp(28px,2.6vw,38px)}.tklang h3 .gold{background:none;color:var(--red);animation:none}.tklang p{max-width:560px;margin-bottom:16px}
+.tklang .orb{max-width:340px;margin:0 auto 34px}.tklang .orb::before{background:radial-gradient(circle,rgba(232,81,61,.12),transparent 68%)}
+.tklang .orb .core{bottom:-30px}.tklang .orb .flip{color:var(--ink)}.tklang .orb .flip span{font:400 24px Jua,var(--sans)}.tklang .orb small{color:var(--red);font-weight:800;letter-spacing:.24em}
+@media (max-width:1000px){.tklang{grid-template-columns:1fr}.tklang .orb{max-width:280px}}
 #tech .tk-fk{margin-top:80px}#tech .flow{margin-top:34px}
 #tech .flow .line{top:26px;height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 18px)}#tech .flow .line i{background:var(--red)}
 #tech .flow li .dot{background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink);font:400 20px Jua,var(--sans)}
 #tech .flow li.on .dot{background:var(--red);color:#fff;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
 #tech .flow b{font:400 20px Jua,var(--sans)}#tech .flow span{color:#5e594f}
-@media (max-width:1000px){.tk-head{grid-template-columns:1fr;gap:20px}.bento{grid-template-columns:1fr 1fr}.core,.obj,.toy{grid-column:span 2}.core{grid-row:auto}}
-@media (max-width:620px){.bento{grid-template-columns:1fr;gap:16px}.tk-big{position:static;align-self:flex-start;flex-direction:row;align-items:baseline;gap:8px;margin-top:16px;rotate:-3deg}.bento>.bx{grid-column:auto}.core img{min-height:200px}.tk-big b{font-size:40px}.core small{font-size:30px}}
+@media (max-width:1000px){.tk-head{grid-template-columns:1fr;gap:20px}.bento{grid-template-columns:1fr 1fr}.bx.core,.obj,.toy{grid-column:span 2}.bx.core{grid-row:auto}}
+@media (max-width:620px){.bento{grid-template-columns:1fr;gap:16px}.tk-big{position:static;align-self:flex-start;flex-direction:row;align-items:baseline;gap:8px;margin-top:16px;rotate:-3deg}.bento>.bx{grid-column:auto}.bx.core img{min-height:200px}.tk-big b{font-size:40px}.bx.core small{font-size:30px}}
 </style>
 </head>
 <body>
@@ -676,6 +681,8 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
       <article class="bx ye rv d1"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>말로 맡기는 비서</h3><p>이름을 부르면 대답하고, 말로 시킨 일을 브라우저와 PC 화면에서 직접 합니다. 받아쓰기는 회사 PC에서 돌리고 대표의 말투에 맞춰 학습합니다.</p><div class="tk-say">“도미니언,”</div><div class="tk-nums"><span><b>1.88%</b>명령 글자 오류 (전 4.75%)</span><span><b>0.19s</b>한 마디 알아듣는 시간</span></div></article>
       <article class="bx gr rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Guardian 안전 검사</h3><p>AI가 하는 모든 명령을 AI 밖에서 한 번 더 검사합니다. 결제·외부 발송·삭제는 대표 승인 없이는 실행되지 않고, AI를 속이려는 글이 보이면 그 일을 잠급니다.</p><div class="tk-nums four"><span><b>2,798</b>검사 기록</span><span><b>271</b>대표에게 물음</span><span><b>22</b>막음</span><span><b>29</b>잠금</span></div><div class="tk-lab">대표 승인이 필요한 일</div><div class="tk-tags"><span>돈·결제</span><span>밖으로 보내기</span><span>지우기</span><span>로그인·계정</span><span>운영 서버·AWS</span></div></article>
       <p class="tk-src">숫자는 DOMINION 실제 기록에서 셌습니다 (2026년 12월 19일 ~ 2027년 1월 2일).</p>
+      <article class="bx tklang rv"><div class="lang-txt"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></div><h3>화면과 안내는<br><span class="gold">9개 언어로.</span></h3><p>펫스타웨이는 한국어, 영어, 일본어, 중국어(간체 · 번체), 스페인어, 프랑스어, 독일어, 베트남어로 볼 수 있습니다.</p><div class="tk-tags"><span lang="ko">한국어</span><span lang="en">English</span><span lang="ja">日本語</span><span lang="zh-CN">简体中文</span><span lang="zh-TW">繁體中文</span><span lang="es">Español</span><span lang="fr">Français</span><span lang="de">Deutsch</span><span lang="vi">Tiếng Việt</span></div></div>
+        <div class="orb" aria-hidden="true"><canvas id="globe"></canvas><div class="core"><div class="flip"><span id="flip">한국어</span></div><small>9 LANGUAGES</small></div></div></article>
       <article class="bx obj rv"><div class="media"><model-viewer id="objMv" data-src="models/dominion-camera.glb" alt="DOMINION OBJECT에서 사진 2장으로 만든 8mm 카메라 3D 모델" poster="img/company/dominion-object.webp" auto-rotate rotation-per-second="24deg" auto-rotate-delay="0" disable-zoom disable-pan interaction-prompt="none" camera-orbit="35deg 78deg 105%" shadow-intensity="1" exposure="1.05" environment-image="neutral"></model-viewer><span class="mvh">360° 3D</span></div><h3>DOMINION OBJECT</h3><p>직접 만든 3D 생성 프로그램입니다. 글이나 사진으로 3D 모델을 만들고 STL(3D 프린트) 등으로 내려받습니다. 위 모델은 사진 2장으로 39초 만에 만든 실제 결과물입니다. PC에서는 끌어서 돌려 볼 수 있습니다.</p></article>
       <article class="bx toy rv d1"><div class="media"><video class="autov" data-src="img/company/toy-process.mp4?v=3" poster="img/company/toy-process-poster.webp?v=2" muted loop playsinline preload="none" aria-label="펫스타웨이 추억 공방에서 오리 사진 1장으로 3D 장난감을 만들어 아이 자리에 놓는 과정"></video></div><h3>추억의 장난감 만들기</h3><p>펫스타웨이 미리보기의 추억 공방에서 오리 사진 1장을 올리면, 도미니온 오브젝트가 3D 장난감을 만들어 아이 자리에 놓습니다. 실제 화면을 녹화했고, 3D 제작 장면은 실제 걸린 시간 그대로입니다.</p></article>
     </div>
@@ -690,21 +697,6 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
         <li><div class="dot">v</div><b>진행 확인</b><span>제작 상황을 자동으로 확인</span></li>
         <li><div class="dot">vi</div><b>보관 · 배치</b><span>보관함과 아이 곁 진열장에</span></li>
       </ol>
-    </div>
-  </div>
-</section>
-
-<!-- GLOBAL -->
-<section style="padding-top:0">
-  <div class="wrap gl">
-    <div>
-      <div class="eyebrow rv">Global</div>
-      <h2 class="rv d1" style="margin-top:22px">화면과 안내는<br><span class="gold">9개 언어로.</span></h2>
-      <p class="lead rv d2" style="margin-top:26px">펫스타웨이는 한국어, 영어, 일본어, 중국어(간체 · 번체), 스페인어, 프랑스어, 독일어, 베트남어로 볼 수 있습니다.</p>
-</div>
-    <div class="orb rv d2" aria-hidden="true">
-      <canvas id="globe"></canvas>
-      <div class="core"><div class="flip"><span id="flip">한국어</span></div><small>9 LANGUAGES</small></div>
     </div>
   </div>
 </section>
@@ -927,15 +919,15 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   const gDraw = () => {
     const W = gc.width, H = gc.height, R = W * .4, cx = W / 2, cy = H / 2, ct = Math.cos(.38), st = Math.sin(.38), c = Math.cos(gr), s = Math.sin(gr);
     const P = (x, y, z) => { const x1 = x * c + z * s, z1 = -x * s + z * c; return [cx + x1 * R, cy - (y * ct - z1 * st) * R, y * st + z1 * ct]; };
-    gx.clearRect(0, 0, W, H); gx.fillStyle = '#d4af6a';
+    gx.clearRect(0, 0, W, H); gx.fillStyle = '#1d1b19';
     for (const [x, y, z] of dots) { const [px, py, pz] = P(x, y, z); gx.globalAlpha = pz > 0 ? .35 + pz * .65 : .07; gx.beginPath(); gx.arc(px, py, (pz > 0 ? 1.3 + pz * .6 : .9) * gS, 0, 7); gx.fill(); }
     gx.textAlign = 'center'; gx.textBaseline = 'middle';
     hiW.forEach((h, i) => {
       const [px, py, pz] = P(Math.cos(h.la) * Math.sin(h.lo), Math.sin(h.la), Math.cos(h.la) * Math.cos(h.lo)); if (pz < -.15) return;
       const on = i === li, a = Math.min(1, (pz + .15) * 1.6);
-      if (on) { const pu = (performance.now() % 1600) / 1600; gx.globalAlpha = a * (1 - pu); gx.strokeStyle = '#f3d99b'; gx.lineWidth = 1.5 * gS; gx.beginPath(); gx.arc(px, py, (6 + pu * 26) * gS, 0, 7); gx.stroke(); }
-      gx.globalAlpha = a; gx.fillStyle = on ? '#fff3cf' : '#d4af6a'; gx.beginPath(); gx.arc(px, py, (on ? 4 : 2.5) * gS, 0, 7); gx.fill();
-      gx.globalAlpha = a * (on ? 1 : .55); gx.fillStyle = on ? '#f3d99b' : '#b9a37a'; gx.font = (on ? 600 : 500) + ' ' + (on ? 19 : 13) * gS + 'px "Pretendard Variable", Pretendard, sans-serif'; gx.fillText(h.w, px, py - (on ? 22 : 15) * gS);
+      if (on) { const pu = (performance.now() % 1600) / 1600; gx.globalAlpha = a * (1 - pu); gx.strokeStyle = '#e8513d'; gx.lineWidth = 1.5 * gS; gx.beginPath(); gx.arc(px, py, (6 + pu * 26) * gS, 0, 7); gx.stroke(); }
+      gx.globalAlpha = a; gx.fillStyle = on ? '#e8513d' : '#1d1b19'; gx.beginPath(); gx.arc(px, py, (on ? 4 : 2.5) * gS, 0, 7); gx.fill();
+      gx.globalAlpha = a * (on ? 1 : .55); gx.fillStyle = on ? '#e8513d' : '#6b655c'; gx.font = (on ? 600 : 500) + ' ' + (on ? 19 : 13) * gS + 'px "Pretendard Variable", Pretendard, sans-serif'; gx.fillText(h.w, px, py - (on ? 22 : 15) * gS);
     });
     gx.globalAlpha = 1;
   };
