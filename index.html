@@ -22,7 +22,7 @@
   let s; try { s = localStorage.getItem('rwm_lang'); } catch (e) {}
   const lang = pick(new URLSearchParams(location.search).get('lang')) || pick(s) || (navigator.languages || [navigator.language]).map(pick).find(Boolean) || 'ko';
   window.RWM_LANG = lang; document.documentElement.lang = lang;
-  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=5"><\/script>');
+  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=6"><\/script>');
 })();</script>
 <style>
 :root{--bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--fg:#f2ede3;--fg2:#bdb6a8;--mute:#7d776c;--line:rgba(212,175,106,.16);--line2:rgba(255,255,255,.08);
@@ -517,7 +517,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   <div class="wrap psw-grid">
     <div>
       <div class="kick rv">Project · PetStarway</div>
-      <h2 class="rv d1">여덟 개의 세계</h2>
+      <h2 class="rv d1">여덟 개의 테마</h2>
       <p class="lead rv d2">아이의 사진과 이름, 편지를 3D 공간의 자리에 남길 수 있습니다. 앱 설치 없이 휴대폰과 PC 브라우저에서 바로 들어갑니다.</p>
       <div class="feats rv d2"><span>추모 자리 등록</span><span>헌화 · 편지</span><span>3D 장난감 만들기</span><span>3D 테마 월드 8개</span><span>9개 언어</span></div>
       <a href="https://petstarway.com/" target="_blank" rel="noopener" class="btn btn-ink rv d3" data-mag>펫스타웨이 들어가기 <i>↗</i></a>
