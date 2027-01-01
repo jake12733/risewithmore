@@ -22,7 +22,7 @@
   let s; try { s = localStorage.getItem('rwm_lang'); } catch (e) {}
   const lang = pick(new URLSearchParams(location.search).get('lang')) || pick(s) || (navigator.languages || [navigator.language]).map(pick).find(Boolean) || 'ko';
   window.RWM_LANG = lang; document.documentElement.lang = lang;
-  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=4"><\/script>');
+  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=5"><\/script>');
 })();</script>
 <style>
 :root{--bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--fg:#f2ede3;--fg2:#bdb6a8;--mute:#7d776c;--line:rgba(212,175,106,.16);--line2:rgba(255,255,255,.08);
@@ -219,11 +219,20 @@ html[lang=zh-TW]{--sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Prete
 .shot small{font-size:11px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase}
 .shot h3{font-size:21px;margin:8px 0 6px;font-weight:600}.shot p{margin:0;font-size:14px;color:var(--mute)}
 /* petstarway single */
-.psw-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
-.psw-img{position:relative;display:block;border-radius:26px;overflow:hidden;border:1px solid rgba(212,175,106,.35);box-shadow:0 40px 100px -40px rgba(212,175,106,.35)}
-.psw-img img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:filter .5s}
-.psw-img:hover img{filter:brightness(1.08)}
-.psw-tag{position:absolute;left:20px;bottom:18px;font-size:12px;letter-spacing:.12em;color:var(--gold2);background:rgba(10,10,11,.65);backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+/* 펫스타웨이: 엽서 부채 (8개 월드 엽서가 펼쳐지고, 올린 한 장이 올라옴) */
+#petstarway{--ink:#1d1b19;--red:#e8513d;--blue:#2860e0;background:#fcf4e9;color:var(--ink);overflow:hidden;border-top:2px solid var(--ink)}
+.psw-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+#petstarway .kick{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 var(--sans);letter-spacing:.14em;color:var(--red);text-transform:uppercase}#petstarway .kick::before{content:"";width:28px;height:2px;background:var(--red)}
+#petstarway h2{margin:18px 0 0;font:400 clamp(46px,5.4vw,80px)/1.08 Jua,var(--sans);letter-spacing:-.02em;color:var(--ink)}
+#petstarway .lead{margin:20px 0 24px;color:#4d4842;font-size:17px}
+#petstarway .feats span{border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700}
+#petstarway .btn-ink{margin-top:30px;background:var(--ink);color:#fcf4e9}#petstarway .btn-ink::before{background:var(--red)}
+.fan{position:relative;height:500px}
+.fan a{position:absolute;left:50%;bottom:10px;width:236px;margin-left:-118px;padding:8px 8px 10px;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:4px 5px 0 rgba(29,27,25,.22);transform-origin:50% 165%;rotate:calc(var(--i) * 9deg);transition:translate .35s var(--ease),rotate .35s var(--ease),box-shadow .35s}
+.fan a:hover,.fan a:focus-visible{translate:0 -46px;z-index:9;box-shadow:8px 10px 0 var(--ink)}
+.fan img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.fan span{display:block;margin-top:5px;font:400 16px/1.2 Jua,var(--sans);text-align:center}
+.js .fan a{rotate:0deg}.js .fan.on a{rotate:calc(var(--i) * 9deg);transition-delay:calc((var(--i) + 4) * 60ms)}.js .fan.on a:hover{transition-delay:0s}
 /* sns */
 .sns-h{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-size:18px}
 .sns-h a{margin-left:auto;font-size:14px;color:var(--gold)}.sns-h a:hover{color:var(--gold2)}
@@ -415,7 +424,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 
 @media (max-width:1000px){
   .shot{flex-basis:min(340px,82vw);scroll-snap-align:start}
-  .psw-grid{grid-template-columns:1fr;gap:44px}
+  .psw-grid{grid-template-columns:1fr;gap:20px}.fan{height:260px}.fan a{width:116px;margin-left:-58px;padding:5px 5px 7px;border-width:2.5px;transform-origin:50% 190%;rotate:calc(var(--i) * 6deg)}.js .fan.on a{rotate:calc(var(--i) * 6deg)}.fan span{font-size:11.5px}.fan a:hover,.fan a:focus-visible{translate:0 -24px}
   .reels,.reels.ig4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:4px 24px 12px;scroll-padding-left:24px}
   .reels::-webkit-scrollbar{display:none}
   .reel{flex:0 0 min(46vw,230px);scroll-snap-align:start}
@@ -506,13 +515,22 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 <!-- PETSTARWAY (single project photo) -->
 <section class="psw" id="petstarway">
   <div class="wrap psw-grid">
-    <a class="psw-img rv" href="https://petstarway.com/" target="_blank" rel="noopener" data-cur="입장"><img src="img/themes/loading-theme1-wide.webp" alt="펫스타웨이 별빛 벚꽃 정원" loading="lazy"><span class="psw-tag">PetStarWay · 별빛 벚꽃 정원</span></a>
     <div>
-      <div class="eyebrow rv">Project · PetStarWay</div>
-      <h2 class="rv d1" style="margin-top:22px">걸어서 만나는<br><span class="gold">추모 공간.</span></h2>
-      <p class="lead rv d2" style="margin:24px 0 26px">아이의 사진과 이름, 편지를 3D 공간의 자리에 남길 수 있습니다. 앱 설치 없이 휴대폰과 PC 브라우저에서 바로 들어갑니다.</p>
+      <div class="kick rv">Project · PetStarway</div>
+      <h2 class="rv d1">여덟 개의 세계</h2>
+      <p class="lead rv d2">아이의 사진과 이름, 편지를 3D 공간의 자리에 남길 수 있습니다. 앱 설치 없이 휴대폰과 PC 브라우저에서 바로 들어갑니다.</p>
       <div class="feats rv d2"><span>추모 자리 등록</span><span>헌화 · 편지</span><span>3D 장난감 만들기</span><span>3D 테마 월드 8개</span><span>9개 언어</span></div>
-      <a href="https://petstarway.com/" target="_blank" rel="noopener" class="btn btn-gold rv d3" style="margin-top:34px" data-mag>petstarway.com <i>↗</i></a>
+      <a href="https://petstarway.com/" target="_blank" rel="noopener" class="btn btn-ink rv d3" data-mag>펫스타웨이 들어가기 <i>↗</i></a>
+    </div>
+    <div class="fan" id="fan">
+      <a href="https://petstarway.com/" target="_blank" rel="noopener" style="--i:-3.5" data-cur="입장"><img src="img/themes/loading-theme1-wide.webp" alt="펫스타웨이 별빛 벚꽃 정원" loading="lazy" width="236" height="315"><span>별빛 벚꽃 정원</span></a>
+      <a href="https://petstarway.com/" target="_blank" rel="noopener" style="--i:-2.5" data-cur="입장"><img src="img/themes/loading-theme2-wide.webp" alt="펫스타웨이 테마 월드 02" loading="lazy" width="236" height="315"><span>테마 월드 02</span></a>
+      <a href="https://petstarway.com/" target="_blank" rel="noopener" style="--i:-1.5" data-cur="입장"><img src="img/themes/loading-theme3.jpg" alt="펫스타웨이 테마 월드 03" loading="lazy" width="236" height="315"><span>테마 월드 03</span></a>
+      <a href="https://petstarway.com/" target="_blank" rel="noopener" style="--i:-0.5" data-cur="입장"><img src="img/themes/loading-japan-wide.jpg" alt="펫스타웨이 테마 월드 04" loading="lazy" width="236" height="315"><span>테마 월드 04</span></a>
+      <a href="https://petstarway.com/" target="_blank" rel="noopener" style="--i:0.5" data-cur="입장"><img src="img/themes/loading-china-wide.jpg" alt="펫스타웨이 테마 월드 05" loading="lazy" width="236" height="315"><span>테마 월드 05</span></a>
+      <a href="https://petstarway.com/" target="_blank" rel="noopener" style="--i:1.5" data-cur="입장"><img src="img/themes/loading-usa-wide.jpg" alt="펫스타웨이 테마 월드 06" loading="lazy" width="236" height="315"><span>테마 월드 06</span></a>
+      <a href="https://petstarway.com/" target="_blank" rel="noopener" style="--i:2.5" data-cur="입장"><img src="img/themes/loading-india-wide.webp" alt="펫스타웨이 테마 월드 07" loading="lazy" width="236" height="315"><span>테마 월드 07</span></a>
+      <a href="https://petstarway.com/" target="_blank" rel="noopener" style="--i:3.5" data-cur="입장"><img src="img/themes/loading-singapore-wide.webp" alt="펫스타웨이 테마 월드 08" loading="lazy" width="236" height="315"><span>테마 월드 08</span></a>
     </div>
   </div>
 </section>
@@ -790,6 +808,8 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     still ? (el.textContent = end) : requestAnimationFrame(step); }), { threshold: .5 });
   $$('[data-count]').forEach((el) => cio.observe(el));
 
+  // 펫스타웨이 엽서 부채: 화면에 들어오면 펼침
+  { const fan = $('#fan'); if (still) fan.classList.add('on'); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { fan.classList.add('on'); o.disconnect(); } }, { threshold: .3 }).observe(fan); }
   // 소개 길: 스크롤하면 로봇이 길을 따라 걷고, 지나간 팻말이 올라옴
   { const road = $('#road'), rb = $('#robot'), path = $('#rdp'), signs = $$('.sign', road), L = path.getTotalLength(), CX = [310, 670, 1020];
     const at = (x) => { let a = 0, b = L; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; path.getPointAtLength(m).x < x ? a = m : b = m; } return path.getPointAtLength(a); };
