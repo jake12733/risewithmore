@@ -22,7 +22,7 @@
   let s; try { s = localStorage.getItem('rwm_lang'); } catch (e) {}
   const lang = pick(new URLSearchParams(location.search).get('lang')) || pick(s) || (navigator.languages || [navigator.language]).map(pick).find(Boolean) || 'ko';
   window.RWM_LANG = lang; document.documentElement.lang = lang;
-  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=10"><\/script>');
+  if (lang !== 'ko') document.write('<script src="i18n/' + lang + '.js?v=11"><\/script>');
 })();</script>
 <style>
 :root{--bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--fg:#f2ede3;--fg2:#bdb6a8;--mute:#7d776c;--line:rgba(212,175,106,.16);--line2:rgba(255,255,255,.08);
@@ -310,16 +310,7 @@ html[lang=zh-TW]{--sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Prete
 .countries div:hover{background:rgba(212,175,106,.08);border-color:var(--gold)}
 .countries span{font-weight:400;font-size:12px;color:var(--gold);letter-spacing:.06em}
 
-/* roadmap */
 .road{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.step{border:1px solid var(--line2);border-radius:20px;padding:30px 28px 26px;position:relative;overflow:hidden;transition:border-color .4s,transform .5s var(--ease)}
-.step:hover{border-color:rgba(212,175,106,.4);transform:translateY(-6px)}
-.step.now{border-color:rgba(212,175,106,.55);background:linear-gradient(160deg,#1c1710,#0f0d0a)}
-.step.now::after{content:"NOW";position:absolute;right:20px;top:22px;font-size:10.5px;letter-spacing:.24em;color:#0a0a0b;background:var(--gold);padding:4px 10px;border-radius:999px;animation:pulse 2.4s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,106,.5)}50%{box-shadow:0 0 0 8px rgba(212,175,106,0)}}
-.step small{font:italic 500 20px var(--serif);color:var(--gold)}
-.step h3{font-size:23px;margin:10px 0 16px}.step ul{margin:0;padding:0;list-style:none;color:var(--fg2);font-size:14.5px}
-.step li{padding:7px 0;border-top:1px solid var(--line2)}
 
 /* giving */
 .give{text-align:center;overflow:hidden}
@@ -341,24 +332,7 @@ html[lang=zh-TW]{--sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Prete
 .ch b{font-size:24px;margin:14px 0 8px}.ch p{margin:0;font-size:14px;color:var(--mute);transition:color .5s}
 .ch .go{margin-top:auto;padding-top:20px;font-size:22px;transition:transform .5s var(--ease)}.ch a:hover .go{transform:translate(6px,-6px)}
 
-/* faq */
-.faq .fq{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.15fr) 40px;gap:24px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);outline:none}
-.faq .fq:first-of-type{border-top:1px solid var(--line)}
-.faq .fn{font:500 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--fg2)}
-.faq .fq h3{margin:0;font-size:clamp(22px,2.6vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.25;transition:transform .6s var(--ease),color .4s}
-.faq .fq p{margin:0;color:var(--fg2);font-size:15px;line-height:1.7}
-.faq .fq small{display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
-.faq .fi{width:38px;height:38px;border-radius:50%;border:1px solid rgba(212,175,106,.6);position:relative;justify-self:end;transition:background .4s,transform .5s var(--ease)}
-.faq .fi::before,.faq .fi::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--gold);transform:translate(-50%,-50%);transition:background .4s}
-.faq .fi::after{transform:translate(-50%,-50%) rotate(90deg)}
-.faq .fq.on h3,.faq .fq:focus-visible h3{transform:translateX(18px);color:var(--gold)}
-.faq .fq.on .fi{background:var(--gold);transform:rotate(45deg)}
-.faq .fq.on .fi::before,.faq .fq.on .fi::after{background:#0a0a0b}
-.faq .fq > img{display:none}
-.fqcard{position:fixed;left:0;top:0;width:300px;backface-visibility:hidden;will-change:transform;aspect-ratio:4/5;border-radius:14px;overflow:hidden;pointer-events:none;z-index:250;opacity:0;box-shadow:0 30px 60px rgba(0,0,0,.55);transition:opacity .35s}
-.fqcard.show{opacity:1}
-.fqcard img{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:720px){.faq .fq{grid-template-columns:1fr 34px;gap:10px 14px;padding:24px 0}.faq .fn{grid-column:1/-1}.faq .fq h3{grid-row:2}.faq .fi{grid-row:2;grid-column:2;width:32px;height:32px}.faq .fq p,.faq .fq > div{grid-column:1/-1}.faq .fq.on h3{transform:none}.faq .fq.on > img{display:block;grid-column:1/-1;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--line)}}
+
 
 /* contact */
 .contact{overflow:hidden}
@@ -556,6 +530,16 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 #foot .ft nav a{padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;box-shadow:2px 2px 0 var(--ink)}#foot .ft nav{gap:10px}#foot .ft nav a:hover{background:var(--ink);color:#fcf4e9}
 #foot .top-btn{border:2.5px solid var(--ink);background:#ffd84d;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}#foot .top-btn:hover{background:var(--red);color:#fff}
 @media (max-width:620px){.ct-bot{width:70px;top:-52px;right:18px}#contact .info>div{grid-template-columns:64px 1fr;padding:14px 16px}}
+
+/* 옆 고정 채널 아이콘 (카톡·인스타·스레드) */
+.soc{position:fixed;right:22px;bottom:24px;z-index:98;display:flex;flex-direction:column;gap:12px}
+.soc{transition:opacity .3s}.soc.off{opacity:0;pointer-events:none}.soc a{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:2.5px solid #1d1b19;box-shadow:3px 3px 0 #1d1b19;transition:transform .25s var(--ease),box-shadow .25s}
+.soc a:hover,.soc a:focus-visible{transform:translate(-2px,-2px) rotate(-6deg);box-shadow:5px 5px 0 #1d1b19}.soc a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1d1b19}
+.soc svg{width:26px;height:26px}
+.soc .kk{background:#fee500;color:#191600}.soc .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);color:#fff}.soc .th{background:#111;color:#fff}
+.soc span{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;white-space:nowrap;background:#fffdf8;color:#1d1b19;border:2px solid #1d1b19;border-radius:999px;padding:6px 12px;font:600 13px/1 var(--sans);box-shadow:2px 2px 0 #1d1b19;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+.soc a:hover span,.soc a:focus-visible span{opacity:1;translate:-4px -50%}
+@media (max-width:620px){.soc{right:14px;bottom:16px;gap:10px}.soc a{width:46px;height:46px}.soc svg{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -582,7 +566,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     </div>
   </div>
 </header>
-<nav class="sheet" id="sheet" aria-label="모바일 메뉴"><a href="#about">회사 <em>About</em></a><a href="#petstarway">펫스타웨이 <em>Project</em></a><a href="#projects">프로젝트 <em>Company</em></a><a href="#channels">채널 <em>Channels</em></a><a href="#tech">기술 <em>Tech</em></a><a href="#roadmap">로드맵 <em>Roadmap</em></a><a href="#contact">문의하기 <em>Contact</em></a></nav>
+<nav class="sheet" id="sheet" aria-label="모바일 메뉴"><a href="#about">회사 <em>About</em></a><a href="#petstarway">펫스타웨이 <em>Project</em></a><a href="#projects">프로젝트 <em>Company</em></a><a href="#channels">채널 <em>Channels</em></a><a href="#tech">기술 <em>Tech</em></a><a href="#contact">문의하기 <em>Contact</em></a></nav>
 
 <main id="top">
 <!-- HERO: 라윗모 -->
@@ -735,32 +719,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   </div>
 </section>
 
-<!-- ROADMAP -->
-<section id="roadmap" style="padding-top:0">
-  <div class="wrap">
-    <div class="head"><div><div class="eyebrow rv">Roadmap</div><h2 class="rv d1">작게 시작해서,<br><span class="gold">빠르게</span> 다듬습니다.</h2></div></div>
-    <div class="road">
-      <div class="step rv"><small>Company</small><h3>회사</h3><ul><li>라이즈위드모어 주식회사</li><li>통신판매업 신고</li><li>9년 차 개발자 CTO 합류</li></ul></div>
-      <div class="step rv d1"><small>Product</small><h3>펫스타웨이</h3><ul><li>3D 테마 월드 8개</li><li>9개 언어</li><li>휴대폰 · PC 브라우저</li></ul></div>
-      <div class="step now rv d2"><small>Now</small><h3>하고 있는 일</h3><ul><li>서버실 구축</li><li>펫스타웨이 다듬기</li><li>유튜브 · 인스타그램 기록</li></ul></div>
-      <div class="step rv d3"><small>Next</small><h3>다음</h3><ul><li>서울포르마 공개</li></ul></div>
-    </div>
-  </div>
-</section>
-
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="영상 보기" hidden><button type="button" class="lb-x" id="lbX" aria-label="닫기">×</button><div class="lb-box" id="lbBox"></div></div>
-
-<!-- FAQ -->
-<section style="padding-top:0">
-  <div class="wrap"><div class="faq">
-    <div class="fqcard" aria-hidden="true"><img alt=""></div>
-    <div class="eyebrow rv" style="margin-bottom:26px">FAQ</div>
-    <div class="fq rv" tabindex="0"><span class="fn">Q/01</span><h3>라이즈위드모어는 어떤 회사인가요?</h3><div><p>반려동물 3D 추모 공간 펫스타웨이를 만들고 운영하는 서울 영등포의 기술 회사입니다. 대표는 김민찬이며, 두 번째 프로젝트 서울포르마를 준비하고 있습니다.</p><small>RiseWithMore · Seoul</small></div><i class="fi" aria-hidden="true"></i><img src="img/company/faq-ceo-yt.webp?v=2" alt="대표 유튜브 채널 라윗모 배너" loading="lazy"></div>
-    <div class="fq rv" tabindex="0"><span class="fn">Q/02</span><h3>펫스타웨이는 무엇인가요?</h3><div><p>반려동물을 위한 3D 추모 공간입니다. 앱 설치 없이 웹에서 나라별 테마 월드를 걸으며 아이의 자리에 사진과 편지를 남기고, 헌화와 꾸미기, 3D 장난감 만들기를 할 수 있습니다.</p><small>PetStarway · 3D Memorial</small></div><i class="fi" aria-hidden="true"></i><img src="img/company/faq-petstarway-icon.webp" alt="펫스타웨이 홀로그램 발바닥 아이콘" loading="lazy"></div>
-    <div class="fq rv" tabindex="0"><span class="fn">Q/03</span><h3>서울포르마는 무엇인가요?</h3><div><p>라이즈위드모어가 준비하고 있는 두 번째 프로젝트입니다. 공개되면 이 사이트와 공식 채널에서 알려 드립니다.</p><small>Seoul Forma · Coming soon</small></div><i class="fi" aria-hidden="true"></i><img src="img/company/faq-seoulforma.webp" alt="서울 야경 이미지 (AI 생성)" loading="lazy"></div>
-    <div class="fq rv" tabindex="0"><span class="fn">Q/04</span><h3>협업이나 투자 문의도 받나요?</h3><div><p>반려동물 장례식장, 동물병원, 보호소, 콘텐츠 협업, 투자 모두 환영합니다. 아래 양식이나 이메일로 편하게 연락 주세요.</p><small>Partnership · Contact</small></div><i class="fi" aria-hidden="true"></i><img src="img/company/faq-partner.webp" alt="협업 미팅 이미지 (AI 생성)" loading="lazy"></div>
-  </div></div>
-</section>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
@@ -798,7 +757,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
       <div class="biz">
         <b>라이즈위드모어 주식회사</b><span class="sep">|</span>대표 김민찬<span class="sep">|</span>사업자등록번호 833-87-03859<span class="sep">|</span>통신판매업 신고 2026-서울영등포-2818 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8338703859" target="_blank" rel="noopener">사업자정보 확인</a><br>
         서울특별시 영등포구 선유동2로 74, 11층 L29호(당산동5가, 다모어타워)<span class="sep">|</span>kimmc@risewithmore.com<span class="sep">|</span>010-5840-1229<br>
-        © 2026 RiseWithMore Inc. All rights reserved.<br><span class="ai-note">첫 화면의 손그림은 실제 사진을 AI로 다시 그린 그림이고, FAQ의 서울 야경 · 협업 미팅 사진은 AI로 만든 연출 이미지입니다. 프로그램 화면과 영상은 실제 화면입니다.</span>
+        © 2026 RiseWithMore Inc. All rights reserved.<br><span class="ai-note">첫 화면의 손그림은 실제 사진을 AI로 다시 그린 그림입니다. 프로그램 화면과 영상은 실제 화면입니다.</span>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:22px">
         <button class="top-btn" id="topBtn" aria-label="맨 위로" data-mag>↑</button>
@@ -807,6 +766,11 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     </div>
   </div>
 </footer>
+<nav class="soc" aria-label="라윗모 채널">
+  <a class="kk" href="#contact" aria-label="카카오톡 채널 준비 중"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3z"/></svg><span>카카오톡 채널 준비 중</span></a>
+  <a class="ig" href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener" aria-label="인스타그램 @risewithmore"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg><span>인스타그램 @risewithmore</span></a>
+  <a class="th" href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener" aria-label="스레드 @risewithmore"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span>스레드 @risewithmore</span></a>
+</nav>
 
 <script>
 // 번역 적용: 사전 키는 원문(공백 정리한 innerHTML·글자·속성값)과 그대로 맞춘다
@@ -931,19 +895,6 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     const s = document.createElement('script'); s.type = 'module'; s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(s);
     mv.setAttribute('src', mv.dataset.src); if (still) mv.removeAttribute('auto-rotate'); }, { rootMargin: '400px' }).observe(mv);
 
-  // FAQ (메리디안 방식): 줄에 마우스를 올리면 제목이 밀리고, 기울어진 사진 카드가 커서를 따라다님. 폰은 눌러서 사진 펼침
-  { const rows = $$('.faq .fq'), card = $('.fqcard'), cimg = card.querySelector('img');
-    if (fine) { let tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0;
-      const step = () => { const nx = x + (tx - x) * .14, ny = y + (ty - y) * .14; x = nx; y = ny; card.style.transform = `translate3d(${Math.round(x - 150)}px,${Math.round(y - 190)}px,0) rotate(-4deg)`; raf = on || Math.abs(tx - x) > .5 ? requestAnimationFrame(step) : 0; };
-      rows.forEach((r) => { const im = r.querySelector('img');
-        r.addEventListener('pointerenter', (e) => { rows.forEach((o) => o.classList.toggle('on', o === r)); cimg.src = im.src; cimg.alt = im.alt; if (!on) { x = tx = e.clientX; y = ty = e.clientY; } on = true; card.classList.add('show'); if (!raf) raf = requestAnimationFrame(step); });
-        r.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(step); });
-        r.addEventListener('pointerleave', () => { r.classList.remove('on'); });
-        r.addEventListener('focus', () => r.classList.add('on')); r.addEventListener('blur', () => r.classList.remove('on')); });
-      $('.faq').addEventListener('pointerleave', () => { on = false; card.classList.remove('show'); rows.forEach((o) => o.classList.remove('on')); });
-    } else rows.forEach((r) => r.addEventListener('click', () => { const was = r.classList.contains('on'); rows.forEach((o) => o.classList.remove('on')); if (!was) r.classList.add('on'); }));
-  }
-
   // 점 지구본: 언어가 바뀔 때마다 그 인사말이 앞으로 돌아와 빛남. 끌어서 돌릴 수 있음
   const gc = $('#globe'), gx = gc.getContext('2d');
   const hiW = ['안녕하세요', 'Hello', 'こんにちは', '你好', '您好', 'Hola', 'Bonjour', 'Hallo', 'Xin chào'].map((w, i) => ({ w, la: (i % 2 ? -1 : 1) * (14 + (i * 23) % 40) * Math.PI / 180, lo: i * 40 * Math.PI / 180 }));
@@ -1020,6 +971,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     location.href = 'mailto:kimmc@risewithmore.com?subject=' + encodeURIComponent('[' + t + '] ' + n + ' 님 문의') + '&body=' + encodeURIComponent(m + '\n\n- ' + n);
   };
 })();
+  { const sc = document.querySelector('.soc'), tb = document.getElementById('topBtn'); if (sc && tb) new IntersectionObserver(([e]) => sc.classList.toggle('off', e.isIntersecting)).observe(tb); }
 </script>
 </body>
 </html>
