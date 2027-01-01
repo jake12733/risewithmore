@@ -45,13 +45,20 @@ section{padding:clamp(100px,12vw,170px) 0;position:relative}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* loader */
-.loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:transform 1s var(--ease) .1s}
+.loader{--ink:#1d1b19;--red:#e8513d;--blue:#2860e0;position:fixed;inset:0;z-index:200;overflow:hidden;background:#fcf4e9;color:var(--ink);display:grid;place-items:center;transition:transform 1s var(--ease) .1s}
 .loader.done{transform:translateY(-100%)}
-.loader svg{width:92px;height:92px}
-.loader path{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1.1s var(--ease) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.loader .pct{position:absolute;bottom:40px;right:44px;font:500 clamp(48px,8vw,110px)/1 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
-.loader .nm{position:absolute;bottom:52px;left:44px;font-size:12px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+.loader .ldb{position:absolute;inset:auto;border-radius:58% 42% 47% 53%/52% 46% 54% 48%}.loader .l1{left:-140px;bottom:-150px;width:340px;height:300px;background:var(--red)}.loader .l2{right:-110px;top:-130px;width:280px;height:260px;background:var(--blue)}
+.ld{width:min(560px,84vw);text-align:center}
+.ld-name{font:400 clamp(40px,6vw,72px)/1.1 Jua,var(--sans);letter-spacing:-.02em;animation:ldin .6s var(--ease) both}.ld-name em{font-style:normal;color:var(--red)}
+.ld-sub{margin:8px 0 56px;font-weight:700;font-size:14px;color:#6b655c;animation:ldin .6s var(--ease) .1s both}
+@keyframes ldin{from{opacity:0;translate:0 16px}}
+.ld-track{position:relative;height:30px;border:3px solid var(--ink);border-radius:999px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.ld-fill{position:absolute;left:3px;top:3px;bottom:3px;width:0;max-width:calc(100% - 6px);border-radius:999px;background:repeating-linear-gradient(-45deg,var(--red) 0 12px,#f0705e 12px 24px);background-size:34px 34px;animation:ldst .6s linear infinite}
+@keyframes ldst{to{background-position:34px 0}}
+.ld-bot{position:absolute;bottom:22px;left:0;width:74px;translate:-50% 0;animation:ldbob .32s ease-in-out infinite alternate}
+@keyframes ldbob{to{transform:translateY(-6px) rotate(3deg)}}
+.loader .pct{position:absolute;bottom:40px;right:44px;padding:4px 20px;background:var(--blue);color:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);rotate:-4deg;font:400 clamp(40px,6vw,76px)/1.1 Jua,var(--sans);font-variant-numeric:tabular-nums}
+.loader .nm{position:absolute;top:44px;left:44px;font-size:12px;font-weight:700;letter-spacing:.3em;color:#6b655c;text-transform:uppercase}
 html:not(.js) .loader{display:none}
 
 /* cursor */
@@ -419,7 +426,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   .tech{grid-template-columns:1fr;gap:16px}
   form{padding:30px 22px}
   .info>div{grid-template-columns:72px 1fr}
-  .loader .pct{right:24px;bottom:28px}.loader .nm{left:24px;bottom:38px}
+  .loader .pct{right:24px;bottom:28px}.loader .nm{left:24px;bottom:38px}.ld-bot{width:58px}.loader .nm{display:none}.ld-sub{margin-bottom:44px}
 }
 
 @media (max-width:1000px){
@@ -452,8 +459,10 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
-  <svg viewBox="0 0 64 64"><path d="M20 46V18h13a9 9 0 0 1 0 18h-6l12 10"/></svg>
-  <div class="nm">RiseWithMore · Seoul</div><div class="pct" id="pct">0</div>
+  <i class="ldb l1"></i><i class="ldb l2"></i>
+  <div class="ld"><div class="ld-name">Rise<em>With</em>More</div><div class="ld-sub">라윗모가 문을 여는 중</div>
+    <div class="ld-track"><div class="ld-fill" id="ldf"></div><img class="ld-bot" id="ldb" src="img/shorts/rwm-robot.webp" alt="" width="74" height="74"></div></div>
+  <div class="nm">RiseWithMore · Seoul</div><div class="pct"><span id="pct">0</span>%</div>
 </div>
 <div class="grain" aria-hidden="true"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
@@ -770,8 +779,8 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   if (still || sessionStorage.getItem('rwm_intro')) { loader.remove(); document.body.classList.add('ready'); }
   else {
     sessionStorage.setItem('rwm_intro', '1');
-    const t0 = performance.now(), dur = 1300;
-    const tick = (t) => { const p = Math.min(1, (t - t0) / dur); pct.textContent = Math.round((1 - Math.pow(1 - p, 3)) * 100); p < 1 ? requestAnimationFrame(tick) : ready(); };
+    const t0 = performance.now(), dur = 1700;
+    const tick = (t) => { const p = Math.min(1, (t - t0) / dur); const v = Math.round((1 - Math.pow(1 - p, 3)) * 100); pct.textContent = v; $('#ldf').style.width = v + '%'; $('#ldb').style.left = v + '%'; p < 1 ? requestAnimationFrame(tick) : ready(); };
     requestAnimationFrame(tick);
   }
 
