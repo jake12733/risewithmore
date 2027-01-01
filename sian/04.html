@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8개의 세계 · 라이즈위드모어 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{word-break:keep-all;font:16px/1.6 'Pretendard Variable',sans-serif;overflow:hidden}a{color:inherit}.W{font-family:'Wanted Sans Variable','Pretendard Variable',sans-serif}
+nav{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:28px 40px;z-index:9;font-size:15px}nav b{font:700 20px 'Wanted Sans Variable';letter-spacing:-.02em}nav span a{margin-left:28px;text-decoration:none}
+.tag{position:fixed;right:16px;bottom:12px;font:12px 'Pretendard Variable';opacity:.55;z-index:99}body{background:#0f0e14;color:#eee}.st{position:absolute;inset:0;perspective:1500px}.r{position:absolute;left:50%;top:58%;transform-style:preserve-3d;animation:sp 40s linear infinite}
+.r img{position:absolute;width:400px;height:250px;object-fit:cover;translate:-50% -50%;border-radius:2px}@keyframes sp{to{transform:translateZ(-620px) rotateY(-360deg)}}
+.h{position:absolute;left:0;right:0;top:15%;text-align:center}.h h1{font:800 clamp(44px,6vw,96px)/1 'Wanted Sans Variable';letter-spacing:-.04em}.h p{margin-top:16px;color:#a8a4b8}
+.f{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:14px;color:#a8a4b8}</style></head><body><nav><b>RiseWithMore</b><span><a href="https://petstarway.com/">petstarway.com</a></span></nav>
+<div class="h"><h1>걸어서 만나는 추모 공간</h1><p>펫스타웨이 · 3D 테마 월드 8개 · 9개 언어 · 앱 설치 없이 브라우저로</p></div>
+<div class="st"><div class="r" id="r"></div></div><p class="f">별빛 벚꽃 정원 · 등대 별빛 서고 · 별빛 궁궐 마당 · 백악관 별빛 기념관 · 중국 명소 성곽 · 일본 명소 성곽 · 싱가포르 · 인도</p><p class="tag">시안 04 · 8개의 세계</p><script>const L=['loading-theme1-wide.webp','loading-theme2-wide.webp','loading-theme3.jpg','loading-usa-wide.jpg','loading-china-wide.jpg','loading-japan-wide.jpg','loading-singapore-wide.webp','loading-india-wide.webp'];
+document.getElementById('r').innerHTML=L.map((s,i)=>`<img src="../img/themes/${s}" style="transform:rotateY(${i*45}deg) translateZ(620px)">`).join('');document.getElementById('r').style.transform='translateZ(-620px)';</script></body></html>

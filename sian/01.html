@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>빚어내기 · 라이즈위드모어 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{word-break:keep-all;font:16px/1.6 'Pretendard Variable',sans-serif;overflow:hidden}a{color:inherit}.W{font-family:'Wanted Sans Variable','Pretendard Variable',sans-serif}
+nav{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:28px 40px;z-index:9;font-size:15px}nav b{font:700 20px 'Wanted Sans Variable';letter-spacing:-.02em}nav span a{margin-left:28px;text-decoration:none}
+.tag{position:fixed;right:16px;bottom:12px;font:12px 'Pretendard Variable';opacity:.55;z-index:99}body{background:#e7e5e0;color:#171614}canvas{position:absolute;inset:0}
+.h{position:absolute;left:40px;bottom:64px;z-index:2}.h h1{font:800 clamp(44px,6vw,96px)/1.02 'Wanted Sans Variable';letter-spacing:-.04em;max-width:9em}
+.h p{margin-top:18px;color:#6e695f;max-width:30em}.h a{display:inline-block;margin-top:22px;font-weight:700;border-bottom:2px solid;text-decoration:none}
+.cap{position:absolute;right:40px;bottom:64px;font-size:13px;color:#7d786f;text-align:right}</style></head><body><nav><b>RiseWithMore</b><span><a href="#">회사</a><a href="#">펫스타웨이</a><a href="#">DOMINION</a><a href="#">문의</a></span></nav>
+<canvas id="c"></canvas>
+<div class="h"><h1>사진 한 장이 손에 잡히는 것이 되기까지</h1><p>라이즈위드모어는 3D와 AI로 서비스를 만드는 서울의 기술 회사입니다.</p><a href="#">어떻게 만드는지 보기</a></div>
+<p class="cap">DOMINION OBJECT 실제 결과물<br>사진 2장 · 39초 · 8mm 카메라</p><p class="tag">시안 01 · 빚어내기</p><script>const c=document.getElementById('c'),x=c.getContext('2d'),im=new Image();im.src='../img/company/dominion-object.webp';
+im.onload=()=>{const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,o=document.createElement('canvas'),ow=240,oh=Math.round(240*im.height/im.width);o.width=ow;o.height=oh;const ox=o.getContext('2d');ox.drawImage(im,0,0,ow,oh);const d=ox.getImageData(0,0,ow,oh).data,P=[];
+const s=Math.min(W*.5/ow,H*.8/oh),bx=W*.7-ow*s/2,by=H*.44-oh*s/2;
+for(let y=6;y<oh-6;y+=2)for(let i=6;i<ow-6;i+=2){const k=(y*ow+i)*4,l=(d[k]+d[k+1]+d[k+2])/3;if(l>52)P.push({tx:bx+i*s,ty:by+y*s,x:Math.random()*W,y:Math.random()*H,l,r:d[k],g:d[k+1],b:d[k+2]})}
+const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/2600),e=1-Math.pow(1-p,3);x.clearRect(0,0,W,H);const sz=s*1.7;
+for(const q of P){const X=q.x+(q.tx-q.x)*e,Y=q.y+(q.ty-q.y)*e;const m=Math.max(0,(p-.7)/.3);x.fillStyle=`rgb(${168+(q.r-168)*m|0},${123+(q.g-123)*m|0},${47+(q.b-47)*m|0})`;x.beginPath();x.arc(X,Y,sz*(.35+.3*m),0,7);x.fill()}
+if(p<1)requestAnimationFrame(f)})(t0)}</script></body></html>
