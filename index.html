@@ -455,6 +455,33 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
 .sf-nums span{display:flex;align-items:baseline;gap:10px;padding:10px 20px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);font-weight:700}
 .sf-nums b{font:400 40px/1 Jua,var(--sans);color:var(--blue)}
 @media (max-width:760px){.sf-head{margin-bottom:32px}.sf-win{gap:12px}.sf-win figure>div{border-width:3px;box-shadow:3px 3px 0 var(--ink)}.sf-win i{padding:5px 8px;font-size:12.5px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}.sf-win figcaption{font-size:18px;margin-top:8px}.sf-nums{gap:8px;margin-top:30px}.sf-nums span{padding:8px 12px;font-size:13px}.sf-nums b{font-size:28px}}
+#channels{--ink:#1d1b19;--red:#e8513d;--blue:#2860e0;background:#fcf4e9;color:var(--ink);border-top:2px solid var(--ink);overflow:hidden}
+#channels .eyebrow{gap:10px;font:700 13px/1 var(--sans);letter-spacing:.14em;color:var(--red)}#channels .eyebrow::before{width:28px;height:2px;background:var(--red)}
+#channels h2{font:400 clamp(46px,5.4vw,80px)/1.08 Jua,var(--sans);letter-spacing:-.02em;color:var(--ink)}#channels h2 .gold{background:none;color:var(--red);animation:none}
+#channels .lead{color:#4d4842}
+#channels .sns-h{font:400 26px Jua,var(--sans)}#channels .sns-h b{font-weight:400}
+#channels .sns-h a{padding:7px 16px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--ink);color:var(--ink);font:700 14px var(--sans);transition:translate .2s,box-shadow .2s}#channels .sns-h a:hover{translate:-2px -2px;box-shadow:5px 5px 0 var(--ink)}
+#channels .sns-ic{width:42px;height:42px;border:2.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);color:#fff;font:700 15px var(--sans)}#channels .sns-ic.yt{background:var(--red)}#channels .sns-ic.ig{background:var(--blue)}#channels .sns-ic.th{background:var(--ink)}
+#channels .reels{gap:18px}
+#channels .reel{border:3px solid var(--ink);border-radius:20px;background:#fff;box-shadow:5px 5px 0 var(--ink);rotate:-1.5deg;transition:rotate .35s var(--ease),translate .35s var(--ease),box-shadow .35s}#channels .reel:nth-child(even){rotate:1.5deg}
+#channels .reel:hover{rotate:0deg;translate:0 -8px;box-shadow:8px 10px 0 var(--ink)}
+#channels .reel::after{background:linear-gradient(transparent 50%,rgba(29,27,25,.9))}
+#channels .reel .play{background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);backdrop-filter:none}#channels .reel .play::before{left:19px;top:15px;border-left-color:var(--red)}
+#channels .reel:hover .play{background:var(--red)}#channels .reel:hover .play::before{border-left-color:#fff}
+#channels .reel .cap{color:#fff;font-weight:700}
+#channels .reel .badge{background:#ffd84d;color:var(--ink);border:2px solid var(--ink);rotate:-4deg}
+#channels .th-card{background:#dfe8ff;border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);rotate:1deg}#channels .th-card:hover{border-color:var(--ink)}
+#channels .th-card small{color:var(--red);font-weight:800}#channels .th-card b{font:400 34px Jua,var(--sans)}#channels .th-card p{color:#3d3934}
+#channels .th-soon{border:2px dashed var(--ink);background:#fff;color:var(--ink);font-weight:700}
+#channels .th-btn{border:0;background:var(--ink);color:#fcf4e9}#channels .th-btn::before{background:var(--red)}
+#channels .ch{gap:18px;border:0}
+#channels .ch a{border:3px solid var(--ink);border-radius:20px;background:#ffe3dc;box-shadow:5px 5px 0 var(--ink);min-height:210px;transition:translate .3s,box-shadow .3s,color .4s}
+#channels .ch a:nth-child(2){background:#dfe8ff}#channels .ch a:nth-child(3){background:#fff3c4}#channels .ch a:nth-child(4){background:#e2f1d9}
+#channels .ch a::before{background:var(--ink)}#channels .ch a:hover{color:#fcf4e9;translate:-3px -3px;box-shadow:8px 8px 0 var(--ink)}
+#channels .ch small{color:var(--red);font-weight:800}#channels .ch b{font:400 30px Jua,var(--sans)}#channels .ch p{color:#4d4842}
+#channels .ch a:hover small{color:#ffd84d}#channels .ch a:hover p{color:#d9d2c6}
+@media (max-width:1000px){#channels .reels{padding-block:12px 20px}}
+@media (max-width:620px){#channels .sns-h{font-size:20px;gap:10px}#channels .sns-h b{white-space:nowrap}#channels .sns-h a{white-space:nowrap;padding:6px 12px;font-size:13px}#channels .sns-ic{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -472,7 +499,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   <div class="wrap">
     <a href="#top" class="logo" aria-label="RiseWithMore 처음으로"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#141210" stroke="rgba(212,175,106,.4)"/><path d="M22 46V18h12a9 9 0 0 1 0 18h-5l12 10" fill="none" stroke="#d4af6a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>RiseWithMore <small>라이즈위드모어</small></a>
     <nav class="menu" aria-label="주 메뉴">
-      <a href="#about"><span>회사</span><span>회사</span></a><a href="#petstarway"><span>펫스타웨이</span><span>펫스타웨이</span></a><a href="#projects"><span>프로젝트</span><span>프로젝트</span></a><a href="#tech"><span>기술</span><span>기술</span></a><a href="#inside"><span>회사 안</span><span>회사 안</span></a><a href="#channels"><span>채널</span><span>채널</span></a>
+      <a href="#about"><span>회사</span><span>회사</span></a><a href="#petstarway"><span>펫스타웨이</span><span>펫스타웨이</span></a><a href="#projects"><span>프로젝트</span><span>프로젝트</span></a><a href="#channels"><span>채널</span><span>채널</span></a><a href="#tech"><span>기술</span><span>기술</span></a><a href="#inside"><span>회사 안</span><span>회사 안</span></a>
     </nav>
     <div class="nav-r">
     <label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></svg><span id="langCode">KO</span><select id="langSel" aria-label="Language / 언어"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option></select></label>
@@ -481,7 +508,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     </div>
   </div>
 </header>
-<nav class="sheet" id="sheet" aria-label="모바일 메뉴"><a href="#about">회사 <em>About</em></a><a href="#petstarway">펫스타웨이 <em>Project</em></a><a href="#projects">프로젝트 <em>Company</em></a><a href="#tech">기술 <em>Tech</em></a><a href="#inside">회사 안 <em>Inside</em></a><a href="#channels">채널 <em>Channels</em></a><a href="#roadmap">로드맵 <em>Roadmap</em></a><a href="#contact">문의하기 <em>Contact</em></a></nav>
+<nav class="sheet" id="sheet" aria-label="모바일 메뉴"><a href="#about">회사 <em>About</em></a><a href="#petstarway">펫스타웨이 <em>Project</em></a><a href="#projects">프로젝트 <em>Company</em></a><a href="#channels">채널 <em>Channels</em></a><a href="#tech">기술 <em>Tech</em></a><a href="#inside">회사 안 <em>Inside</em></a><a href="#roadmap">로드맵 <em>Roadmap</em></a><a href="#contact">문의하기 <em>Contact</em></a></nav>
 
 <main id="top">
 <!-- HERO: 라윗모 -->
@@ -569,6 +596,40 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     <div class="sf-nums rv"><span><b data-count="2">0</b>프로젝트</span><span><b data-count="8">0</b>3D 테마 월드</span><span><b data-count="9">0</b>지원 언어</span></div>
   </div>
 </section>
+<!-- CHANNELS -->
+<section id="channels">
+  <div class="wrap">
+    <div class="head"><div><div class="eyebrow rv">Channels · 라윗모</div><h2 class="rv d1">과정을 <span class="gold">기록합니다.</span></h2></div>
+      <p class="lead rv d2">유튜브 쇼츠와 인스타그램 릴스로 회사의 일상과 만드는 과정을 올립니다.</p></div>
+
+    <div class="sns-h rv"><span class="sns-ic yt">▶</span><b>YouTube Shorts</b><a href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener">채널 보기 ↗</a></div>
+    <div class="reels">
+      <button type="button" class="reel rv" data-yt="bigq26H6P4Y" data-cur="재생" aria-label="유튜브 영상 재생: 삼성 AI 안경 끼고 실제로 영어로 대화해본다면? (feat. 감격의 부자상봉)"><img src="img/sns/yt-bigq26H6P4Y.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="badge">조회 8.7만</span><span class="cap">삼성 AI 안경 끼고 실제로 영어로 대화해본다면? (feat. 감격의 부자상봉)</span></button>
+      <button type="button" class="reel rv d1" data-yt="4e0D8ocmk0E" data-cur="재생" aria-label="유튜브 영상 재생: 토스 이태양 대표님 만나고 결심했어요, 제대로 미쳐보겠다고"><img src="img/sns/yt-4e0D8ocmk0E.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">토스 이태양 대표님 만나고 결심했어요, 제대로 미쳐보겠다고</span></button>
+      <button type="button" class="reel rv d2" data-yt="Z1AcDJloSPU" data-cur="재생" aria-label="유튜브 영상 재생: 대표님 쓰러질듯한 케이스 언박싱 · 서버실 구축 3편"><img src="img/sns/yt-Z1AcDJloSPU.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">대표님 쓰러질듯한 케이스 언박싱 · 서버실 구축 3편</span></button>
+      <button type="button" class="reel rv" data-yt="JpBi_RKU-GI" data-cur="재생" aria-label="유튜브 영상 재생: 우리보다 더 자유로운 회사 다니시는 분..? 신입사원의 이틀 차 출근로그"><img src="img/sns/yt-JpBi_RKU-GI.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">우리보다 더 자유로운 회사 다니시는 분..? 신입사원의 이틀 차 출근로그</span></button>
+      <button type="button" class="reel rv d1" data-yt="Uysg0FbEVZw" data-cur="재생" aria-label="유튜브 영상 재생: 어쩌다 26살 대표 밑에서 일하게 됐습니다"><img src="img/sns/yt-Uysg0FbEVZw.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">어쩌다 26살 대표 밑에서 일하게 됐습니다</span></button>
+      <button type="button" class="reel rv d2" data-yt="6BdHgF4tsHU" data-cur="재생" aria-label="유튜브 영상 재생: 19살 예비창업자님과의 커피챗"><img src="img/sns/yt-6BdHgF4tsHU.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">19살 예비창업자님과의 커피챗</span></button>
+    </div>
+
+    <div class="sns-h rv" style="margin-top:70px"><span class="sns-ic ig">◎</span><b>Instagram Reels</b><a href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener">@risewithmore ↗</a></div>
+    <div class="reels ig4">
+      <button type="button" class="reel rv" data-ig="DhNm8BIqgfo" data-cur="재생" aria-label="인스타그램 릴스 재생: 개인정보 유출, 최대한 막아드릴게요!"><img src="img/sns/ig-DhNm8BIqgfo.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">개인정보 유출, 최대한 막아드릴게요!</span></button>
+      <button type="button" class="reel rv d1" data-ig="DhPzgnIKKSq" data-cur="재생" aria-label="인스타그램 릴스 재생: 개인정보 진심남!!"><img src="img/sns/ig-DhPzgnIKKSq.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">개인정보 진심남!!</span></button>
+      <button type="button" class="reel rv d2" data-ig="DhDWwnEq1HR" data-cur="재생" aria-label="인스타그램 릴스 재생: 터미네이터 하나 장만했습니다"><img src="img/sns/ig-DhDWwnEq1HR.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">터미네이터 하나 장만했습니다</span></button>
+      <button type="button" class="reel rv" data-ig="Dg7nhrwq5P4" data-cur="재생" aria-label="인스타그램 릴스 재생: 이거 그린라이트인가요? (클로드가 혼자 편집한 영상)"><img src="img/sns/ig-Dg7nhrwq5P4.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">이거 그린라이트인가요? (클로드가 혼자 편집한 영상)</span></button>
+      <a class="th-card rv d3" href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener"><span class="sns-ic th">@</span><small>Threads</small><b>@risewithmore</b><p>2n살 대표님의 6천만원짜리 창업기.<br>성공하면 다큐멘터리, 실패하면 인간극장.</p><span class="th-soon">첫 스레드 준비 중</span><span class="btn btn-line th-btn">팔로우 <i>↗</i></span></a>
+    </div>
+
+    <div class="ch" style="margin-top:70px">
+      <a class="rv" href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener"><small>YouTube</small><b>라윗모</b><p>대표의 창업 기록을 쇼츠로 담습니다.</p><span class="go">↗</span></a>
+      <a class="rv d1" href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener"><small>Instagram</small><b>@risewithmore</b><p>스타트업의 하루와 사무실 이야기.</p><span class="go">↗</span></a>
+      <a class="rv d2" href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener"><small>Threads</small><b>@risewithmore</b><p>짧은 생각과 개발 소식을 전할 곳.</p><span class="go">↗</span></a>
+      <a class="rv d3" href="https://petstarway.com/" target="_blank" rel="noopener"><small>Product</small><b>PetStarWay</b><p>반려동물 3D 추모 공간 바로 입장.</p><span class="go">↗</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- TECH -->
 <section id="tech">
   <div class="wrap">
@@ -640,40 +701,6 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
       <div class="step rv d1"><small>Product</small><h3>펫스타웨이</h3><ul><li>3D 테마 월드 8개</li><li>9개 언어</li><li>휴대폰 · PC 브라우저</li></ul></div>
       <div class="step now rv d2"><small>Now</small><h3>하고 있는 일</h3><ul><li>서버실 구축</li><li>펫스타웨이 다듬기</li><li>유튜브 · 인스타그램 기록</li></ul></div>
       <div class="step rv d3"><small>Next</small><h3>다음</h3><ul><li>서울포르마 공개</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- CHANNELS -->
-<section id="channels" style="padding-top:0">
-  <div class="wrap">
-    <div class="head"><div><div class="eyebrow rv">Channels · 라윗모</div><h2 class="rv d1">과정을 <span class="gold">기록합니다.</span></h2></div>
-      <p class="lead rv d2">유튜브 쇼츠와 인스타그램 릴스로 회사의 일상과 만드는 과정을 올립니다.</p></div>
-
-    <div class="sns-h rv"><span class="sns-ic yt">▶</span><b>YouTube Shorts</b><a href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener">채널 보기 ↗</a></div>
-    <div class="reels">
-      <button type="button" class="reel rv" data-yt="bigq26H6P4Y" data-cur="재생" aria-label="유튜브 영상 재생: 삼성 AI 안경 끼고 실제로 영어로 대화해본다면? (feat. 감격의 부자상봉)"><img src="img/sns/yt-bigq26H6P4Y.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="badge">조회 8.7만</span><span class="cap">삼성 AI 안경 끼고 실제로 영어로 대화해본다면? (feat. 감격의 부자상봉)</span></button>
-      <button type="button" class="reel rv d1" data-yt="4e0D8ocmk0E" data-cur="재생" aria-label="유튜브 영상 재생: 토스 이태양 대표님 만나고 결심했어요, 제대로 미쳐보겠다고"><img src="img/sns/yt-4e0D8ocmk0E.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">토스 이태양 대표님 만나고 결심했어요, 제대로 미쳐보겠다고</span></button>
-      <button type="button" class="reel rv d2" data-yt="Z1AcDJloSPU" data-cur="재생" aria-label="유튜브 영상 재생: 대표님 쓰러질듯한 케이스 언박싱 · 서버실 구축 3편"><img src="img/sns/yt-Z1AcDJloSPU.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">대표님 쓰러질듯한 케이스 언박싱 · 서버실 구축 3편</span></button>
-      <button type="button" class="reel rv" data-yt="JpBi_RKU-GI" data-cur="재생" aria-label="유튜브 영상 재생: 우리보다 더 자유로운 회사 다니시는 분..? 신입사원의 이틀 차 출근로그"><img src="img/sns/yt-JpBi_RKU-GI.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">우리보다 더 자유로운 회사 다니시는 분..? 신입사원의 이틀 차 출근로그</span></button>
-      <button type="button" class="reel rv d1" data-yt="Uysg0FbEVZw" data-cur="재생" aria-label="유튜브 영상 재생: 어쩌다 26살 대표 밑에서 일하게 됐습니다"><img src="img/sns/yt-Uysg0FbEVZw.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">어쩌다 26살 대표 밑에서 일하게 됐습니다</span></button>
-      <button type="button" class="reel rv d2" data-yt="6BdHgF4tsHU" data-cur="재생" aria-label="유튜브 영상 재생: 19살 예비창업자님과의 커피챗"><img src="img/sns/yt-6BdHgF4tsHU.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">19살 예비창업자님과의 커피챗</span></button>
-    </div>
-
-    <div class="sns-h rv" style="margin-top:70px"><span class="sns-ic ig">◎</span><b>Instagram Reels</b><a href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener">@risewithmore ↗</a></div>
-    <div class="reels ig4">
-      <button type="button" class="reel rv" data-ig="DhNm8BIqgfo" data-cur="재생" aria-label="인스타그램 릴스 재생: 개인정보 유출, 최대한 막아드릴게요!"><img src="img/sns/ig-DhNm8BIqgfo.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">개인정보 유출, 최대한 막아드릴게요!</span></button>
-      <button type="button" class="reel rv d1" data-ig="DhPzgnIKKSq" data-cur="재생" aria-label="인스타그램 릴스 재생: 개인정보 진심남!!"><img src="img/sns/ig-DhPzgnIKKSq.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">개인정보 진심남!!</span></button>
-      <button type="button" class="reel rv d2" data-ig="DhDWwnEq1HR" data-cur="재생" aria-label="인스타그램 릴스 재생: 터미네이터 하나 장만했습니다"><img src="img/sns/ig-DhDWwnEq1HR.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">터미네이터 하나 장만했습니다</span></button>
-      <button type="button" class="reel rv" data-ig="Dg7nhrwq5P4" data-cur="재생" aria-label="인스타그램 릴스 재생: 이거 그린라이트인가요? (클로드가 혼자 편집한 영상)"><img src="img/sns/ig-Dg7nhrwq5P4.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">이거 그린라이트인가요? (클로드가 혼자 편집한 영상)</span></button>
-      <a class="th-card rv d3" href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener"><span class="sns-ic th">@</span><small>Threads</small><b>@risewithmore</b><p>2n살 대표님의 6천만원짜리 창업기.<br>성공하면 다큐멘터리, 실패하면 인간극장.</p><span class="th-soon">첫 스레드 준비 중</span><span class="btn btn-line th-btn">팔로우 <i>↗</i></span></a>
-    </div>
-
-    <div class="ch" style="margin-top:70px">
-      <a class="rv" href="https://www.youtube.com/@risewithmore-v3z" target="_blank" rel="noopener"><small>YouTube</small><b>라윗모</b><p>대표의 창업 기록을 쇼츠로 담습니다.</p><span class="go">↗</span></a>
-      <a class="rv d1" href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener"><small>Instagram</small><b>@risewithmore</b><p>스타트업의 하루와 사무실 이야기.</p><span class="go">↗</span></a>
-      <a class="rv d2" href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener"><small>Threads</small><b>@risewithmore</b><p>짧은 생각과 개발 소식을 전할 곳.</p><span class="go">↗</span></a>
-      <a class="rv d3" href="https://petstarway.com/" target="_blank" rel="noopener"><small>Product</small><b>PetStarWay</b><p>반려동물 3D 추모 공간 바로 입장.</p><span class="go">↗</span></a>
     </div>
   </div>
 </section>
