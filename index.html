@@ -136,15 +136,20 @@ html[lang=zh-TW]{--sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Prete
 .nav:not(.on):not(:has(~ .sheet.open)){--fg:#1d1b19;--fg2:#4d4842;--mute:#7d776c;--line:rgba(29,27,25,.22);--gold:#e8513d;color:var(--fg)}
 .nav:not(.on):not(:has(~ .sheet.open)) .btn-line{border-color:rgba(29,27,25,.4)}.nav:not(.on):not(:has(~ .sheet.open)) .btn-line:hover{color:#fbf3e6}
 @media (max-width:900px){.hero{padding:96px 0 36px}.hero .wrap{grid-template-columns:1fr;gap:34px}.hero .crew{display:none}.hero .laptop{width:136px;top:34px;right:-18px}.hero .rwr{width:100%;justify-self:stretch}.hero .sc{max-height:none}
- .hero .scs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 8px 18px 4px;margin:0 -24px;padding-left:24px}.hero .sc{flex:0 0 42%;scroll-snap-align:start}.hero .sc:nth-child(n){transform:none}.hero .b3,.hero .b4{display:none}.hero .b1{display:none}.hero .b2{width:190px;right:-120px;top:-120px}}
-@media (max-width:460px){.hero .lead{font-size:16.5px}.hero .sc{flex-basis:46%}.hero .btn{height:50px;padding:0 22px}}
+ .hero .scs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 8px 18px 4px;margin:0 -24px;padding-left:24px}.hero .sc{flex:0 0 42%;scroll-snap-align:start}.hero .sc:nth-child(n){transform:none}.hero .b3,.hero .b4{display:none}.hero .b1{display:none}.hero .b2{width:190px;right:-120px;top:-120px}}
+.hero .scs::-webkit-scrollbar{display:none}@media (max-width:460px){.hero .lead{font-size:16.5px}.hero .sc{flex-basis:46%}.hero .btn{height:50px;padding:0 22px}}
 @media (prefers-reduced-motion:reduce){.hero .sc{transition:none}}
 
 /* marquee */
-.mq{border-block:2px solid #1d1b19;padding:22px 0;overflow:hidden;white-space:nowrap;background:#fcf4e9}
-.mq .tr{display:inline-flex;gap:56px;animation:mq 38s linear infinite;padding-right:56px}
-.mq span{font-size:clamp(28px,4vw,56px);font-weight:700;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px #1d1b19}
-.mq span.f{color:#e8513d;-webkit-text-stroke:0;font-family:var(--serif);font-style:italic;font-weight:500}
+/* 띠: 스티커 줄 (제각각 기운 스티커가 천천히 흐르고, 올리면 흔들림) */
+.mq{overflow:hidden;white-space:nowrap;background:#fcf4e9;padding:30px 0 34px}
+.mq .tr{display:inline-flex;align-items:center;gap:30px;padding-right:30px;animation:mq 46s linear infinite}
+.mq:hover .tr{animation-play-state:paused}
+.mq span{display:inline-block;padding:12px 24px;border:3px solid #1d1b19;border-radius:999px;background:#fff;color:#1d1b19;font:400 clamp(20px,2.2vw,30px)/1.1 Jua,var(--sans);box-shadow:0 0 0 6px #fff,4px 7px 0 6px rgba(29,27,25,.16);rotate:var(--r,0deg);transition:rotate .3s}
+.mq span:hover{rotate:0deg;animation:wig .4s}
+.mq .c0{background:#e8513d;color:#fff;--r:-6deg}.mq .c1{--r:4deg}.mq .c2{background:#2860e0;color:#fff;--r:-3deg}.mq .c3{background:#ffd84d;--r:6deg}
+@keyframes wig{25%{rotate:-6deg}75%{rotate:6deg}}
+@media (max-width:620px){.mq{padding:22px 0 26px}.mq .tr{gap:20px;padding-right:20px;animation-duration:34s}.mq span{padding:9px 17px;box-shadow:0 0 0 4px #fff,3px 5px 0 4px rgba(29,27,25,.16)}}
 @keyframes mq{to{transform:translateX(-100%)}}
 
 /* about: scroll-filled statement */
@@ -471,7 +476,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   </div>
 </section>
 
-<div class="mq" aria-hidden="true"><div class="tr"><span>Real-time 3D Web</span><span class="f">PetStarWay</span><span>AI 3D Generation</span><span class="f">Seoul Forma</span><span class="f">Build in Public</span></div><div class="tr"><span>Real-time 3D Web</span><span class="f">PetStarWay</span><span>AI 3D Generation</span><span class="f">Seoul Forma</span><span class="f">Build in Public</span></div></div>
+<div class="mq" aria-hidden="true"><div class="tr"><span class="c0">펫스타웨이</span><span class="c1">DOMINION</span><span class="c2">서울포르마</span><span class="c3">3D 테마 월드 8개</span><span class="c0">9개 언어</span><span class="c1">Build in Public</span><span class="c2">라윗모</span></div><div class="tr"><span class="c0">펫스타웨이</span><span class="c1">DOMINION</span><span class="c2">서울포르마</span><span class="c3">3D 테마 월드 8개</span><span class="c0">9개 언어</span><span class="c1">Build in Public</span><span class="c2">라윗모</span></div></div>
 
 <!-- ABOUT: 손그림 길 -->
 <section id="about">
