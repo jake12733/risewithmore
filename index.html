@@ -120,8 +120,8 @@ html[lang=zh-TW]{--sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Prete
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero .btn-ink{background:var(--ink);color:#fbf3e6}.hero .btn-ink::before{background:var(--red)}
 .hero .btn-out{border:1.5px solid var(--ink);color:var(--ink)}.hero .btn-out::before{background:var(--ink)}.hero .btn-out:hover{color:#fbf3e6}
-.hero .crew{display:block;width:min(330px,70%);margin:26px 0 0 -4px;}
-.hero .rwi{position:relative}.hero .laptop{position:absolute;right:2%;top:10px;width:150px;;transform:rotate(6deg)}
+.hero .crew{display:block;width:min(430px,80%);height:auto;margin:26px 0 0 -4px;}
+.hero .rwi{position:relative}.hero .laptop{position:absolute;right:-10px;top:40px;width:230px;height:auto;;transform:rotate(6deg)}
 .hero .rwr{position:relative}
 .hero .rwh{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 14px;font:400 26px/1 Jua,var(--sans)}.hero .rwh a{font:600 14px var(--sans);color:var(--blue)}
 .hero .rwr{width:min(100%,460px);justify-self:end}.hero .scs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
@@ -135,7 +135,7 @@ html[lang=zh-TW]{--sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Prete
 .hero .sc em{position:absolute;left:10px;top:10px;z-index:1;padding:5px 9px;border-radius:999px;background:#fbf3e6;color:var(--ink);font:700 12px/1 var(--sans);font-style:normal}
 .nav:not(.on):not(:has(~ .sheet.open)){--fg:#1d1b19;--fg2:#4d4842;--mute:#7d776c;--line:rgba(29,27,25,.22);--gold:#e8513d;color:var(--fg)}
 .nav:not(.on):not(:has(~ .sheet.open)) .btn-line{border-color:rgba(29,27,25,.4)}.nav:not(.on):not(:has(~ .sheet.open)) .btn-line:hover{color:#fbf3e6}
-@media (max-width:900px){.hero{padding:96px 0 36px}.hero .wrap{grid-template-columns:1fr;gap:34px}.hero .crew{display:none}.hero .laptop{width:96px;top:0;right:0}.hero .rwr{width:100%;justify-self:stretch}.hero .sc{max-height:none}
+@media (max-width:900px){.hero{padding:96px 0 36px}.hero .wrap{grid-template-columns:1fr;gap:34px}.hero .crew{display:none}.hero .laptop{width:136px;top:34px;right:-18px}.hero .rwr{width:100%;justify-self:stretch}.hero .sc{max-height:none}
  .hero .scs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 8px 18px 4px;margin:0 -24px;padding-left:24px}.hero .sc{flex:0 0 42%;scroll-snap-align:start}.hero .sc:nth-child(n){transform:none}.hero .b3,.hero .b4{display:none}.hero .b1{display:none}.hero .b2{width:190px;right:-120px;top:-120px}}
 @media (max-width:460px){.hero .lead{font-size:16.5px}.hero .sc{flex-basis:46%}.hero .btn{height:50px;padding:0 22px}}
 @media (prefers-reduced-motion:reduce){.hero .sc{transition:none}}
@@ -434,14 +434,14 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
   <svg class="blob b1" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 18c30-22 86-20 118 6s44 80 20 118-76 62-118 48S-6 132 2 86 14 40 44 18Z"/></svg><svg class="blob b2" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 18c30-22 86-20 118 6s44 80 20 118-76 62-118 48S-6 132 2 86 14 40 44 18Z"/></svg><svg class="blob b3" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 18c30-22 86-20 118 6s44 80 20 118-76 62-118 48S-6 132 2 86 14 40 44 18Z"/></svg><svg class="blob b4" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 18c30-22 86-20 118 6s44 80 20 118-76 62-118 48S-6 132 2 86 14 40 44 18Z"/></svg>
   <div class="wrap">
     <div class="rwi">
-      <img class="laptop" src="img/shorts/rwm-laptop.webp" alt="" aria-hidden="true" width="300" height="172">
+      <img class="laptop" src="img/shorts/rwm-laptop.webp" alt="" aria-hidden="true" width="440" height="220">
       <div class="kick">Build in Public · Seoul</div>
       <h1><span class="sr">RiseWithMore 라이즈위드모어, 줄여서 </span>라윗모<svg class="spark" viewBox="0 0 60 40" aria-hidden="true"><path d="M8 30 2 14M30 24V2M52 30l6-16"/></svg></h1>
       <svg class="wave" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12c26-10 44-10 70 0s44 10 70 0 44-10 70 0 44 10 70 0 44-10 70 0 44 10 60 0"/></svg>
       <p class="sig">RiseWithMore</p>
       <p class="lead"><b>RiseWithMore, 줄여서 라윗모.</b> 3D와 AI로 서비스를 만드는 서울의 기술 회사입니다. 반려동물 3D 추모 공간 <b>펫스타웨이</b>와 AI 시스템 <b>DOMINION</b>을 만들고, 만드는 과정을 그대로 기록합니다.</p>
       <div class="cta"><a href="#about" class="btn btn-ink" data-mag>회사 소개 <i>→</i></a><a href="#contact" class="btn btn-out" data-mag>협업 · 투자 문의</a></div>
-      <img class="crew" src="img/shorts/rwm-crew.webp" alt="" aria-hidden="true" width="450" height="262">
+      <img class="crew" src="img/shorts/rwm-crew.webp" alt="" aria-hidden="true" width="760" height="322">
     </div>
     <div class="rwr">
       <div class="rwh">라윗모 쇼츠 <a href="https://www.youtube.com/@risewithmore-v3z/shorts" target="_blank" rel="noopener">전체 보기 →</a></div>
